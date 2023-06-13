@@ -1,4 +1,4 @@
-## Synthetizer Class
+# Synthetizer Class
 This is the main module that generates the sound.
 ### Initialization
 ```js
@@ -7,7 +7,7 @@ const synth = new Synthetizer(tagetNode, soundFont);
 - targetNode - the AudioNode the synth should play to. Usually AudioContext.destination.
 - soundFont - the parsed soundfont, a `SoundFont2` instance.
 
-## Usage
+## Methods
 ### noteOn
 Plays the given note.
 ```js
@@ -40,7 +40,7 @@ Changes the preset for the given channel.
 synth.programChange(channel, programNumber);
 ```
 - channel - the MIDI channel to change. Ranges from 0 to 15.
-- programNumber - the MIDI program number to use. Ranges from 0 to 127. To use other banks, go to controllerChange.
+- programNumber - the MIDI program number to use. Ranges from 0 to 127. To use other banks, go to [controllerChange](#controllerChange).
 
 ### pitchWheel
 Changes the channel's pitch, including the currently playing notes.
@@ -63,7 +63,7 @@ Currently only supports Roland GS Use channel for drums message.
 This is an assignable function that is fired when the synth receives a noteOn message. (Currently used by the MIDI keyboard)
 ```js
 synth.onNoteOn = (midiNote, channel, velocity, volume, expression) => {
-   console.log(`Received a Note on! ch: ${channel}, v: ${velocity}, vol: ${volume}, exp: ${expression}`);
+   console.log(`Note ${midiNote} on! ch: ${channel}, v: ${velocity}, vol: ${volume}, exp: ${expression}`);
 } // example usage
 ```
 - midiNote - the MIDI note that was played. Ranges from 0 to 127.
@@ -71,3 +71,33 @@ synth.onNoteOn = (midiNote, channel, velocity, volume, expression) => {
 - velocity - the note's velocity. Ranges form 0 to 127.
 - volume - the channel's volume. Ranges from 0 to 1 (float).
 - expression - the channel's expression. Ranges from 0 to 1 (float).
+
+### onNoteOff
+This is an assignable function that is fired when the synth receives a noteOff message. (Currently used by the MIDI keyboard)
+```js
+synth.onNoteOff = (midiNote) => {
+   console.log(`Note ${midiNote} off!`);
+} // example usage
+```
+- midiNote - the MIDI note that was stopped. Ranges from 0 to 127.
+
+### currentTime
+The connected `AudioContext`'s time.
+```js
+console.log(`The current AudioContext's time is ${synth.currentTime}!`); // example usage
+```
+
+### voicesAmount
+The current amount of voices (notes) playing or during their release phase.
+```js
+console.log(`This synthetizer is currently playing ${synth.voicesAmount} notes!`);
+```
+
+### controllerChange
+Sets a given MIDI controller to a given value.
+```js
+synth.controllerChange(channel, controllerName, controllerValue);
+```
+- channel - the MIDI channel to use. Ranges from 0 to 15.
+- controllerName - the `string` name of the controller to change. Refer to [this table](#supported-controllers) for the list of names and what they do.
+- controllerValue - the value to set the given controller to. Ranges from 0 to 127.
