@@ -132,7 +132,7 @@ Controller name | Value | Explanation | Default value
 
 Below is the list of currently implemented Registered-Parameters.
 RP MSB | RP LSB | Name | Explanation | Default
---- | --- | --- | ---
+--- | --- | --- | --- | ---
 0 | 0 | Pitch Wheel range | The range in semitones of the `synth.pitchWheel()` method. | 2 semitones
 0 | 1 or 2 | Channel Coarse Tuning | The channel's tuning in semitones | No tuning (0 semitones)
 127 | 127 | Reset parameters | Resets all parameters | N.A.
