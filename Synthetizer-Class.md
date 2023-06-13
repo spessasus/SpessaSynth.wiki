@@ -115,4 +115,5 @@ Controller name | Value | Explanation
 --- | --- | ---
 `Bank Select` | The bank number (0 - 127) | Changes the bank number that is used in programChange. Note that it doesn't change the preset on its own.
 `Main Volume` | The volume (0 - 127) | Changes the channel's volume. For more precision, use the LSB which is described below.
-`LSB for Control 7 (Main Volume)` | The fine value of the volume. (0 - 127) | Controls volume with more precision (eg. if the main volume is set to 64 and lsb is set to 20, the final value is 8212 / 16384 
+`LSB for Control 7 (Main Volume)` | The fine value of the volume. (0 - 127) | Controls volume with more precision (eg. if the main volume is set to 64 and lsb is set to 20, the final value is 8212 / 16384.
+`Sustain Pedal` | 0 - 63 is off 64 - 127 is on | Holds the noteOff messages until the pedal is off, then stops them all at once.
