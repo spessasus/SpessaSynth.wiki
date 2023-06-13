@@ -110,7 +110,7 @@ synth.resetControllers();
 ```
 
 ## Supported controllers
-Below is the list of currently implemented controllers
+Below is the list of currently implemented controllers.
 Controller name | Value | Explanation | Default value
 --- | --- | --- | ---
 `Bank Select` | The bank number (0 - 127) | Changes the bank number that is used in programChange. Note that it doesn't change the preset on its own. | 0
@@ -127,3 +127,12 @@ Controller name | Value | Explanation | Default value
 `Non-Registered Parameter Number MSB` | Parameter number (0 - 127) | Selects a Non-Registered Parameter's Coarse to the given value. [Here are the currently supported values.](#supported-non-registered-parameters.) | none
 `Non-Registered Parameter Number LSB` | Parameter number (0 - 127) | Selects a Non-Registered Parameter's Fine to the given value. [Here are the currently supported values.](#supported-non-registered-parameters) | none
 `Data Entry MSB`| Data entry value (0 - 127) | This is sets the selected RP or NRP to the given value. Note that the RPN and NRPN controlles only select the parameter, while this controller actually sets the values. | none
+
+## Supported Registered Parameters
+
+Below is the list of currently implemented Registered-Parameters.
+RP MSB | RP LSB | Name | Explanation | Default
+--- | --- | --- | ---
+0 | 0 | Pitch Wheel range | The range in semitones of the `synth.pitchWheel()` method. | 2 semitones
+0 | 1 or 2 | Channel Coarse Tuning | The channel's tuning in semitones | No tuning (0 semitones)
+127 | 127 | Reset parameters | Resets all parameters | N.A.
