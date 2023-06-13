@@ -122,3 +122,8 @@ Controller name | Value | Explanation | Default value
 `Expression controller` | The expression (0 - 127) 0 is silent, 127 is normal volume | Works exactly like Main Volume, but it's independent. Also supports LSB. | 127
 `LSB for Control 11 (Expression Controller)` | The fine value of the expression. (0 - 127) | Controls expression with more precision (eg. if the expression is set to 64 and lsb is set to 20, the final value is 8212 / 16384. | 127
 `Reset All Controllers` | Not Applicable | Resets all controllers to their default values. | N.A.
+`Registered Parameter Number MSB` | Parameter number (0 - 127) | Selects a Registered Parameter's Coarse to the given value. [Here are the currently supported values.](#supported-registered-parameters.) | none
+`Registered Parameter Number LSB` | Parameter number (0 - 127) | Selects a Registered Parameter's Fine to the given value. [Here are the currently supported values.](#supported-registered-parameters) | none
+`Non-Registered Parameter Number MSB` | Parameter number (0 - 127) | Selects a Non-Registered Parameter's Coarse to the given value. [Here are the currently supported values.](#supported-non-registered-parameters.) | none
+`Non-Registered Parameter Number LSB` | Parameter number (0 - 127) | Selects a Non-Registered Parameter's Fine to the given value. [Here are the currently supported values.](#supported-non-registered-parameters) | none
+`Data Entry MSB`| Data entry value (0 - 127) | This is sets the selected RP or NRP to the given value. Note that the RPN and NRPN controlles only select the parameter, while this controller actually sets the values. | none
