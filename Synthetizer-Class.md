@@ -111,13 +111,14 @@ synth.resetControllers();
 
 ## Supported controllers
 Below is the list of currently implemented controllers
-Controller name | Value | Explanation
---- | --- | ---
-`Bank Select` | The bank number (0 - 127) | Changes the bank number that is used in programChange. Note that it doesn't change the preset on its own.
-`Main Volume` | The volume (0 - 127) 0 is silent, 127 is normal volume | Changes the channel's volume. For more precision, use the LSB which is described below.
-`LSB for Control 7 (Main Volume)` | The fine value of the volume. (0 - 127) | Controls volume with more precision (eg. if the main volume is set to 64 and lsb is set to 20, the final value is 8212 / 16384.
-`Sustain Pedal` | 0 - 63 is off 64 - 127 is on | Holds the noteOff messages until the pedal is off, then stops them all at once.
-`Pan` | 0 is left, 64 is middle, 127 is right | Controls the channel's stereo balance
-`All Notes Off` or `All Sound Off` | Not Applicable | Stops all the notes. Equivalent to MIDI "panic".
-`Expression controller` | The expression (0 - 127) 0 is silent, 127 is normal volume | Works exactly like Main Volume, but it's independent. Also supports LSB.
-`LSB for Control 11 (Expression Controller)` | The fine value of the expression. (0 - 127) | Controls expression with more precision (eg. if the expression is set to 64 and lsb is set to 20, the final value is 8212 / 16384.
+Controller name | Value | Explanation | Default value
+--- | --- | --- | ---
+`Bank Select` | The bank number (0 - 127) | Changes the bank number that is used in programChange. Note that it doesn't change the preset on its own. | 0
+`Main Volume` | The volume (0 - 127) 0 is silent, 127 is normal volume | Changes the channel's volume. For more precision, use the LSB which is described below. | 127
+`LSB for Control 7 (Main Volume)` | The fine value of the volume. (0 - 127) | Controls volume with more precision (eg. if the main volume is set to 64 and lsb is set to 20, the final value is 8212 / 16384. | 127
+`Sustain Pedal` | 0 - 63 is off 64 - 127 is on | Holds the noteOff messages until the pedal is off, then stops them all at once. | 0
+`Pan` | 0 is left, 64 is middle, 127 is right | Controls the channel's stereo balance | 64
+`All Notes Off` or `All Sound Off` | Not Applicable | Stops all the notes. Equivalent to MIDI "panic". | N.A.
+`Expression controller` | The expression (0 - 127) 0 is silent, 127 is normal volume | Works exactly like Main Volume, but it's independent. Also supports LSB. | 127
+`LSB for Control 11 (Expression Controller)` | The fine value of the expression. (0 - 127) | Controls expression with more precision (eg. if the expression is set to 64 and lsb is set to 20, the final value is 8212 / 16384. | 127
+`Reset All Controllers` | Not Applicable | Resets all controllers to their default values. | N.A.
