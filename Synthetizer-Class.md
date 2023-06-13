@@ -101,3 +101,16 @@ synth.controllerChange(channel, controllerName, controllerValue);
 - channel - the MIDI channel to use. Ranges from 0 to 15.
 - controllerName - the `string` name of the controller to change. Refer to [this table](#supported-controllers) for the list of names and what they do.
 - controllerValue - the value to set the given controller to. Ranges from 0 to 127.
+
+
+### resetControllers
+Resets all controllers for all channels.
+```js
+synth.resetControllers();
+```
+
+## Supported controllers
+Below is the list of currently implemented controllers
+Controller name | Value | Explanation
+--- | --- | ---
+`Bank Select` | The bank number (0 - 128) | Changes the bank number that is used in programChange. Note that it doesn't change the preset on its own.
