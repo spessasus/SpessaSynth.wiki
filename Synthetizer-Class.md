@@ -137,7 +137,7 @@ RPN MSB | RPN LSB | Name | Explanation | Default
 0 | 1 or 2 | Channel Coarse Tuning | The channel's tuning in semitones | No tuning (0 semitones)
 127 | 127 | Reset parameters | Resets all parameters | N.A.
 
-## Supported Non-Registered Parameters
+## Supported Non Registered Parameters
 
 Below is the list of currently implemented Non-Registered-Parameters.
 NRPN MSB | NRPN LSB | Name | Explanation | Default
