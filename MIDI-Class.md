@@ -10,7 +10,7 @@ const parsedMIDI = new MIDI(fileByteArray);
 const midiFile = /* a File object of our MIDI file, for example from a file input. */
 midiFile.arraybuffer().then(b => {
    parsedMIDI = new MIDI(new ShiftableByteArray(b));
-}
+});
 ```
 
 ## Properties
@@ -24,6 +24,7 @@ console.log(`this file has ${parsedMIDI.tracksAmount}`);
 The time division of the midi file. Used by the [`Sequencer` class](Sequencer-Class)
 ```js
 console.log(`this sequence's tiem division is ${parsedMIDI.timeDivision}`);
+```
 
 ### midiName
 The sequence's name. The first track's `Track Name`'s event text.
