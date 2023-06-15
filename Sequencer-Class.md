@@ -1,0 +1,63 @@
+# Sequencer Class
+This is the module that plays the [parsed MIDI files](MIDI-Class) using the [`Synthetizer` class](Synthetizer-Class).
+### Initialization
+```js
+const sequencer = new Sequencer(parsedMidi, synth);
+```
+- parsedMidi - the parsed MIDI file to play, an instance of the [`MIDI` class](MIDI-Class).
+- synth - the synthetizer to use. An instance of the [`Synthetizer` class](Synthetizer-Class).
+
+## Methods
+### connectRenderer
+Connects an instance of the [`Renderer` class](Renderer-Class) to the sequencer for visualization of the played sequence.
+```js
+sequencer.connectRenderer(renderer);
+```
+- renderer - an instance of the [`Renderer` class](Renderer-Class) to connect the sequencer to.
+
+### play
+Starts playing the sequence. If the sequence was paused, it won't change any controllers, but if it wasn't (ex. the time was changed) then it will go through all the controller changes form the start before playing. **This function does NOT modify the current playback time!**
+```js
+sequencer.play(resetTime);
+```
+- resetTime - boolean, if set to `true` then the playback will start from 0. Defaults to `false`;
+Note that the sequencer will always loop when ended.
+
+### pause
+Pauses the playback of the sequence.
+```js
+sequencer.pause();
+```
+
+### stop
+Stops the playback of the sequence. Currently only used internally by the `pause` function.
+```js
+sequencer.stop();
+```
+
+## Properties
+### paused
+Read-only boolean, indicating that if the sequencer's playback is paused.
+```js
+if(sequencer.paused)
+{
+   console.log("Sequencer paused!");
+}
+else
+{
+   console.log("Sequencer playing or stopped!");
+}
+```
+
+### currentTime
+Property used for changing and reading the current playback time.
+#### get
+Returns the current playback time in seconds.
+```js
+console.log("The sequences is playing for"+sequencer.currentTime+" seconds.");
+```
+#### set
+Sets the current playback time. Calls `stop` and then `play` internally.
+```js
+sequencer.currentTime = 0; // go to the start
+```
