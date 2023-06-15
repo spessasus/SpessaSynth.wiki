@@ -6,13 +6,14 @@ The program is modular to allow it to for example, be sound only (IE. no visuali
 ## Current SpessaSynth program structure
 ![Spessasynth structure](spessasynthdiag.png)
 
-## Main Program modules
+## Modules explained
 Note that the wiki is still under construction, so some links might not be available right now.
-- [Synthetizer](wiki/Synthetizer-Class)
-- [Sequencer](wiki/Sequencer-Class)
-- [Renderer](wiki/Renderer-Class)
-- [SoundFont2](wiki/SoundFont2-Class)
-- [MIDI parser](wiki/MIDI-Class)
+- [Synthetizer](wiki/Synthetizer-Class) - Responsible for generating sound.
+- [Sequencer](wiki/Sequencer-Class) - Resposnible for playing the parsed MIDI sequence.
+- [Renderer](wiki/Renderer-Class) - Responsible for rendering the falling notes and channels' waveforms.
+- [SoundFont2](wiki/SoundFont2-Class) - Responsible for parsing an SF2 file.
+- [MIDI parser](wiki/MIDI-Class) - Responsible for parsing a MIDI file.
+- [MIDI keyboard](wiki/MIDI-Keyboard-Class) - Responsible for creating and managing the virtual keyboard on the screen. Also connects to physical MIDI devices using `WEB MIDI API`.
 
 ## Library usage
 **The program makes a heavy usage of the ES6 Modules!**
