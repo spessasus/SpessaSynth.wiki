@@ -59,6 +59,7 @@ synth.systemExclusive(messageData);
 
 Currently only supports Roland GS Use channel for drums message.
 
+
 ### onNoteOn
 This is an assignable function that is fired when the synth receives a noteOn message. (Currently used by the MIDI keyboard)
 ```js
@@ -85,28 +86,6 @@ synth.onNoteOff = (midiNote) => {
 The connected `AudioContext`'s time.
 ```js
 console.log(`The current AudioContext's time is ${synth.currentTime}!`); // example usage
-```
-
-### voicesAmount
-The current amount of voices (notes) playing or during their release phase.
-```js
-console.log(`This synthetizer is currently playing ${synth.voicesAmount} notes!`);
-```
-
-### controllerChange
-Sets a given MIDI controller to a given value.
-```js
-synth.controllerChange(channel, controllerName, controllerValue);
-```
-- channel - the MIDI channel to use. Ranges from 0 to 15.
-- controllerName - the `string` name of the controller to change. Refer to [this table](#supported-controllers) for the list of names and what they do.
-- controllerValue - the value to set the given controller to. Ranges from 0 to 127.
-
-
-### resetControllers
-Resets all controllers for all channels.
-```js
-synth.resetControllers();
 ```
 
 ## Supported controllers
