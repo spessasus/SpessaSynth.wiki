@@ -61,3 +61,9 @@ Sets the current playback time. Calls `stop` and then `play` internally.
 ```js
 sequencer.currentTime = 0; // go to the start
 ```
+
+### duration
+Length of the track in seconds. Equivalent of `Audio.duration`;
+```js
+console.log(`The track lasts for ${sequencer.duration} seconds!`);
+```
