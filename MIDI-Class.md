@@ -1,6 +1,11 @@
 # MIDI Class
 This is the module responsible for parsing MIDI files into objects readable by [`Sequencer` class](Sequencer-Class).
 
+### Importing
+```js
+import {MIDI} from "./src/js/midi_parser/midi_loader.js";
+```
+
 ### Initialization
 ```js
 const parsedMIDI = new MIDI(fileByteArray);
@@ -23,7 +28,7 @@ console.log(`this file has ${parsedMIDI.tracksAmount}`);
 ### timeDivision
 The time division of the midi file. Used by the [`Sequencer` class](Sequencer-Class)
 ```js
-console.log(`this sequence's tiem division is ${parsedMIDI.timeDivision}`);
+console.log(`this sequence's time division is ${parsedMIDI.timeDivision}`);
 ```
 
 ### midiName

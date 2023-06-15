@@ -1,5 +1,11 @@
 # Renderer Class
 This is the module that is resposible for drawing the waveforms and the notes.
+
+### Importing
+```js
+import {Renderer} from "./src/js/ui/renderer.js";
+```
+
 ### Initialization
 ```js
 const renderer = new Renderer(channelColors, synth)

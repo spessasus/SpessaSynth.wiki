@@ -1,5 +1,11 @@
 # Sequencer Class
 This is the module that plays the [parsed MIDI files](MIDI-Class) using the [`Synthetizer` class](Synthetizer-Class).
+
+### Importing
+```js
+import {Sequencer} from "./src/js/midi_player/sequencer/sequencer.js";
+```
+
 ### Initialization
 ```js
 const sequencer = new Sequencer(parsedMidi, synth);

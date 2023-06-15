@@ -1,5 +1,11 @@
 # Synthetizer Class
 This is the main module that generates the sound.
+
+### Importing
+```js
+import { Synthetizer } from "./src/js/midi_player/synthetizer/synthetizer.js";
+```
+
 ### Initialization
 ```js
 const synth = new Synthetizer(tagetNode, soundFont);
