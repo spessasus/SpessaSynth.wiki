@@ -116,6 +116,13 @@ The connected `AudioContext`'s time.
 console.log(`The current AudioContext's time is ${synth.currentTime}!`); // example usage
 ```
 
+### highPerformanceMode
+Boolean, if the high performance mode is enabled. High performance mode currently overrides release time to be 50ms.
+Intended for "Black MIDIs".
+```js
+synth.highPerformanceMode = true; // we can now play black MIDIs! >:)
+```
+
 ## Supported controllers
 Below is the list of currently implemented controllers.
 Controller name | Value | Explanation | Default value
