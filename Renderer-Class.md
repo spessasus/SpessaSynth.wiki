@@ -8,10 +8,11 @@ import {Renderer} from "./src/js/ui/renderer.js";
 
 ### Initialization
 ```js
-const renderer = new Renderer(channelColors, synth)
+const renderer = new Renderer(channelColors, synth, canvas)
 ```
 - channelColors - an array of 16 strings with css colors for each channel.
 - synth - an instance of [Synthetizer](Synthetizer-Class) class. Used for rendering its waveforms.
+- canvas - an HTMLCanvasElement. The canvas to render to.
 
 ## Methods
 ### startNoteFall
@@ -49,6 +50,14 @@ Resumes the notes' fall. **Doesn't affect the waveforms.**
 ```js
 renderer.resume(); // go, my notes!
 ```
+
+### render
+Renders a single frame. Usually only internal
+```js
+renderer.render(auto);
+```
+- auto - if set to false, the renderer won't clear the canvas or requestAnimationFrame. 
+Useful for integrating into other drawing scripts. Defaults to `true`
 
 ## Properties
 ### noteFallingTimeMs
