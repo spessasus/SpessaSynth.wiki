@@ -1,6 +1,8 @@
 # SoundFont2 Class
 This is the module responsible for parsing a SoundFont2 (`.sf2`) file.
 
+## [SoundFont2 Specification](http://www.synthfont.com/sfspec24.pdf)
+
 ### Importing
 ```js
 import {SoundFont2} from "./src/js/soundfont/soundfont_parser.js";
@@ -14,9 +16,36 @@ const soundFont = new SoundFont2(dataArray);
 
 ## Methods
 ### getPreset
-Returns the matching [`Preset` class](SoundFont2/Preset-Class) instance.
+Returns the matching [`Preset` class](Preset-Class) instance.
 ```js
 const preset = soundFont.getPreset(bankNr, presetNr);
 ```
 - bankNr - midi bank number. Usually set with `Bank Select` controller.
 - presetNr - midi program number. Usually set with `Program Change` message.
+- 
+If the matching preset has not been found, the first preset will be returned.
+
+### getPresetByName
+Returns the matching [`Preset` class](Preset-Class) instance.
+```js
+const preset = soundFont.getPresetByName(presetName);
+```
+- presetName - the preset's name as string. If not found, the first preset will be returned.
+
+## Properties
+### presets
+An array of all the [presets](Preset-Class) in the soundfont, ordered by bank and preset number.
+```js
+console.log(soundFont.presets);
+```
+
+### soundFontInfo
+Represents the soundFont2's `INFO` chunk data.
+The data is stored as an object like this:
+```js
+const infoData = {
+    chunk: /* the chunk's 4 letter code, e.g. */ "INAM",
+    infoText: /* the chunk's data as text, e.g. */ "My cool soundFont"
+}
+```
+Check out [this cool website](https://mrtenz.github.io/soundfont2/getting-started/soundfont2-structure.html#info-chunk) for more info.
