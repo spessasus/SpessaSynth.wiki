@@ -97,7 +97,7 @@ synth.onNoteOn = (midiNote, channel, velocity, volume, expression) => {
 ```
 - midiNote - the MIDI note that was played. Ranges from 0 to 127.
 - channel - the MIDI channel that the note was played on. Ranges from 0 to 15.
-- velocity - the note's velocity. Ranges form 0 to 127.
+- velocity - the note's velocity. Ranges fromm 0 to 127.
 - volume - the channel's volume. Ranges from 0 to 1 (float).
 - expression - the channel's expression. Ranges from 0 to 1 (float).
 

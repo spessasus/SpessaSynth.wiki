@@ -21,7 +21,7 @@ renderer.startNoteFall(midiNote, channel, timeOffsetMs);
 ```
 - midiNote - the note to play. Ranges from 0 to 127.
 - channel - the midi channel. Determines the note's color. Ranges from 0 to 15.
-- timeOffsetMs - in miliseconds, how late the should the note start. How low the note starts is determined by the [`noteFallingTimeMs` property](#notefallingtimems). For example, if `noteFallingTimeMs` is 1000ms (one second) and the offset is 500ms (half a second), then the note will instantly fill half of the screen and start falling from there.
+- timeOffsetMs - in miliseconds, how late should the note start. How low the note starts is determined by the [`noteFallingTimeMs` property](#notefallingtimems). For example, if `noteFallingTimeMs` is 1000ms (one second) and the offset is 500ms (half a second), then the note will instantly fill half of the screen and start falling from there.
 
 ### stopNoteFall
 Makes all matching notes stop falling from the top.
@@ -30,7 +30,7 @@ renderer.stopNoteFall(midiNote, channel, timeOffsetMs);
 ```
 - midiNote - the note to stop. Ranges from 0 to 127.
 - channel - the midi channel. Used for detecting notes to stop. Ranges from 0 to 15.
-- timeOffsetMs - in miliseconds, how late the should the note cut off. How low the note gets cut off is determined by the [`noteFallingTimeMs` property](#notefallingtimems). For example, if `noteFallingTimeMs` is 1000ms (one second) and the offset is 500ms (half a second), then the note will get cut off in the middle of the screen and it's "tail" will start falling from there.
+- timeOffsetMs - in miliseconds, how late should the note get cut off. How low the note gets cut off is determined by the [`noteFallingTimeMs` property](#notefallingtimems). For example, if `noteFallingTimeMs` is 1000ms (one second) and the offset is 500ms (half a second), then the note will get cut off in the middle of the screen and it's "tail" will start falling from there.
 
 ### clearNotes
 Clears all notes instantly.

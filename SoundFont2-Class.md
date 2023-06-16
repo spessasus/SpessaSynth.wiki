@@ -16,7 +16,7 @@ const soundFont = new SoundFont2(dataArray);
 
 ## Methods
 ### getPreset
-Returns the matching [`Preset` class](Preset-Class) instance.
+Returns the matching [`Preset` class](SoundFont2-Preset-Class) instance.
 ```js
 const preset = soundFont.getPreset(bankNr, presetNr);
 ```
@@ -26,7 +26,7 @@ const preset = soundFont.getPreset(bankNr, presetNr);
 If the matching preset has not been found, the first preset will be returned.
 
 ### getPresetByName
-Returns the matching [`Preset` class](Preset-Class) instance.
+Returns the matching [`Preset` class](SoundFont2-Preset-Class) instance.
 ```js
 const preset = soundFont.getPresetByName(presetName);
 ```
@@ -34,7 +34,7 @@ const preset = soundFont.getPresetByName(presetName);
 
 ## Properties
 ### presets
-An array of all the [presets](Preset-Class) in the soundfont, ordered by bank and preset number.
+An array of all the [presets](SoundFont2-Preset-Class) in the soundfont, ordered by bank and preset number.
 ```js
 console.log(soundFont.presets);
 ```

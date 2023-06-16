@@ -22,7 +22,7 @@ sequencer.connectRenderer(renderer);
 - renderer - an instance of the [`Renderer` class](Renderer-Class) to connect the sequencer to.
 
 ### play
-Starts playing the sequence. If the sequence was paused, it won't change any controllers, but if it wasn't (ex. the time was changed) then it will go through all the controller changes form the start before playing. **This function does NOT modify the current playback time!**
+Starts playing the sequence. If the sequence was paused, it won't change any controllers, but if it wasn't (ex. the time was changed) then it will go through all the controller changes from the start before playing. **This function does NOT modify the current playback time!**
 ```js
 sequencer.play(resetTime);
 ```
