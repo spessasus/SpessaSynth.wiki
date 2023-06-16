@@ -3,8 +3,23 @@
 
 To use the program as a library, simply copy the `src` folder to your desired destination.
 
-### Simple demo
+### Minimumal setup
+The minimal working setup requires 2 classes: [`Synthetizer` class](Synthetizer-Class) and
+[`SoundFont2` class](SoundFont2-Class).
+
+The setup is initialized as follows:
+```js
+const soundFont = new SoundFont2(/* your file byte array goes here */);
+const synth = new Synthetizer(/* your audioNode */, soundFont);
+```
+
+### Simple MIDI player demo
 This demo demonstrates how to quickly set up a synthetizer and a sequencer to play a MIDI file.
+
+The demo uses 4 classes:
+[`Synthetizer` class](Synthetizer-Class), [`SoundFont2` class](SoundFont2-Class),
+[`MIDI` class](MIDI-Class) and [`Sequencer` class](Sequencer-Class).
+
 #### index.html
 ```html
 <h1>SpessaSynth demo</h1>
