@@ -51,10 +51,9 @@ console.log(preset.program); // for example: 16
 The generator class represents a single SoundFont2 generator.
 ### properties
 #### generatorType
-A string representing the generator type. Exacts shortcuts from the 
-[official specifications](http://www.synthfont.com/sfspec24.pdf) are used.
+The number of the generator type
 ```js
-console.log(generator.generatorType); // for example: "initialAttenuation"
+console.log(generator.generatorType); // for example: 5
 ```
 You can find the names in the `generators.js` file located in `src/soundfont/chunk`.
 #### generatorValue
