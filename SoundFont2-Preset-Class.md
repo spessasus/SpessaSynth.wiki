@@ -55,7 +55,7 @@ The number of the generator type
 ```js
 console.log(generator.generatorType); // for example: 5
 ```
-You can find the names in the `generators.js` file located in `src/soundfont/chunk`.
+You can find the names in the `generators.js` file located in `spessasynth_lib/soundfont/chunk`.
 #### generatorValue
 A signed 16-bit number represeting the generator's value.
 ```js

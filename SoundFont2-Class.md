@@ -5,7 +5,7 @@ This is the module responsible for parsing a SoundFont2 (`.sf2`) file.
 
 ### Importing
 ```js
-import {SoundFont2} from "./src/js/soundfont/soundfont_parser.js";
+import {SoundFont2} from "./spessasynth_lib/soundfont/soundfont_parser.js";
 ```
 
 ### Initialization

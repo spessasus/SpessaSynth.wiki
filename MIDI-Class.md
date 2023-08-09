@@ -3,7 +3,7 @@ This is the module responsible for parsing MIDI files into objects readable by [
 
 ### Importing
 ```js
-import {MIDI} from "./src/js/midi_parser/midi_loader.js";
+import {MIDI} from "./spessasynth_lib/midi_parser/midi_loader.js";
 ```
 
 ### Initialization
@@ -53,6 +53,20 @@ Ordered from last to first, all the tempo changes in the file. Will always conta
        ticks: 0
    }
 ];
+```
+
+### loop
+The points of the loop detected in the MIDI file in ticks. 
+If there's nothing detected, the loop will start from the first NoteOn event and end will be the tick length of the file.
+Current looping detection is: CC 2/4, 116/117 and "start", "loopStart" and "loopEnd" markers.
+```js
+console.log(parsedMIDI.loop); // {start: 1294, end: 49573}
+```
+
+### firstNoteOn
+The tick number of the first noteOn event in the sequence. Can be used to skip the initial silence.
+```js
+console.log(parsedMIDI.firstNoteOn); // 1294
 ```
 
 ### tracks

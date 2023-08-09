@@ -3,7 +3,7 @@ This is the module that plays the [parsed MIDI files](MIDI-Class) using the [`Sy
 
 ### Importing
 ```js
-import {Sequencer} from "./src/js/midi_player/sequencer/sequencer.js";
+import {Sequencer} from "./spessasynth_lib/sequencer/sequencer.js";
 ```
 
 ### Initialization
@@ -27,7 +27,6 @@ Starts playing the sequence. If the sequence was paused, it won't change any con
 sequencer.play(resetTime);
 ```
 - resetTime - boolean, if set to `true` then the playback will start from 0. Defaults to `false`;
-Note that the sequencer will always loop when ended.
 
 ### pause
 Pauses the playback of the sequence.
@@ -53,6 +52,12 @@ else
 {
    console.log("Sequencer playing or stopped!");
 }
+```
+
+### loop
+Boolean that controls if the sequencer loops.
+```js
+sequencer.loop = false; // the playback will stop after reaching the end
 ```
 
 ### currentTime

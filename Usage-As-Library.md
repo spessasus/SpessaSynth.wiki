@@ -1,7 +1,7 @@
 # Library usage
 **The program makes a heavy usage of the ES6 Modules!**
 
-To use the program as a library, simply copy the `src` folder to your desired destination.
+To use the program as a library, simply copy the `spessasynth_lib` folder to your desired destination.
 
 ## Minimal setup
 The minimal working setup requires 2 classes: [`Synthetizer` class](Synthetizer-Class) and
@@ -43,11 +43,11 @@ What the script does:
 
 ```js
 // import the modules
-import { MIDI } from "./src/js/midi_parser/midi_loader.js";
-import { SoundFont2 } from "./src/js/soundfont/soundfont_parser.js";
-import { Sequencer } from "./src/js/midi_player/sequencer/sequencer.js";
-import { Synthetizer } from "./src/js/midi_player/synthetizer/synthetizer.js";
-import {ShiftableByteArray} from "./src/js/utils/shiftable_array.js";
+import { MIDI } from "./spessasynth_lib/midi_parser/midi_loader.js";
+import { SoundFont2 } from "./spessasynth_lib/soundfont/soundfont_parser.js";
+import { Sequencer } from "./spessasynth_lib/sequencer/sequencer.js";
+import { Synthetizer } from "./spessasynth_lib/synthetizer/synthetizer.js";
+import {ShiftableByteArray} from "./spessasynth_lib/utils/shiftable_array.js";
 
 // load the soundfont
 fetch("path/to/your/soundfont.sf2").then(async response => {

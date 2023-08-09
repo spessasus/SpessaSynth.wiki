@@ -3,7 +3,7 @@ This is the main module that generates the sound.
 
 ### Importing
 ```js
-import { Synthetizer } from "./src/js/midi_player/synthetizer/synthetizer.js";
+import { Synthetizer } from "./spessasynth_lib/synthetizer/synthetizer.js";
 ```
 
 ### Initialization
@@ -63,13 +63,7 @@ synth.systemExclusive(messageData);
 ```
 - message data - Uint8Array, the message byte data **Excluding the 0xF0 byte!**
 
-Currently only supports Roland GS Use channel for drums message.
-
-### voicesAmount
-The current amount of voices (notes) playing or during their release phase.
-```js
-console.log(`This synthetizer is currently playing ${synth.voicesAmount} notes!`);
-```
+Refer to [this table](#supported-system-exclusives) for the list of supported System Exclusives.
 
 ### controllerChange
 Sets a given MIDI controller to a given value.
@@ -80,14 +74,34 @@ synth.controllerChange(channel, controllerName, controllerValue);
 - controllerName - the `string` name of the controller to change. Refer to [this table](#supported-controllers) for the list of names and what they do.
 - controllerValue - the value to set the given controller to. Ranges from 0 to 127.
 
-
 ### resetControllers
-Resets all controllers for all channels.
+Resets all controllers to their default values. (for every channel)
 ```js
 synth.resetControllers();
 ```
 
+### transpose
+Transposes the synth up or down in semitones. Floating point values can be used for more precise tuning.
+```js
+synth.transpose(semitones);
+```
+- semitones - the amount of semitones to transpose the synth by. Can be positive or negative or zero. Zero resets the pitch.
+
+### setMainVolume
+Sets the synth's main volume.
+```js
+synth.setMainVolume(volume);
+```
+- volume - the synth's volume. Ranges from 0 to 1.
+
 ## Properties
+
+### voicesAmount
+The current amount of voices (notes) playing or during their release phase.
+```js
+console.log(`This synthetizer is currently playing ${synth.voicesAmount} notes!`);
+```
+
 ### onNoteOn
 This is an assignable function that is fired when the synth receives a noteOn message. (Currently used by the MIDI keyboard)
 ```js
@@ -116,8 +130,14 @@ The connected `AudioContext`'s time.
 console.log(`The current AudioContext's time is ${synth.currentTime}!`); // example usage
 ```
 
+### system
+Indicates the current system the synth is in. Currently, there are: GM, GM2, GS, XG
+```js
+console.log(synth.system); // "gm"
+```
+
 ### highPerformanceMode
-Boolean, if the high performance mode is enabled. High performance mode currently overrides release time to be 50ms.
+Boolean, if the high performance mode is enabled. High performance mode currently overrides release time to be almost instant.
 Intended for "Black MIDIs".
 ```js
 synth.highPerformanceMode = true; // we can now play black MIDIs! >:)
@@ -159,3 +179,13 @@ NRPN MSB | NRPN LSB | Name | Explanation | Default
 1 | 8 | Vibrato rate | Controls the vibrato rate. The calculation to hertz is as follows: `hz = (value / 64) * 8` | 0 (disabled)
 1 | 9 | Vibrato depth | Controls the vibrato depth. Depth ratio is as calculated as follows: `depth = value / 2` | 0 (disabled)
 1 | 10 | Vibrato delay | Controls the vibrato delay. Calculation to seconds is as follows: `(64 / value) / 2`| 0 (disabled)
+
+## Supported System Exclusives
+Below is the list of currently implemented System Exclusive messages.
+Name | Description
+--- | ---
+GM on | Turns the GM mode on. Ignores all the Bank Select controllers.
+GM2 on | Turns the GM2 mode on.
+GS reset | Turns on the Roland GS mode. Acts same as the GM2 mode.
+XG reset | Turns on the Yamaha XG mode. Changes the bank selection system to XG.
+Use for drums part | Can turn the desired channel into a drum channel

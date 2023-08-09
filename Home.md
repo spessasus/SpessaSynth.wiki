@@ -16,5 +16,5 @@ Note that the wiki is still under construction, so some links might not be avail
 - [MIDI keyboard](wiki/MIDI-Keyboard-Class) - Responsible for creating and managing the virtual keyboard on the screen. Also connects to physical MIDI devices using `WEB MIDI API`.
 
 ## Library usage
-The program can be used as a synthetizer library. Go to [this page](wiki/Usage-As-Library) for more.
+The program can be used as a library. Go to [this page](wiki/Usage-As-Library) for more.
 

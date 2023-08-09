@@ -3,7 +3,7 @@ This is the module that is resposible for drawing the waveforms and the notes.
 
 ### Importing
 ```js
-import {Renderer} from "./src/js/ui/renderer.js";
+import {Renderer} from "./website/ui/renderer.js";
 ```
 
 ### Initialization
