@@ -15,48 +15,6 @@ const renderer = new Renderer(channelColors, synth, canvas)
 - canvas - an HTMLCanvasElement. The canvas to render to.
 
 ## Methods
-### startNoteFall
-Makes a note with infinite length start falling from the top.
-```js
-renderer.startNoteFall(midiNote, channel, timeOffsetMs);
-```
-- midiNote - the note to play. Ranges from 0 to 127.
-- channel - the midi channel. Determines the note's color. Ranges from 0 to 15.
-- timeOffsetMs - in miliseconds, how late should the note start. 
-How low the note starts is determined by the `noteFallingTimeMs` and `noteAfterTriggerTimeMs` properties summed. 
-For example, if falling time + after time is 1000ms (one second) and the offset is 500ms (half a second), 
-then the note will instantly fill half of the screen and start falling from there.
-
-### stopNoteFall
-Makes all matching notes stop falling from the top.
-```js
-renderer.stopNoteFall(midiNote, channel, timeOffsetMs);
-```
-- midiNote - the note to stop. Ranges from 0 to 127.
-- channel - the midi channel. Used for detecting notes to stop. Ranges from 0 to 15.
-- timeOffsetMs - in miliseconds, how late should the note get cut off. 
-How low the note gets cut off is determined by the `noteFallingTimeMs` and `noteAfterTriggerTimeMs` properties summed. 
-For example, if falling time + after time is 1000ms (one second) and the offset is 500ms (half a second), 
-then the note will get cut off in the middle of the screen and it's "tail" will start falling from there.
-
-### clearNotes
-Clears all notes instantly.
-```js
-renderer.clearNotes(); // boom, notes are gone >:)
-```
-
-### pause
-Pauses all the notes. **Doesn't affect the waveforms.**
-```js
-renderer.pause(); // freeze!
-```
-
-### resume
-Resumes the notes' fall. **Doesn't affect the waveforms.**
-```js
-renderer.resume(); // go, my notes!
-```
-
 ### render
 Renders a single frame. Usually only internal
 ```js
@@ -66,6 +24,41 @@ renderer.render(auto);
 Useful for integrating into other drawing scripts. Defaults to `true`
 
 ## Properties
+
+### noteTimes
+The MIDI sequence data that is used for the rendering.
+Supplied by the [Sequencer](Sequencer-Class) class.
+It's stored as an array of 16 channels, 
+each channel being an array of events and the index of the first event in the frame.
+Each event has its MIDI note, absolute start time and length, both in seconds.
+```js
+renderer.noteTimes = [
+    {
+        renderStartIndex: 0,
+        notes: [
+            {
+                midiNote: 64, // the MIDI note of the event
+                start: 3.4253, // absolute start time in seconds
+                length: 0.543 // the length of the note in seconds
+            },
+            
+            /*... a whole lot more events go here*/
+        ]
+    },
+    
+    /*... 15 more of these*/
+]
+```
+the `noteTimes` is undefined until the sequencer suppliers it with its `connectRenderer` method.
+
+### renderAnalysers
+A boolean, indicating if the renderer should render the waveforms of the channels.
+Defaults to `true`.
+
+### renderNotes
+A boolean, indicating if the renderer should render the notes stored in `renderer.noteTimes` variable.
+Defaults to `true`.
+
 ### noteFallingTimeMs
 In miliseconds, how long should the note take to fall from the top to the trigger area.
 Sum with `noteAfterTriggerTimeMs` to get the full falling time. Defaults to 1000ms.
