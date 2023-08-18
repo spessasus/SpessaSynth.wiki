@@ -188,4 +188,7 @@ GM on | Turns the GM mode on. Ignores all the Bank Select controllers.
 GM2 on | Turns the GM2 mode on.
 GS reset | Turns on the Roland GS mode. Acts same as the GM2 mode.
 XG reset | Turns on the Yamaha XG mode. Changes the bank selection system to XG.
-Use for drums part | Can turn the desired channel into a drum channel
+Roland GS Use for drums part | Can turn the desired channel into a drum channel.
+Roland Master Volume | Controls the overall synth's volume.
+MIDI Master Volume | Controls the overall synth's volume.
+Roland GS master pan | Controls the synth's stereo output.
