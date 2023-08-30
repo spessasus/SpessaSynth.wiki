@@ -1,114 +1,152 @@
 # Synthetizer Class
+
 This is the main module that generates the sound.
 
 ### Importing
+
 ```js
 import { Synthetizer } from "./spessasynth_lib/synthetizer/synthetizer.js";
 ```
 
 ### Initialization
+
 ```js
 const synth = new Synthetizer(tagetNode, soundFont);
 ```
+
 - targetNode - the AudioNode the synth should play to. Usually AudioContext.destination.
 - soundFont - the parsed soundfont, a `SoundFont2` instance.
 
 ## Methods
+
 ### noteOn
+
 Plays the given note.
+
 ```js
 synth.noteOn(channel, midiNote, velocity, enableDebugging);
 ```
+
 - channel - the MIDI channel to use. Ranges from 0 to 15.
 - midiNote - the note to play. Ranges from 0 to 127.
 - velocity - controls how loud the note is. 127 is normal loudness and 1 is the quietest. Note that velocity of 0 has the same effect as using `noteOff`. Ranges from 0 to 127.
 - enableDebugging - boolean, used only for debugging. When `true`, the console will print out tables of the soundfont generator data used to play the note.
 
 ### noteOff
+
 Stops the given note.
+
 ```js
 synth.noteOff(channel, midiNote);
 ```
+
 - channel - the MIDI channel to use. Ranges from 0 to 15.
 - midiNote - the note to play. Ranges from 0 to 127.
 
 **Note that when `highPerformanceMode` is set to true, the note will always have a release time of 50ms.**
 
 ### stopAll
+
 Stops all notes. Equivalent of MIDI "panic".
+
 ```js
 synth.stopAll();
 ```
 
 ### programChange
+
 Changes the preset for the given channel.
+
 ```js
 synth.programChange(channel, programNumber);
 ```
+
 - channel - the MIDI channel to change. Ranges from 0 to 15.
 - programNumber - the MIDI program number to use. Ranges from 0 to 127. To use other banks, go to [controllerChange](#controllerChange).
 
 ### pitchWheel
+
 Changes the channel's pitch, including the currently playing notes.
+
 ```js
 synth.pitchWheel(channel, MSB, LSB);
 ```
+
 - channel - the MIDI channel to use. Ranges from 0 to 15.
 - MSB and LSB. 7-bit numbers that form a 14-bit pitch bend value. [I highly recommend this article for more info.](https://www.recordingblogs.com/wiki/midi-pitch-wheel-message)
 
 ### systemExclusive
+
 Handles a MIDI System Exclusive message.
+
 ```js
 synth.systemExclusive(messageData);
 ```
+
 - message data - Uint8Array, the message byte data **Excluding the 0xF0 byte!**
 
 Refer to [this table](#supported-system-exclusives) for the list of supported System Exclusives.
 
 ### controllerChange
+
 Sets a given MIDI controller to a given value.
+
 ```js
 synth.controllerChange(channel, controllerName, controllerValue);
 ```
+
 - channel - the MIDI channel to use. Ranges from 0 to 15.
 - controllerName - the `string` name of the controller to change. Refer to [this table](#supported-controllers) for the list of names and what they do.
 - controllerValue - the value to set the given controller to. Ranges from 0 to 127.
 
 ### resetControllers
+
 Resets all controllers to their default values. (for every channel)
+
 ```js
 synth.resetControllers();
 ```
 
 ### transpose
+
 Transposes the synth up or down in semitones. Floating point values can be used for more precise tuning.
+
 ```js
 synth.transpose(semitones);
 ```
+
 - semitones - the amount of semitones to transpose the synth by. Can be positive or negative or zero. Zero resets the pitch.
 
 ### setMainVolume
+
 Sets the synth's main volume.
+
 ```js
 synth.setMainVolume(volume);
 ```
+
 - volume - the synth's volume. Ranges from 0 to 1.
 
 ## Properties
 
 ### voicesAmount
+
 The current amount of voices (notes) playing or during their release phase.
+
 ```js
 console.log(`This synthetizer is currently playing ${synth.voicesAmount} notes!`);
 ```
 
 ### onNoteOn
+
 This is an assignable function that is fired when the synth receives a noteOn message. (Currently used by the MIDI keyboard)
+
 ```js
 synth.onNoteOn = (midiNote, channel, velocity, volume, expression) => {
    console.log(`Note ${midiNote} on! ch: ${channel}, v: ${velocity}, vol: ${volume}, exp: ${expression}`);
 } // example usage
 ```
+
 - midiNote - the MIDI note that was played. Ranges from 0 to 127.
 - channel - the MIDI channel that the note was played on. Ranges from 0 to 15.
 - velocity - the note's velocity. Ranges fromm 0 to 127.
@@ -116,79 +154,96 @@ synth.onNoteOn = (midiNote, channel, velocity, volume, expression) => {
 - expression - the channel's expression. Ranges from 0 to 1 (float).
 
 ### onNoteOff
+
 This is an assignable function that is fired when the synth receives a noteOff message. (Currently used by the MIDI keyboard)
+
 ```js
 synth.onNoteOff = (midiNote) => {
    console.log(`Note ${midiNote} off!`);
 } // example usage
 ```
+
 - midiNote - the MIDI note that was stopped. Ranges from 0 to 127.
 
 ### currentTime
+
 The connected `AudioContext`'s time.
+
 ```js
 console.log(`The current AudioContext's time is ${synth.currentTime}!`); // example usage
 ```
 
 ### system
+
 Indicates the current system the synth is in. Currently, there are: GM, GM2, GS, XG
+
 ```js
 console.log(synth.system); // "gm"
 ```
 
 ### highPerformanceMode
+
 Boolean, if the high performance mode is enabled. High performance mode currently overrides release time to be almost instant.
 Intended for "Black MIDIs".
+
 ```js
 synth.highPerformanceMode = true; // we can now play black MIDIs! >:)
 ```
 
 ## Supported controllers
+
 Below is the list of currently implemented controllers.
-Controller name | Value | Explanation | Default value
---- | --- | --- | ---
-`Bank Select` | The bank number (0 - 127) | Changes the bank number that is used in programChange. Note that it doesn't change the preset on its own. | 0
-`Main Volume` | The volume (0 - 127) 0 is silent, 127 is normal volume | Changes the channel's volume. For more precision, use the LSB which is described below. | 127
-`LSB for Control 7 (Main Volume)` | The fine value of the volume. (0 - 127) | Controls volume with more precision (eg. if the main volume is set to 64 and lsb is set to 20, the final value is 8212 / 16384. | 127
-`Sustain Pedal` | 0 - 63 is off 64 - 127 is on | Holds the noteOff messages until the pedal is off, then stops them all at once. | 0
-`Pan` | 0 is left, 64 is middle, 127 is right | Controls the channel's stereo balance | 64
-`All Notes Off` or `All Sound Off` | Not Applicable | Stops all the notes. Equivalent to MIDI "panic". | N.A.
-`Expression controller` | The expression (0 - 127) 0 is silent, 127 is normal volume | Works exactly like Main Volume, but it's independent. Also supports LSB. | 127
-`LSB for Control 11 (Expression Controller)` | The fine value of the expression. (0 - 127) | Controls expression with more precision (eg. if the expression is set to 64 and lsb is set to 20, the final value is 8212 / 16384. | 127
-`Reset All Controllers` | Not Applicable | Resets all controllers to their default values. | N.A.
-`Registered Parameter Number MSB` | Parameter number (0 - 127) | Selects a Registered Parameter's Coarse to the given value. [Here are the currently supported values.](#supported-registered-parameters.) | none
-`Registered Parameter Number LSB` | Parameter number (0 - 127) | Selects a Registered Parameter's Fine to the given value. [Here are the currently supported values.](#supported-registered-parameters) | none
-`Non-Registered Parameter Number MSB` | Parameter number (0 - 127) | Selects a Non-Registered Parameter's Coarse to the given value. [Here are the currently supported values.](#supported-non-registered-parameters.) | none
-`Non-Registered Parameter Number LSB` | Parameter number (0 - 127) | Selects a Non-Registered Parameter's Fine to the given value. [Here are the currently supported values.](#supported-non-registered-parameters) | none
-`Data Entry MSB`| Data entry value (0 - 127) | This is sets the selected RP or NRP to the given value. Note that the RPN and NRPN controlles only select the parameter, while this controller actually sets the values. | none
+
+| Controller name                              | Value                                                           | Explanation                                                                                                                                                              | Default value |
+|----------------------------------------------|-----------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------|
+| `Bank Select`                                | The bank number (0 - 127)                                       | Changes the bank number that is used in programChange. Note that it doesn't change the preset on its own.                                                                | 0             |
+| `Main Volume`                                | The volume (0 - 127) 0 is silent, 127 is normal volume          | Changes the channel's volume. For more precision, use the LSB which is described below.                                                                                  | 127           |
+| `LSB for Control 7 (Main Volume)`            | The fine value of the volume. (0 - 127)                         | Controls volume with more precision (eg. if the main volume is set to 64 and lsb is set to 20, the final value is 8212 / 16384.                                          | 127           |
+| `Sustain Pedal`                              | 0 - 63 is off 64 - 127 is on                                    | Holds the noteOff messages until the pedal is off, then stops them all at once.                                                                                          | 0             |
+| `Pan`                                        | 0 is left, 64 is middle, 127 is right                           | Controls the channel's stereo balance                                                                                                                                    | 64            |
+| `All Notes Off` or `All Sound Off`           | Not Applicable                                                  | Stops all the notes. Equivalent to MIDI "panic".                                                                                                                         | N.A.          |
+| `Expression controller`                      | The expression (0 - 127) 0 is silent, 127 is normal volume      | Works exactly like Main Volume, but it's independent. Also supports LSB.                                                                                                 | 127           |
+| `LSB for Control 11 (Expression Controller)` | The fine value of the expression. (0 - 127)                     | Controls expression with more precision (eg. if the expression is set to 64 and lsb is set to 20, the final value is 8212 / 16384.                                       | 127           |
+| `Modulation Wheel`                           | The modulation depth (0 - 127) mapped to max 50 cents of detune | Controls the vibrato for the given patch                                                                                                                                 | 0             |
+| `Reset All Controllers`                      | Not Applicable                                                  | Resets all controllers to their default values.                                                                                                                          | N.A.          |
+| `Registered Parameter Number MSB`            | Parameter number (0 - 127)                                      | Selects a Registered Parameter's Coarse to the given value. [Here are the currently supported values.](#supported-registered-parameters.)                                | none          |
+| `Registered Parameter Number LSB`            | Parameter number (0 - 127)                                      | Selects a Registered Parameter's Fine to the given value. [Here are the currently supported values.](#supported-registered-parameters)                                   | none          |
+| `Non-Registered Parameter Number MSB`        | Parameter number (0 - 127)                                      | Selects a Non-Registered Parameter's Coarse to the given value. [Here are the currently supported values.](#supported-non-registered-parameters.)                        | none          |
+| `Non-Registered Parameter Number LSB`        | Parameter number (0 - 127)                                      | Selects a Non-Registered Parameter's Fine to the given value. [Here are the currently supported values.](#supported-non-registered-parameters)                           | none          |
+| `Data Entry MSB`                             | Data entry value (0 - 127)                                      | This is sets the selected RP or NRP to the given value. Note that the RPN and NRPN controlles only select the parameter, while this controller actually sets the values. | none          |
 
 ## Supported Registered Parameters
 
 Below is the list of currently implemented Registered-Parameters.
-RPN MSB | RPN LSB | Name | Explanation | Default
---- | --- | --- | --- | ---
-0 | 0 | Pitch Wheel range | The range in semitones of the `synth.pitchWheel()` method. | 2 semitones
-0 | 1 or 2 | Channel Coarse Tuning | The channel's tuning in semitones | No tuning (0 semitones)
-127 | 127 | Reset parameters | Resets all parameters | N.A.
+
+| RPN MSB | RPN LSB | Name                  | Explanation                                                | Default                 |
+|---------|---------|-----------------------|------------------------------------------------------------|-------------------------|
+| 0       | 0       | Pitch Wheel range     | The range in semitones of the `synth.pitchWheel()` method. | 2 semitones             |
+| 0       | 1 or 2  | Channel Coarse Tuning | The channel's tuning in semitones                          | No tuning (0 semitones) |
+| 127     | 127     | Reset parameters      | Resets all parameters                                      | N.A.                    |
 
 ## Supported Non Registered Parameters
 
 Below is the list of currently implemented Non-Registered-Parameters.
-NRPN MSB | NRPN LSB | Name | Explanation | Default
---- | --- | --- | --- | ---
-1 | 8 | Vibrato rate | Controls the vibrato rate. The calculation to hertz is as follows: `hz = (value / 64) * 8` | 0 (disabled)
-1 | 9 | Vibrato depth | Controls the vibrato depth. Depth ratio is as calculated as follows: `depth = value / 2` | 0 (disabled)
-1 | 10 | Vibrato delay | Controls the vibrato delay. Calculation to seconds is as follows: `(64 / value) / 2`| 0 (disabled)
+
+| NRPN MSB | NRPN LSB | Name          | Explanation                                                                                | Default      |
+|----------|----------|---------------|--------------------------------------------------------------------------------------------|--------------|
+| 1        | 8        | Vibrato rate  | Controls the vibrato rate. The calculation to hertz is as follows: `hz = (value / 64) * 8` | 0 (disabled) |
+| 1        | 9        | Vibrato depth | Controls the vibrato depth. Depth ratio is as calculated as follows: `depth = value / 2`   | 0 (disabled) |
+| 1        | 10       | Vibrato delay | Controls the vibrato delay. Calculation to seconds is as follows: `(64 / value) / 2`       | 0 (disabled) |
 
 ## Supported System Exclusives
+
 Below is the list of currently implemented System Exclusive messages.
-Name | Description
---- | ---
-GM on | Turns the GM mode on. Ignores all the Bank Select controllers.
-GM2 on | Turns the GM2 mode on.
-GS reset | Turns on the Roland GS mode. Acts same as the GM2 mode.
-XG reset | Turns on the Yamaha XG mode. Changes the bank selection system to XG.
-Roland GS Use for drums part | Can turn the desired channel into a drum channel.
-Roland Master Volume | Controls the overall synth's volume.
-MIDI Master Volume | Controls the overall synth's volume.
-Roland GS master pan | Controls the synth's stereo output.
+
+| Name                         | Description                                                           |
+|------------------------------|-----------------------------------------------------------------------|
+| GM on                        | Turns the GM mode on. Ignores all the Bank Select controllers.        |
+| GM2 on                       | Turns the GM2 mode on.                                                |
+| GS reset                     | Turns on the Roland GS mode. Acts same as the GM2 mode.               |
+| XG reset                     | Turns on the Yamaha XG mode. Changes the bank selection system to XG. |
+| Roland GS Use for drums part | Can turn the desired channel into a drum channel.                     |
+| Roland Master Volume         | Controls the overall synth's volume.                                  |
+| MIDI Master Volume           | Controls the overall synth's volume.                                  |
+| Roland GS master pan         | Controls the synth's stereo output.                                   |
+
