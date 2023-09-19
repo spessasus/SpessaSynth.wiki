@@ -8,9 +8,9 @@ import {Sequencer} from "./spessasynth_lib/sequencer/sequencer.js";
 
 ### Initialization
 ```js
-const sequencer = new Sequencer(parsedMidi, synth);
+const sequencer = new Sequencer(parsedMidis, synth);
 ```
-- parsedMidi - the parsed MIDI file to play, an instance of the [`MIDI` class](MIDI-Class).
+- parsedMidis - an array of the parsed MIDI files to play, instances of the [`MIDI` class](MIDI-Class).
 - synth - the synthetizer to use. An instance of the [`Synthetizer` class](Synthetizer-Class).
 
 ## Methods
@@ -38,6 +38,18 @@ sequencer.pause();
 Stops the playback of the sequence. Currently only used internally by the `pause` function.
 ```js
 sequencer.stop();
+```
+
+### nextSong
+Plays the next song in the list.
+```js
+sequencer.nextSong();
+```
+
+### previousSong
+Plays the previous song in the list.
+```js
+sequencer.previousSong();
 ```
 
 ## Properties
