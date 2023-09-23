@@ -32,7 +32,7 @@ The demo uses 4 classes:
 #### main.js
 What the script does:
 1. Imports the necessary variables
-2. `fetch`-es the `path/to/your/soundfont.sf2`, then reads it using [ReadableStream](https://developer.mozilla.org/en-US/docs/Web/API/ReadableStream)
+2. `fetch`-es the `path/to/your/soundfont.sf2`, then converts it to a `ShiftableByteArray`
 3. Parses the read file using `SoundFont2`
 4. Initializes an `AudioContext` and a `Synthetizer` instance with the parsed soundfont
 5. Adds an `EventListener` for the file input:
@@ -47,73 +47,132 @@ import { MIDI } from "./spessasynth_lib/midi_parser/midi_loader.js";
 import { SoundFont2 } from "./spessasynth_lib/soundfont/soundfont_parser.js";
 import { Sequencer } from "./spessasynth_lib/sequencer/sequencer.js";
 import { Synthetizer } from "./spessasynth_lib/synthetizer/synthetizer.js";
-import {ShiftableByteArray} from "./spessasynth_lib/utils/shiftable_array.js";
+import { ShiftableByteArray } from "./spessasynth_lib/utils/shiftable_array.js";
 
 // load the soundfont
-fetch("path/to/your/soundfont.sf2").then(async response => {
-    // the soundFont files are large, so we need to use readableStreams
+fetch("soundfont.sf2").then(async response => {
+   // load the soundfont into a byte array
+   let dataArray = new ShiftableByteArray(await response.arrayBuffer());
+   document.getElementById("message").innerText = "SoundFont has been loaded!";
 
-    // get the file size
-    let size = response.headers.get("content-length");
+   // parse the soundFont
+   const soundFont = new SoundFont2(dataArray);
 
-    // get the reader
-    let reader = await (await response.body).getReader();
+   // add an event listener for the file inout
+   document.getElementById("midi_input").addEventListener("change", async event => {
+      // check if any files are added
+      if (!event.target.files[0]) {
+         return;
+      }
+      const file = event.target.files[0];
+      const fileByteArray = new ShiftableByteArray(await file.arrayBuffer()); // convert the file to a byte array
+      const parsedMidi = new MIDI(fileByteArray);                             // parse the MIDI file
+      const context = new AudioContext();                                     // create an audioContext
+      const synth = new Synthetizer(context.destination, soundFont);          // create the synthetizer
+      const seq = new Sequencer([parsedMidi], synth);                         // create the sequencer (it can accept multiple files so we need to pass an array)
+      seq.play();                                                             // play the midi
+   })
+});
+```
+It's that simple!
 
-    // indicates if the readableStream has ended
-    let done = false;
+## A more advanced demo
+The code above is very basic, it only allows to upload a midi file.
+We can add more features such as play/pause and time controls to our player without much effort.
 
-    // initialize a new ShitabeByteArray(Uint8Array) of the size
-    let dataArray = new ShiftableByteArray(parseInt(size));
+Let's add some control buttons:
+#### index2.html
+```html
+<h1>SpessaSynth demo</h1>
+<p id="message">Please wait for the soundFont to load.</p>
+<input type="file" id="midi_input" multiple accept="audio/mid">
+<br><br>
+<input type="range" min="0" max="1000" value="0" id="progress">
+<br>
 
-    // index of the byte
-    let offset = 0;
-    do {
-        // read a fragment
-        let readData = await reader.read();
+<button id="previous">Previous song</button>
+<button id="pause">Pause</button>
+<button id="next">Next song</button>
 
-        // if the stream is still open
-        if (readData.value) {
-            // put the read data into the array and move the offset
-            dataArray.set(readData.value, offset);
-            offset += readData.value.length;
-        }
-        // repeat until the stream has ended
-        done = readData.done;
-    }while (!done);
 
-    console.log("The soundfont has been loaded!");
+<!-- note the type="module" -->
+<script src="advanced.js" type="module"></script>
+```
+
+Now we need to add functionality to those buttons:
+- Input can now accept more files
+- Previous song button
+- Pause button
+- Next song button
+- Song progress slider
+#### advanced.js
+```js
+// import the modules
+import { MIDI } from "./spessasynth_lib/midi_parser/midi_loader.js";
+import { SoundFont2 } from "./spessasynth_lib/soundfont/soundfont_parser.js";
+import { Sequencer } from "./spessasynth_lib/sequencer/sequencer.js";
+import { Synthetizer } from "./spessasynth_lib/synthetizer/synthetizer.js";
+import { ShiftableByteArray } from "./spessasynth_lib/utils/shiftable_array.js";
+
+// load the soundfont
+fetch("soundfont.sf2").then(async response => {
+    // load the soundfont into a byte array
+    let dataArray = new ShiftableByteArray(await response.arrayBuffer());
     document.getElementById("message").innerText = "SoundFont has been loaded!";
 
     // parse the soundFont
     const soundFont = new SoundFont2(dataArray);
 
-    // add an event listener
+    // add an event listener for the file inout
     document.getElementById("midi_input").addEventListener("change", async event => {
         // check if any files are added
-        if(!event.target.files[0])
-        {
+        if (!event.target.files[0]) {
             return;
         }
-        const file = event.target.files[0];
+        // parse all the files
+        const parsedSongs = [];
+        for (let file of event.target.files) {
+            const array = new ShiftableByteArray(await file.arrayBuffer());
+            parsedSongs.push(new MIDI(array));
+        };
+        const context = new AudioContext();                                     // create an audioContext
+        const synth = new Synthetizer(context.destination, soundFont);          // create the synthetizer
+        const seq = new Sequencer(parsedSongs, synth);                          // create the sequencer with out parsed midis
+        seq.play();                                                             // play the midi
+        seq.loop = false;                                                       // the sequencer loops a single song by default
 
-        // convert the file to a byte array
-        const fileByteArray = new ShiftableByteArray(await file.arrayBuffer());
+        // make the slider move with the song
+        let slider = document.getElementById("progress");
+        setInterval(() => {
+            // slider ranges from 0 to 1000
+            slider.value = (seq.currentTime / seq.duration) * 1000;
+        }, 1000);
 
-        // parse the MIDI file
-        const parsedMidi = new MIDI(fileByteArray);
+        // add time adjustment
+        slider.onchange = () => {
+            // calculate the time
+            let targetTime = (slider.value / 1000) * seq.duration;
+            seq.currentTime = targetTime; // switch the time (the sequencer adjusts automatically)
+        }
 
-        // create an audioContext
-        const context = new AudioContext();
+        // add button controls
+        document.getElementById("previous").onclick = () => {
+            seq.previousSong(); // go back by one song
+        }
+        document.getElementById("pause").onclick = () => {
+            if (seq.paused) {
+                document.getElementById("pause").innerText = "Pause";
+                seq.play(); // resume
+            }
+            else {
+                document.getElementById("pause").innerText = "Resume";
+                seq.pause(); // pause
 
-        // create the synthetizer
-        const synth = new Synthetizer(context.destination, soundFont);
-
-        // create the sequencer
-        const seq = new Sequencer(parsedMidi, synth);
-
-        // play
-        seq.play();
-    })
+            }
+        }
+        document.getElementById("next").onclick = () => {
+            seq.nextSong(); // go to next song
+        }
+    });
 });
 ```
-you can also use `File` to pass the soundFont to the library, as long as you convert it to `ShiftableByteArray`.
