@@ -57,7 +57,7 @@ fetch("soundfont.sf2").then(async response => {
 
    // parse the soundFont
    const soundFont = new SoundFont2(dataArray);
-
+   
    // add an event listener for the file inout
    document.getElementById("midi_input").addEventListener("change", async event => {
       // check if any files are added
@@ -68,9 +68,12 @@ fetch("soundfont.sf2").then(async response => {
       const fileByteArray = new ShiftableByteArray(await file.arrayBuffer()); // convert the file to a byte array
       const parsedMidi = new MIDI(fileByteArray);                             // parse the MIDI file
       const context = new AudioContext();                                     // create an audioContext
-      const synth = new Synthetizer(context.destination, soundFont);          // create the synthetizer
-      const seq = new Sequencer([parsedMidi], synth);                         // create the sequencer (it can accept multiple files so we need to pass an array)
-      seq.play();                                                             // play the midi
+      // add the worklet
+      context.audioWorklet.addModule("./spessasynth_lib/synthesizer/worklet_system/channel_processor.js").then(() => {
+         const synth = new Synthetizer(context.destination, soundFont);          // create the synthetizer
+         const seq = new Sequencer([parsedMidi], synth);                         // create the sequencer (it can accept multiple files so we need to pass an array)
+         seq.play();                                                             // play the midi
+      });
    })
 });
 ```
@@ -135,44 +138,46 @@ fetch("soundfont.sf2").then(async response => {
             const array = new ShiftableByteArray(await file.arrayBuffer());
             parsedSongs.push(new MIDI(array));
         };
-        const context = new AudioContext();                                     // create an audioContext
-        const synth = new Synthetizer(context.destination, soundFont);          // create the synthetizer
-        const seq = new Sequencer(parsedSongs, synth);                          // create the sequencer with out parsed midis
-        seq.play();                                                             // play the midi
-        seq.loop = false;                                                       // the sequencer loops a single song by default
+       context.audioWorklet.addModule("./spessasynth_lib/synthesizer/worklet_system/channel_processor.js").then(() => {
+          const context = new AudioContext();                                     // create an audioContext
+          const synth = new Synthetizer(context.destination, soundFont);          // create the synthetizer
+          const seq = new Sequencer(parsedSongs, synth);                          // create the sequencer with out parsed midis
+          seq.play();                                                             // play the midi
+          seq.loop = false;                                                       // the sequencer loops a single song by default
 
-        // make the slider move with the song
-        let slider = document.getElementById("progress");
-        setInterval(() => {
-            // slider ranges from 0 to 1000
-            slider.value = (seq.currentTime / seq.duration) * 1000;
-        }, 1000);
+          // make the slider move with the song
+          let slider = document.getElementById("progress");
+          setInterval(() => {
+             // slider ranges from 0 to 1000
+             slider.value = (seq.currentTime / seq.duration) * 1000;
+          }, 1000);
 
-        // add time adjustment
-        slider.onchange = () => {
-            // calculate the time
-            let targetTime = (slider.value / 1000) * seq.duration;
-            seq.currentTime = targetTime; // switch the time (the sequencer adjusts automatically)
-        }
+          // add time adjustment
+          slider.onchange = () => {
+             // calculate the time
+             let targetTime = (slider.value / 1000) * seq.duration;
+             seq.currentTime = targetTime; // switch the time (the sequencer adjusts automatically)
+          }
 
-        // add button controls
-        document.getElementById("previous").onclick = () => {
-            seq.previousSong(); // go back by one song
-        }
-        document.getElementById("pause").onclick = () => {
-            if (seq.paused) {
+          // add button controls
+          document.getElementById("previous").onclick = () => {
+             seq.previousSong(); // go back by one song
+          }
+          document.getElementById("pause").onclick = () => {
+             if (seq.paused) {
                 document.getElementById("pause").innerText = "Pause";
                 seq.play(); // resume
-            }
-            else {
+             }
+             else {
                 document.getElementById("pause").innerText = "Resume";
                 seq.pause(); // pause
 
-            }
-        }
-        document.getElementById("next").onclick = () => {
-            seq.nextSong(); // go to next song
-        }
+             }
+          }
+          document.getElementById("next").onclick = () => {
+             seq.nextSong(); // go to next song
+          }
+       });
     });
 });
 ```
