@@ -20,11 +20,11 @@ const synth = new Synthetizer(tagetNode, soundFont);
 ***Note that you need to add the worklet processor for the synthesizer to work!***
 
 ```js
-context.audioWorklet.addModule("./spessasynth_lib/synthesizer/worklet_system/channel_processor.js")
+context.audioWorklet.addModule("./spessasynth_lib/synthetizer/worklet_system/channel_processor.js")
 ```
 
 If you don't want or can't (your website doesn't support HTTPS) use the worklet system,
-change the line 60 of `synthesizer.js` to use `MidiChannel` instead of `WorkletChannel`.
+change the line 60 of `synthetizer.js` to use `MidiChannel` instead of `WorkletChannel`.
 This will make the synth fall back to the native system.
 
 ## Methods
