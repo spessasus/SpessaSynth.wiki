@@ -138,6 +138,13 @@ synth.setMainVolume(volume);
 
 - volume - the synth's volume. Ranges from 0 to 1.
 
+### addNewChannel
+
+Adds a new channel. Invokes a `newchannel` event.
+```js
+synth.addNewChannel();
+```
+
 ## Properties
 
 ### voicesAmount
