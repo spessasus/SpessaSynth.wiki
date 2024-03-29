@@ -29,6 +29,16 @@ This will make the synth fall back to the native system.
 
 ## Methods
 
+### sendMessage
+
+Sends a raw MIDI message to the synthesizer. Calls noteOn, noteOff, etc. internally.
+
+```js
+synth.sendMessage(message);
+```
+
+- message - an array of numbers. Each number represents a byte of the MIDI message.
+
 ### noteOn
 
 Plays the given note.
@@ -221,8 +231,9 @@ Below is the list of controllers supported by default.
 | 123 or 120 | All Notes Off or All Sound Off      | Not Applicable                                                               | Stops all the notes. Equivalent to MIDI "panic".                                                                                                                         | N.A.          |
 | 11         | Expression controller               | The expression (0 - 127) 0 is silent, 127 is normal volume                   | Works exactly like Main Volume, but it's independent.                                                                                                                    | 127           |
 | 1          | Modulation Wheel                    | The modulation depth (0 - 127) mapped to max 50 cents of detune              | Controls the vibrato for the given patch.                                                                                                                                | 0             |
+| 91         | Effects 1 Depth (reverb)            | The reverb depth (0 - 127)                                                   | Controls the reverb effect send for the given channel.                                                                                                                   | 0             |
 | 92         | Effects 2 Depth (tremolo)           | The tremolo depth (0 - 127) mapped to 25dB of loudness variation             | Controls the tremolo (trembling) effect for the given patch.                                                                                                             | 0             |
-| 92         | Effects 3 Depth (chorus)            | The chorus depth (0 - 127)                                                   | Controls the chorus effect for the given channel.                                                                                                                        | 0             |
+| 93         | Effects 3 Depth (chorus)            | The chorus depth (0 - 127)                                                   | Controls the chorus effect for the given channel.                                                                                                                        | 0             |
 | 72         | Release Time                        | The release time (0- 127) 64 is normal, 0 is the fastest, 127 is the slowest | Controls the release time for the given patch.                                                                                                                           | 64            |
 | 74         | Brightness                          | The brightness (0- 127) 64 is normal, 0 is muffled, 127 is most clear        | Controls the brightness (lowpass frequency) of the given patch.                                                                                                          | 64            |
 | 121        | Reset All Controllers               | Not Applicable                                                               | Resets all controllers to their default values.                                                                                                                          | N.A.          |
