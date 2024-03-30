@@ -157,6 +157,11 @@ synth.addNewChannel();
 
 ## Properties
 
+### eventHandler
+
+The synthesizer's event handler. Refer to [Event handling](#event-handling) for more.
+
+
 ### voicesAmount
 
 The current amount of voices (notes) playing or during their release phase.
@@ -164,34 +169,6 @@ The current amount of voices (notes) playing or during their release phase.
 ```js
 console.log(`This synthetizer is currently playing ${synth.voicesAmount} notes!`);
 ```
-
-### onNoteOn
-
-This is an assignable function that is fired when the synth receives a noteOn message. (Currently used by the MIDI keyboard)
-
-```js
-synth.onNoteOn = (midiNote, channel, velocity, volume, expression) => {
-   console.log(`Note ${midiNote} on! ch: ${channel}, v: ${velocity}, vol: ${volume}, exp: ${expression}`);
-} // example usage
-```
-
-- midiNote - the MIDI note that was played. Ranges from 0 to 127.
-- channel - the MIDI channel that the note was played on. Ranges from 0 to 15.
-- velocity - the note's velocity. Ranges fromm 0 to 127.
-- volume - the channel's volume. Ranges from 0 to 1 (float).
-- expression - the channel's expression. Ranges from 0 to 1 (float).
-
-### onNoteOff
-
-This is an assignable function that is fired when the synth receives a noteOff message. (Currently used by the MIDI keyboard)
-
-```js
-synth.onNoteOff = (midiNote) => {
-   console.log(`Note ${midiNote} off!`);
-} // example usage
-```
-
-- midiNote - the MIDI note that was stopped. Ranges from 0 to 127.
 
 ### currentTime
 
@@ -216,6 +193,15 @@ Intended for "Black MIDIs".
 
 ```js
 synth.highPerformanceMode = true; // we can now play black MIDIs! >:)
+```
+
+### synthesisMode
+
+Accepts two values `"worklet"` and `"legacy"`. Represets the system that the synth uses to make sound. 
+`Worklet` has more features and works better. Defaults to `worklet`. Use `legacy` only where `AudioWorklets` are unavailable (eg. HTTP).
+
+```js
+synth.synthesisMode = "legacy"; // the synth will switch to the legacy mode. Note that this will reset the controllers.
 ```
 
 ## Default Supported Controllers
@@ -277,4 +263,42 @@ Below is the list of currently implemented System Exclusive messages.
 | Roland Master Volume         | Controls the overall synth's volume.                                  |
 | MIDI Master Volume           | Controls the overall synth's volume.                                  |
 | Roland GS master pan         | Controls the synth's stereo output.                                   |
+
+## Event handling
+
+The synthesizer supports event handling. For example the `MidiKeyboard` uses handling to visualize keypresses.
+
+Use the property `.eventHandler` to access the system.
+
+### Adding event listener
+
+```js
+eventHandler.addEvent(name, id, callback);
+```
+
+ - name - the type of the event. refer to the table below.
+ - id - unique id for the event listener. Can be anything, as long as it's unique.
+ - callback. a fuction that gets called on the event. Callback takes an `object` argument. The properties depend on the event type. Refer to the table below.
+
+### Removing event listener
+
+```js
+eventHandler.removeEvent(name, id);
+```
+
+- name - the type of the event.
+- id - the unique id of the event you wish to remove.
+
+## Event types
+| Name               | Description                            | Callback Properties                                                                                                                                                                                      |
+|--------------------|----------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `noteoff`          | Note off message                       | midiNote: number - the note that was released,<br/> channel: number - the channel number which got the note released                                                                                     |
+| `noteon`           | Note on message                        | midiNote: number - the note that was pressed,<br/> channel: number - the channel that the note was played on,<br/>  velocty: the velocity of the note                                                    |
+| `pitchwheel`       | Pitch wheel message                    | channel: number - the the channel that was pitch bent,<br/> MSB: number - Most Significant byte of the message,<br/> LSB: number - least significant byte of the message                                 |
+| `controllerchange` | Controller change message              | channel: number - the channel that CC was changed on, <br/> controllerNumber: number - the number of the MIDI controller list.<br/> controllerValue: number - the new value of the controller            |
+| `programchange`    | Program change message                 | channel: number - the channel that had its program changed<br/> preset: Preset - [The preset](SoundFont2-Preset-Class.md) that was set                                                                   |
+| `drumchange`       | Channel's drum mode was changed        | channel: number - the channel, <br/> isDrumChannel: boolean - if the channel is now a drum channel or not                                                                                                |
+| `stopall`          | All voices were stopped                | None                                                                                                                                                                                                     |
+| `newchannel`       | A new channel was added to the synth   | SPECIAL CASE: the object is the newly added `WorkletChannel` or `MidiChannel` that was added, it is NOT a property! This can be useful in adding the new controller rack. (eg. SpessaSynth's controller) |
+
 
