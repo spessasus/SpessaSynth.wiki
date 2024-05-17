@@ -43,6 +43,8 @@ synth.sendMessage(message);
 
 Plays the given note.
 
+Note: this function is async, due to the potential of loading an sf3 compressed sample.
+
 ```js
 synth.noteOn(channel, midiNote, velocity, enableDebugging);
 ```
