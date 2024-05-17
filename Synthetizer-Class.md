@@ -138,6 +138,18 @@ Resets all controllers to their default values. (for every channel)
 synth.resetControllers();
 ```
 
+### lockController
+
+Causes the given midi channel to ignore controller messages for the given controller number.
+
+```js
+synth.lockController(channel, controllerNumber, isLocked);
+```
+
+- channel - the channel to lock. Ranges from 0 to 15.
+- controllerNumber - the MIDI CC to lock. Ranges from 0 to 127.
+- isLocked - boolena, if true then locked, if false then unlocked.
+
 ### transpose
 
 Transposes the synth up or down in semitones. Floating point values can be used for more precise tuning.
