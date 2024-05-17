@@ -23,6 +23,16 @@ const synth = new Synthetizer(tagetNode, soundFont);
 context.audioWorklet.addModule("./spessasynth_lib/synthetizer/worklet_system/channel_processor.js")
 ```
 
+
+### SoundFont3 support
+The synth's needs `stbvorbis.js` to decompress sf3 formats. If you want to support it,
+you must include it as a `<script>` tag. The file is located in `spessasynth_lib/utils`. 
+`stbvorbis_asm.js` is needed to support Safari (iOS).
+```html
+<script src='spessasynth_lib/utils/stbvorbis.js'></script>
+<!-- this is an example! the file path may vary depending on where you put spessasynth_lib -->
+```
+
 If you don't want or can't (your website doesn't support HTTPS) use the worklet system,
 change the line 60 of `synthetizer.js` to use `MidiChannel` instead of `WorkletChannel`.
 This will make the synth fall back to the native system.
@@ -42,8 +52,6 @@ synth.sendMessage(message);
 ### noteOn
 
 Plays the given note.
-
-Note: this function is async, due to the potential of loading an sf3 compressed sample.
 
 ```js
 synth.noteOn(channel, midiNote, velocity, enableDebugging);
