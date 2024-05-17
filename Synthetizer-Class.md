@@ -165,6 +165,16 @@ Adds a new channel. Invokes a `newchannel` event.
 synth.addNewChannel();
 ```
 
+### reloadSoundfont
+
+Changes the soundfont of a Synthesizer's instance.
+
+```js
+synth.reloadSoundFont(soundFont);
+```
+
+- soundFont - the soundfont to change to, a `SoundFont2` instance.
+
 ## Properties
 
 ### eventHandler
