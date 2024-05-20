@@ -148,7 +148,18 @@ synth.lockController(channel, controllerNumber, isLocked);
 
 - channel - the channel to lock. Ranges from 0 to 15.
 - controllerNumber - the MIDI CC to lock. Ranges from 0 to 127.
-- isLocked - boolena, if true then locked, if false then unlocked.
+- isLocked - boolean, if true then locked, if false then unlocked.
+
+### muteChannel
+
+Mutes or unmutes a given channel
+
+```js
+synth.muteChannel(channel, isMuted);
+```
+
+- channel - the channel to mute/unmute. Usually ranges from 0 to 15.
+- isMuted - if the channel should be muted. boolean.
 
 ### transpose
 
@@ -322,15 +333,16 @@ eventHandler.removeEvent(name, id);
 - id - the unique id of the event you wish to remove.
 
 ## Event types
-| Name               | Description                            | Callback Properties                                                                                                                                                                                      |
-|--------------------|----------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `noteoff`          | Note off message                       | midiNote: number - the note that was released,<br/> channel: number - the channel number which got the note released                                                                                     |
-| `noteon`           | Note on message                        | midiNote: number - the note that was pressed,<br/> channel: number - the channel that the note was played on,<br/>  velocty: the velocity of the note                                                    |
-| `pitchwheel`       | Pitch wheel message                    | channel: number - the the channel that was pitch bent,<br/> MSB: number - Most Significant byte of the message,<br/> LSB: number - least significant byte of the message                                 |
-| `controllerchange` | Controller change message              | channel: number - the channel that CC was changed on, <br/> controllerNumber: number - the number of the MIDI controller list.<br/> controllerValue: number - the new value of the controller            |
-| `programchange`    | Program change message                 | channel: number - the channel that had its program changed<br/> preset: Preset - [The preset](SoundFont2-Preset-Class.md) that was set                                                                   |
-| `drumchange`       | Channel's drum mode was changed        | channel: number - the channel, <br/> isDrumChannel: boolean - if the channel is now a drum channel or not                                                                                                |
-| `stopall`          | All voices were stopped                | None                                                                                                                                                                                                     |
-| `newchannel`       | A new channel was added to the synth   | SPECIAL CASE: the object is the newly added `WorkletChannel` or `MidiChannel` that was added, it is NOT a property! This can be useful in adding the new controller rack. (eg. SpessaSynth's controller) |
+| Name               | Description                          | Callback Properties                                                                                                                                                                                      |
+|--------------------|--------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `noteoff`          | Note off message                     | midiNote: number - the note that was released,<br/> channel: number - the channel number which got the note released                                                                                     |
+| `noteon`           | Note on message                      | midiNote: number - the note that was pressed,<br/> channel: number - the channel that the note was played on,<br/>  velocty: the velocity of the note                                                    |
+| `pitchwheel`       | Pitch wheel message                  | channel: number - the the channel that was pitch bent,<br/> MSB: number - Most Significant byte of the message,<br/> LSB: number - least significant byte of the message                                 |
+| `controllerchange` | Controller change message            | channel: number - the channel that CC was changed on, <br/> controllerNumber: number - the number of the MIDI controller list.<br/> controllerValue: number - the new value of the controller            |
+| `programchange`    | Program change message               | channel: number - the channel that had its program changed<br/> preset: Preset - [The preset](SoundFont2-Preset-Class.md) that was set                                                                   |
+| `drumchange`       | Channel's drum mode was changed      | channel: number - the channel, <br/> isDrumChannel: boolean - if the channel is now a drum channel or not                                                                                                |
+| `stopall`          | All voices were stopped              | None                                                                                                                                                                                                     |
+| `newchannel`       | A new channel was added to the synth | SPECIAL CASE: the object is the newly added `WorkletChannel` or `MidiChannel` that was added, it is NOT a property! This can be useful in adding the new controller rack. (eg. SpessaSynth's controller) |
+| `mutechannel`      | A channel has been muted/unmuted     | channel: number - the channel that was altered <br/> isMuted: boolean - if the channel is muted or unmuted                                                                                               |
 
 
