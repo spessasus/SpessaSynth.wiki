@@ -17,7 +17,7 @@ const samplesAndGenerators = [
     {
         instrumentGenerators: [Generator, /*...*/ Generator], // only the instrument generators, local replace global
         presetGenerators: [Generator, /*...*/ Generator], // only the preset generators, local replace global
-        sample: Sample // the sample object
+        sample: VoiceSample // the sample object
     },
     
     /*...*/
@@ -25,7 +25,7 @@ const samplesAndGenerators = [
     {
         instrumentGenerators: [Generator, /*...*/ Generator],
         presetGenerators: [Generator, /*...*/ Generator],
-        sample: Sample
+        sample: VoiceSample
     }
 ];
 ```
