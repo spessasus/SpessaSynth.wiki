@@ -69,7 +69,7 @@ fetch("soundfont.sf2").then(async response => {
       const parsedMidi = new MIDI(fileByteArray);                             // parse the MIDI file
       const context = new AudioContext();                                     // create an audioContext
       // add the worklet
-      context.audioWorklet.addModule("./spessasynth_lib/synthetizer/worklet_system/channel_processor.js").then(() => {
+      context.audioWorklet.addModule("./spessasynth_lib/synthetizer/worklet_system/worklet_processor.js").then(() => {
          const synth = new Synthetizer(context.destination, soundFont);          // create the synthetizer
          const seq = new Sequencer([parsedMidi], synth);                         // create the sequencer (it can accept multiple files so we need to pass an array)
          seq.play();                                                             // play the midi
@@ -140,7 +140,7 @@ fetch("soundfont.sf2").then(async response => {
         };
         // create the context and add audio worklet
         const context = new AudioContext();
-        context.audioWorklet.addModule("./spessasynth_lib/synthetizer/worklet_system/channel_processor.js").then(() => {
+        context.audioWorklet.addModule("./spessasynth_lib/synthetizer/worklet_system/worklet_processor.js").then(() => {
           const synth = new Synthetizer(context.destination, soundFont);          // create the synthetizer
           const seq = new Sequencer(parsedSongs, synth);                          // create the sequencer with out parsed midis
           seq.play();                                                             // play the midi
