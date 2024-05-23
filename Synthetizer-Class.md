@@ -20,7 +20,7 @@ const synth = new Synthetizer(tagetNode, soundFont);
 ***Note that you need to add the worklet processor for the synthesizer to work!***
 
 ```js
-context.audioWorklet.addModule("./spessasynth_lib/synthetizer/worklet_system/channel_processor.js")
+context.audioWorklet.addModule("./spessasynth_lib/synthetizer/worklet_system/worklet_processor.js")
 ```
 
 
