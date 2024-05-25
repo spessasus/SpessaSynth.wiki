@@ -1,6 +1,10 @@
 # Renderer Class
 This is the module that is resposible for drawing the waveforms and the notes.
 
+> [!CAUTION]
+> this class is not bundled with the npm package, you must copy it over by cloning this repo:
+> src/spessasynth_lib/website/ui/renderer folder
+
 ### Importing
 ```js
 import {Renderer} from "./website/ui/renderer.js";
