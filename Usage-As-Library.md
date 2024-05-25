@@ -25,6 +25,8 @@ The demo uses 4 classes:
 <h1>SpessaSynth demo</h1>
 <p id="message">Please wait for the soundFont to load.</p>
 <input type="file" id="midi_input" accept="audio/mid">
+<!-- Remember to add this for sf3 support! -->
+<script src='spessasynth_lib/utils/stbvorbis.js'></script>
 <!-- note the type="module" -->
 <script src="main.js" type="module"></script>
 ```
@@ -98,6 +100,8 @@ Let's add some control buttons:
 <button id="next">Next song</button>
 
 
+<!-- Remember to add this for sf3 support! -->
+<script src='spessasynth_lib/utils/stbvorbis.js'></script>
 <!-- note the type="module" -->
 <script src="advanced.js" type="module"></script>
 ```
