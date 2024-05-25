@@ -17,25 +17,27 @@ const synth = new Synthetizer(tagetNode, soundFont);
 - targetNode - the AudioNode the synth should play to. Usually AudioContext.destination.
 - soundFont - the parsed soundfont, a `SoundFont2` instance.
 
-***Note that you need to add the worklet processor for the synthesizer to work!***
+> [!WARNING]
+> Note that you need to add the worklet processor for the synthesizer to work!
+>
+> ```js
+> context.audioWorklet.addModule("./spessasynth_lib/synthetizer/worklet_system/worklet_processor.js")
+> ```
 
-```js
-context.audioWorklet.addModule("./spessasynth_lib/synthetizer/worklet_system/worklet_processor.js")
-```
+
+> [!IMPORTANT]
+> SoundFont3 support
+> The synth's needs `stbvorbis.js` to decompress sf3 formats. If you want to support it, you must include it as a `<script>` tag. The file is located in `spessasynth_lib/utils`.
+> ```html
+> <script src='spessasynth_lib/utils/stbvorbis.js'></script>
+> <!-- this is an example! the file path may vary depending on where you put spessasynth_lib -->
+> ```
 
 
-### SoundFont3 support
-The synth's needs `stbvorbis.js` to decompress sf3 formats. If you want to support it,
-you must include it as a `<script>` tag. The file is located in `spessasynth_lib/utils`. 
-`stbvorbis_asm.js` is needed to support Safari (iOS).
-```html
-<script src='spessasynth_lib/utils/stbvorbis.js'></script>
-<!-- this is an example! the file path may vary depending on where you put spessasynth_lib -->
-```
-
-If you don't want or can't (your website doesn't support HTTPS) use the worklet system,
-change the line 60 of `synthetizer.js` to use `MidiChannel` instead of `WorkletChannel`.
-This will make the synth fall back to the native system.
+> [!TIP]
+> If you don't want or can't (your website doesn't support HTTPS) use the worklet system,
+> change the line 60 of `synthetizer.js` to use `MidiChannel` instead of `WorkletChannel`.
+> This will make the synth fall back to the native system.
 
 ## Methods
 
