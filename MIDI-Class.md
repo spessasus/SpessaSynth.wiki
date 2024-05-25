@@ -8,15 +8,9 @@ import {MIDI} from "./spessasynth_lib/midi_parser/midi_loader.js";
 
 ### Initialization
 ```js
-const parsedMIDI = new MIDI(fileByteArray);
+const parsedMIDI = new MIDI(arrayBuffer);
 ```
-- fileByteArray - a [`ShiftableByteArray`](Shiftable-Byte-Array-Class) instance of the midi file. Achievable with:
-```js
-const midiFile = /* a File object of our MIDI file, for example from a file input. */
-midiFile.arraybuffer().then(b => {
-   parsedMIDI = new MIDI(new ShiftableByteArray(b));
-});
-```
+- arrayBuffer - an `arrayBuffer` anstance of the midi file.
 
 ## Properties
 ### tracksAmount
@@ -35,6 +29,12 @@ console.log(`this sequence's time division is ${parsedMIDI.timeDivision}`);
 The sequence's name. The first track's `Track Name`'s event text.
 ```js
 console.log(`This sequence is named "${parsedMIDI.midiName}"`);
+```
+
+### copyright
+The decoded copyright and description of the file. Also includes the Sound Canvas display messages.
+```js
+console.log(`Midi file description: ${parsedMIDI.copyright}`);
 ```
 
 ### tempoChanges

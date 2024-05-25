@@ -10,9 +10,9 @@ import {SoundFont2} from "./spessasynth_lib/soundfont/soundfont_parser.js";
 
 ### Initialization
 ```js
-const soundFont = new SoundFont2(dataArray);
+const soundFont = new SoundFont2(arrayBuffer);
 ```
-- dataArray - an instance of `ShiftableByteArray` representing the binary file data.
+- dataArray - an `arrayBuffer` representing the binary file data.
 
 ## Methods
 ### getPreset
@@ -22,7 +22,7 @@ const preset = soundFont.getPreset(bankNr, presetNr);
 ```
 - bankNr - midi bank number. Usually set with `Bank Select` controller.
 - presetNr - midi program number. Usually set with `Program Change` message.
-- 
+
 If the matching preset has not been found, the first preset will be returned.
 
 ### getPresetByName

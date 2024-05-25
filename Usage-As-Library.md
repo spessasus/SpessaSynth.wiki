@@ -9,7 +9,7 @@ The minimal working setup requires 2 classes: [`Synthetizer` class](Synthetizer-
 
 The setup is initialized as follows:
 ```js
-const soundFont = new SoundFont2(/* your file byte array goes here */);
+const soundFont = new SoundFont2(/* your array buffer */);
 const synth = new Synthetizer(/* your audioNode */, soundFont);
 ```
 
@@ -34,7 +34,7 @@ The demo uses 4 classes:
 #### main.js
 What the script does:
 1. Imports the necessary variables
-2. `fetch`-es the `path/to/your/soundfont.sf2`, then converts it to a `ShiftableByteArray`
+2. `fetch`-es the `path/to/your/soundfont.sf2`
 3. Parses the read file using `SoundFont2`
 4. Initializes an `AudioContext` and a `Synthetizer` instance with the parsed soundfont
 5. Adds an `EventListener` for the file input:
@@ -49,16 +49,15 @@ import { MIDI } from "./spessasynth_lib/midi_parser/midi_loader.js";
 import { SoundFont2 } from "./spessasynth_lib/soundfont/soundfont_parser.js";
 import { Sequencer } from "./spessasynth_lib/sequencer/sequencer.js";
 import { Synthetizer } from "./spessasynth_lib/synthetizer/synthetizer.js";
-import { ShiftableByteArray } from "./spessasynth_lib/utils/shiftable_array.js";
 
 // load the soundfont
 fetch("soundfont.sf2").then(async response => {
-   // load the soundfont into a byte array
-   let dataArray = new ShiftableByteArray(await response.arrayBuffer());
+   // load the soundfont into an array buffer
+   let arrayBuffer = await response.arrayBuffer();
    document.getElementById("message").innerText = "SoundFont has been loaded!";
 
    // parse the soundFont
-   const soundFont = new SoundFont2(dataArray);
+   const soundFont = new SoundFont2(arrayBuffer);
    
    // add an event listener for the file inout
    document.getElementById("midi_input").addEventListener("change", async event => {
@@ -67,8 +66,8 @@ fetch("soundfont.sf2").then(async response => {
          return;
       }
       const file = event.target.files[0];
-      const fileByteArray = new ShiftableByteArray(await file.arrayBuffer()); // convert the file to a byte array
-      const parsedMidi = new MIDI(fileByteArray);                             // parse the MIDI file
+      const arrayBuffer = await file.arrayBuffer();                           // convert the file to array buffer
+      const parsedMidi = new MIDI(arrayBuffer);                             // parse the MIDI file
       const context = new AudioContext();                                     // create an audioContext
       // add the worklet
       context.audioWorklet.addModule("./spessasynth_lib/synthetizer/worklet_system/worklet_processor.js").then(() => {
@@ -119,16 +118,15 @@ import { MIDI } from "./spessasynth_lib/midi_parser/midi_loader.js";
 import { SoundFont2 } from "./spessasynth_lib/soundfont/soundfont_parser.js";
 import { Sequencer } from "./spessasynth_lib/sequencer/sequencer.js";
 import { Synthetizer } from "./spessasynth_lib/synthetizer/synthetizer.js";
-import { ShiftableByteArray } from "./spessasynth_lib/utils/shiftable_array.js";
 
 // load the soundfont
 fetch("soundfont.sf2").then(async response => {
-    // load the soundfont into a byte array
-    let dataArray = new ShiftableByteArray(await response.arrayBuffer());
+    // load the soundfont into an array buffer
+    let arrayBuffer = await response.arrayBuffer();
     document.getElementById("message").innerText = "SoundFont has been loaded!";
 
     // parse the soundFont
-    const soundFont = new SoundFont2(dataArray);
+    const soundFont = new SoundFont2(arrayBuffer);
 
     // add an event listener for the file inout
     document.getElementById("midi_input").addEventListener("change", async event => {
@@ -139,8 +137,8 @@ fetch("soundfont.sf2").then(async response => {
         // parse all the files
         const parsedSongs = [];
         for (let file of event.target.files) {
-            const array = new ShiftableByteArray(await file.arrayBuffer());
-            parsedSongs.push(new MIDI(array));
+            const buffer = await file.arrayBuffer();
+            parsedSongs.push(new MIDI(buffer));
         };
         // create the context and add audio worklet
         const context = new AudioContext();
