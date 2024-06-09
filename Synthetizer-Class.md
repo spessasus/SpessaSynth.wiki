@@ -225,7 +225,7 @@ console.log(`The current AudioContext's time is ${synth.currentTime}!`); // exam
 
 ### system
 
-Indicates the current system the synth is in. Currently, there are: GM, GM2, GS, XG
+Indicates the current system the synth is in. Currently, there are: GM, GM2, GS, XG. Defaults to GS
 
 ```js
 console.log(synth.system); // "gm"
@@ -273,16 +273,19 @@ Below is the list of controllers supported by default.
 | 99         | Non-Registered Parameter Number MSB | Parameter number (0 - 127)                                                           | Selects a Non-Registered Parameter's Coarse to the given value. [Here are the currently supported values.](#supported-non-registered-parameters).                        | none          |
 | 98         | Non-Registered Parameter Number LSB | Parameter number (0 - 127)                                                           | Selects a Non-Registered Parameter's Fine to the given value. [Here are the currently supported values.](#supported-non-registered-parameters).                          | none          |
 | 6          | Data Entry MSB                      | Data entry value (0 - 127)                                                           | This is sets the selected RP or NRP to the given value. Note that the RPN and NRPN controlles only select the parameter, while this controller actually sets the values. | none          |
+| 38         | Data Entry LSB                      | Data entry value (0 - 127)                                                           | This is sets the selected RP or NRP to the given value. Note that the RPN and NRPN controlles only select the parameter, while this controller actually sets the values. | none          |
 
 ## Supported Registered Parameters
 
 Below is the list of currently implemented Registered-Parameters.
 
-| RPN MSB | RPN LSB | Name                  | Explanation                                                | Default                 |
-|---------|---------|-----------------------|------------------------------------------------------------|-------------------------|
-| 0       | 0       | Pitch Wheel range     | The range in semitones of the `synth.pitchWheel()` method. | 2 semitones             |
-| 0       | 1 or 2  | Channel Coarse Tuning | The channel's tuning in semitones                          | No tuning (0 semitones) |
-| 127     | 127     | Reset parameters      | Resets all parameters                                      | N.A.                    |
+| RPN MSB | RPN LSB | Name                       | Explanation                                                                                                                                                                                                                                                    | Default                      |
+|---------|---------|----------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------|
+| 0       | 0       | Pitch Wheel range          | The range in semitones of the `synth.pitchWheel()` method.                                                                                                                                                                                                     | 2 semitones                  |
+| 0       | 2       | Channel Coarse Tuning      | The channel's tuning in semitones                                                                                                                                                                                                                              | No tuning (0 semitones)      |
+| 0       | 3       | Channel Fine Tuning        | The channel's tuning, like a pitch bend message (precise tuning in 2 semitones)                                                                                                                                                                                | No tuning (0 cents)          |
+| 0       | 5       | Channel Modulation Depth   | The channel's modulation (vibrato) depth. Note that this doesn't set the cents directly, but rather scales the soundfont modulator value (for example if set to twice the MIDI default value, the modulator controlling vibrato depth will be multiplied by 2) | default sf2 depth (50 cents) |
+| 127     | 127     | Reset parameters           | Resets all parameters                                                                                                                                                                                                                                          | N.A.                         |
 
 ## Supported Non Registered Parameters
 
@@ -302,12 +305,13 @@ Below is the list of currently implemented System Exclusive messages.
 |------------------------------|-----------------------------------------------------------------------|
 | GM on                        | Turns the GM mode on. Ignores all the Bank Select controllers.        |
 | GM2 on                       | Turns the GM2 mode on.                                                |
-| GS reset                     | Turns on the Roland GS mode. Acts same as the GM2 mode.               |
+| GS reset                     | Turns on the Roland GS mode.                                          |
 | XG reset                     | Turns on the Yamaha XG mode. Changes the bank selection system to XG. |
 | Roland GS Use for drums part | Can turn the desired channel into a drum channel.                     |
 | Roland Master Volume         | Controls the overall synth's volume.                                  |
 | MIDI Master Volume           | Controls the overall synth's volume.                                  |
-| Roland GS master pan         | Controls the synth's stereo output.                                   |
+| Roland GS Master Pan         | Controls the synth's stereo output.                                   |
+| Roland GS Master Volume      | Controls the overall synth's volume.                                  |  
 
 ## Event handling
 
