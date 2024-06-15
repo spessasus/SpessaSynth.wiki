@@ -11,26 +11,20 @@ import { Synthetizer } from "./spessasynth_lib/synthetizer/synthetizer.js";
 ### Initialization
 
 ```js
-const synth = new Synthetizer(tagetNode, soundFont);
+/**
+ * @type {Synthetizer}
+ */
+const synth = new Synthetizer(tagetNode, soundFontBuffer);
 ```
 
 - targetNode - the AudioNode the synth should play to. Usually AudioContext.destination.
-- soundFont - the parsed soundfont, a `SoundFont2` instance.
+- soundFontBuffer - the `ArrayBuffer` to your soundFont.
 
 > [!WARNING]
 > Note that you need to add the worklet processor for the synthesizer to work!
 >
 > ```js
 > context.audioWorklet.addModule("./spessasynth_lib/synthetizer/worklet_system/worklet_processor.js")
-> ```
-
-
-> [!IMPORTANT]
-> SoundFont3 support
-> The synth's needs `stbvorbis.js` to decompress sf3 formats. If you want to support it, you must include it as a `<script>` tag. The file is located in `spessasynth_lib/utils`.
-> ```html
-> <script src='spessasynth_lib/utils/stbvorbis.js'></script>
-> <!-- this is an example! the file path may vary depending on where you put spessasynth_lib -->
 > ```
 
 
@@ -195,10 +189,10 @@ synth.addNewChannel();
 Changes the soundfont of a Synthesizer's instance.
 
 ```js
-synth.reloadSoundFont(soundFont);
+synth.reloadSoundFont(soundFontBuffer);
 ```
 
-- soundFont - the soundfont to change to, a `SoundFont2` instance.
+- soundFont - the soundfont to change to, an `ArrayBuffer` instance of the file.
 
 ## Properties
 
@@ -240,13 +234,22 @@ Intended for "Black MIDIs".
 synth.highPerformanceMode = true; // we can now play black MIDIs! >:)
 ```
 
-### synthesisMode
+### channelProperties
 
-Accepts two values `"worklet"` and `"legacy"`. Represets the system that the synth uses to make sound. 
-`Worklet` has more features and works better. Defaults to `worklet`. Use `legacy` only where `AudioWorklets` are unavailable (eg. HTTP).
+The current channel properties. An `array` of objects formatted like this:
+```js
+/**
+ * @typedef {Object} ChannelProperty
+ * @property {number} voicesAmount - the channel's current voice amount
+ * @property {number} pitchBend - the channel's current pitch bend from -8192 do 8192
+ * @property {number} pitchBendRangeSemitones - the pitch bend's range, in semitones
+ * @property {boolean} isMuted - indicates whether the channel is muted
+ * @property {boolean} isDrum - indicates whether the channel is a drum channel
+ */
+```
 
 ```js
-synth.synthesisMode = "legacy"; // the synth will switch to the legacy mode. Note that this will reset the controllers.
+console.log(synth.channelProperties[0]); // {voicesAmount: 0, pitchBend: 0, pitchBendRangeSemitones: 2, isMuted: false, isDrum: false }
 ```
 
 ## Default Supported Controllers
@@ -291,11 +294,14 @@ Below is the list of currently implemented Registered-Parameters.
 
 Below is the list of currently implemented Non-Registered-Parameters.
 
-| NRPN MSB | NRPN LSB | Name          | Explanation                                                                                | Default      |
-|----------|----------|---------------|--------------------------------------------------------------------------------------------|--------------|
-| 1        | 8        | Vibrato rate  | Controls the vibrato rate. The calculation to hertz is as follows: `hz = (value / 64) * 8` | 0 (disabled) |
-| 1        | 9        | Vibrato depth | Controls the vibrato depth. Depth ratio is as calculated as follows: `depth = value / 2`   | 0 (disabled) |
-| 1        | 10       | Vibrato delay | Controls the vibrato delay. Calculation to seconds is as follows: `(64 / value) / 2`       | 0 (disabled) |
+| NRPN MSB | NRPN LSB | Name              | Explanation                                                                                | Default             |
+|----------|----------|-------------------|--------------------------------------------------------------------------------------------|---------------------|
+| 1        | 8        | Vibrato rate      | Controls the vibrato rate. The calculation to hertz is as follows: `hz = (value / 64) * 8` | 0 (disabled)        |
+| 1        | 9        | Vibrato depth     | Controls the vibrato depth. Depth ratio is as calculated as follows: `depth = value / 2`   | 0 (disabled)        |
+| 1        | 10       | Vibrato delay     | Controls the vibrato delay. Calculation to seconds is as follows: `(64 / value) / 2`       | 0 (disabled)        |
+| 1        | A        | TVF Filter Cutoff | Controls the filter cutoff using the CC 74 (brightness)                                    | 64 (no change)      |
+| 1D       | N/A      | Drum Reverb       | Adjusts the reverb controller if the channel is drum chanel                                | 40 (default reverb) |
+| 1E       | N/A      | Chorus Reverb     | Adjusts the chorus controller if the channel is drum chanel                                | 0 (default chorus)  |
 
 ## Supported System Exclusives
 
@@ -339,16 +345,18 @@ eventHandler.removeEvent(name, id);
 - id - the unique id of the event you wish to remove.
 
 ## Event types
-| Name               | Description                          | Callback Properties                                                                                                                                                                                      |
-|--------------------|--------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `noteoff`          | Note off message                     | midiNote: number - the note that was released,<br/> channel: number - the channel number which got the note released                                                                                     |
-| `noteon`           | Note on message                      | midiNote: number - the note that was pressed,<br/> channel: number - the channel that the note was played on,<br/>  velocty: the velocity of the note                                                    |
-| `pitchwheel`       | Pitch wheel message                  | channel: number - the the channel that was pitch bent,<br/> MSB: number - Most Significant byte of the message,<br/> LSB: number - least significant byte of the message                                 |
-| `controllerchange` | Controller change message            | channel: number - the channel that CC was changed on, <br/> controllerNumber: number - the number of the MIDI controller list.<br/> controllerValue: number - the new value of the controller            |
-| `programchange`    | Program change message               | channel: number - the channel that had its program changed<br/> preset: Preset - [The preset](SoundFont2-Preset-Class.md) that was set                                                                   |
-| `drumchange`       | Channel's drum mode was changed      | channel: number - the channel, <br/> isDrumChannel: boolean - if the channel is now a drum channel or not                                                                                                |
-| `stopall`          | All voices were stopped              | None                                                                                                                                                                                                     |
-| `newchannel`       | A new channel was added to the synth | SPECIAL CASE: the object is the newly added `WorkletChannel` or `MidiChannel` that was added, it is NOT a property! This can be useful in adding the new controller rack. (eg. SpessaSynth's controller) |
-| `mutechannel`      | A channel has been muted/unmuted     | channel: number - the channel that was altered <br/> isMuted: boolean - if the channel is muted or unmuted                                                                                               |
+| Name                   | Description                                  | Callback Properties                                                                                                                                                                           |
+|------------------------|----------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `noteoff`              | Note off message                             | midiNote: number - the note that was released,<br/> channel: number - the channel number which got the note released                                                                          |
+| `noteon`               | Note on message                              | midiNote: number - the note that was pressed,<br/> channel: number - the channel that the note was played on,<br/>  velocty: the velocity of the note                                         |
+| `pitchwheel`           | Pitch wheel message                          | channel: number - the the channel that was pitch bent,<br/> MSB: number - Most Significant byte of the message,<br/> LSB: number - least significant byte of the message                      |
+| `controllerchange`     | Controller change message                    | channel: number - the channel that CC was changed on, <br/> controllerNumber: number - the number of the MIDI controller list.<br/> controllerValue: number - the new value of the controller |
+| `programchange`        | Program change message                       | channel: number - the channel that had its program changed<br/> preset: Preset - [The preset](SoundFont2-Preset-Class.md) that was set                                                        |
+| `drumchange`           | Channel's drum mode was changed              | channel: number - the channel, <br/> isDrumChannel: boolean - if the channel is now a drum channel or not                                                                                     |
+| `stopall`              | All voices were stopped                      | None                                                                                                                                                                                          |
+| `newchannel`           | A new channel was added to the synth         | None                                                                                                                                                                                          |
+| `mutechannel`          | A channel has been muted/unmuted             | channel: number - the channel that was altered <br/> isMuted: boolean - if the channel is muted or unmuted                                                                                    |
+| `presetlistchange`     | The preset list has been changed/initialized | The soundfont preset list. As follows: an array of objects: `{presetName: the name of the preset, program: the preset's program number, bank: the preset's bank number}`                      |
+| `allcontrollerreset`   | All controllers have been reset              | None. Note: if there were any locked controllers, they will be restored via `controllerchange` event.                                                                                         |
 
 
