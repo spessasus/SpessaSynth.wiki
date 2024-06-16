@@ -69,6 +69,12 @@ The tick number of the first noteOn event in the sequence. Can be used to skip t
 console.log(parsedMIDI.firstNoteOn); // 1294
 ```
 
+### duration
+The sequence's duration in seconds.
+```js
+console.log(parsedMIDI.duration); // 125.64;
+```
+
 ### tracks
 The actual MIDI sequence data. Go [here](#how-the-file-is-stored) to learn more.
 
