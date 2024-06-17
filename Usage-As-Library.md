@@ -20,16 +20,16 @@ The demo uses 4 classes:
 [`Synthetizer` class](Synthetizer-Class), [`SoundFont2` class](SoundFont2-Class),
 [`MIDI` class](MIDI-Class) and [`Sequencer` class](Sequencer-Class).
 
-#### index.html
+#### simple_demo.html
 ```html
 <h1>SpessaSynth demo</h1>
 <p id="message">Please wait for the soundFont to load.</p>
 <input type="file" id="midi_input" accept="audio/mid">
 <!-- note the type="module" -->
-<script src="main.js" type="module"></script>
+<script src="simple_demo.js" type="module"></script>
 ```
 
-#### main.js
+#### simple_demo.js
 What the script does:
 1. Imports the necessary variables
 2. `fetch`-es the `path/to/your/soundfont.sf2`
@@ -79,7 +79,7 @@ The code above is very basic, it only allows to upload a midi file.
 We can add more features such as play/pause and time controls to our player without much effort.
 
 Let's add some control buttons:
-#### index2.html
+#### advanced_demo.html
 ```html
 <h1>SpessaSynth demo</h1>
 <p id="message">Please wait for the soundFont to load.</p>
@@ -93,7 +93,7 @@ Let's add some control buttons:
 <button id="next">Next song</button>
 
 <!-- note the type="module" -->
-<script src="advanced.js" type="module"></script>
+<script src="advanced_demo.js" type="module"></script>
 ```
 
 Now we need to add functionality to those buttons:
@@ -102,7 +102,7 @@ Now we need to add functionality to those buttons:
 - Pause button
 - Next song button
 - Song progress slider
-#### advanced.js
+#### advanced_demo.js
 ```js
 // import the modules
 import { MIDI } from "./spessasynth_lib/midi_parser/midi_loader.js";
