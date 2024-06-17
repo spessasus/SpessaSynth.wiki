@@ -14,11 +14,15 @@ import { Synthetizer } from "./spessasynth_lib/synthetizer/synthetizer.js";
 /**
  * @type {Synthetizer}
  */
-const synth = new Synthetizer(tagetNode, soundFontBuffer);
+const synth = new Synthetizer(tagetNode, soundFontBuffer, enableEventSystem, startRenderingData);
 ```
 
 - targetNode - the AudioNode the synth should play to. Usually AudioContext.destination.
 - soundFontBuffer - the `ArrayBuffer` to your soundFont.
+- enableEventSystem - `boolean`, disables the event system. Useful when [rendering audio to file](Usage-As-Library.md#render-audio-to-file)
+- startRenderingData - `object`, used for rendering to file. It's formatted as follows:
+- - parsedMIDI: a [`MIDI` class](MIDI-Class) instance. The synthesizer will immediately start rendering it if specified
+- - snapshot: a [`SynthesizerSnapshot`](#getsynthesizersnapshot) object, a copy of controllers from another synthesizer instance. If specified, synth will copy this configuration.
 
 > [!WARNING]
 > Note that you need to add the worklet processor for the synthesizer to work!
@@ -26,12 +30,6 @@ const synth = new Synthetizer(tagetNode, soundFontBuffer);
 > ```js
 > context.audioWorklet.addModule("./spessasynth_lib/synthetizer/worklet_system/worklet_processor.js")
 > ```
-
-
-> [!TIP]
-> If you don't want or can't (your website doesn't support HTTPS) use the worklet system,
-> change the line 60 of `synthetizer.js` to use `MidiChannel` instead of `WorkletChannel`.
-> This will make the synth fall back to the native system.
 
 ## Methods
 
@@ -193,6 +191,47 @@ synth.reloadSoundFont(soundFontBuffer);
 ```
 
 - soundFont - the soundfont to change to, an `ArrayBuffer` instance of the file.
+
+### getSynthesizerSnapshot
+gets a current snapshot of the Worklet synthesizer.
+> [!IMPORTANT]
+> This function is asynchronous
+
+```js
+const snapshot = await synth.getSynthesizerSnapshot();
+```
+the returned value is formatted as follows:
+```js
+/**
+ * @typedef {Object} ChannelSnapshot - a snapshot of the channe;
+ *
+ * @property {number} program - the channel's program
+ * @property {number} bank - the channel's bank
+ * @property {boolean} lockPreset - indicates whether the channel's program change is disabled
+ *
+ * @property {Int16Array} midiControllers - the array of all midi controllers (in 14-bit values), including pitch bend
+ * @property {boolean[]} lockedControllers - an array of booleans, indicating if the controller with a current index is locked
+ * @property {Float32Array} customControllers - array of custom (not sf2) control values such as RPN pitch tuning, transpose, modulation depth, etc.
+ *
+ * // note: this is a custom vibrato object, set by NRPN messages
+ * @property {boolean} lockVibrato - indicates whether the channel vibrato is locked
+ * @property {Object} channelVibrato - the channel's vibrato
+ * @property {number} channelVibrato.depth - vibrato depth, in gain
+ * @property {number} channelVibrato.delay - vibrato delay from note on in seconds
+ * @property {number} channelVibrato.rate - vibrato rate in Hz
+ *
+ * @property {boolean} isMuted - indicates whether the channel is muted
+ * @property {boolean} drumChannel - indicates whether the channel is a drum channel
+ */
+/**
+ * @typedef {Object} SynthesizerSnapshot
+ * @property {ChannelSnapshot[]} channelSnapshots - the individual channel snapshots
+ * @property {number} mainVolume - main synth volume, from 0 to 1
+ * @property {number} pan - master stereo panning, from -1 to 1
+ * @property {SynthSystem} system - the synths system. Values can be "gs", "gm", "gm2" or "xg"
+ * @property {number} transposition - the current synth transpositon in semitones. can be a float
+ */
+```
 
 ## Properties
 
