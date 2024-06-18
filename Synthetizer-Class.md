@@ -14,7 +14,7 @@ import { Synthetizer } from "./spessasynth_lib/synthetizer/synthetizer.js";
 /**
  * @type {Synthetizer}
  */
-const synth = new Synthetizer(tagetNode, soundFontBuffer, enableEventSystem, startRenderingData);
+const synth = new Synthetizer(tagetNode, soundFontBuffer, enableEventSystem(optional), startRenderingData(optional), reverbBuffer(optional));
 ```
 
 - targetNode - the AudioNode the synth should play to. Usually AudioContext.destination.
@@ -23,6 +23,11 @@ const synth = new Synthetizer(tagetNode, soundFontBuffer, enableEventSystem, sta
 - startRenderingData - `object`, used for rendering to file. It's formatted as follows:
 - - parsedMIDI: a [`MIDI` class](MIDI-Class) instance. The synthesizer will immediately start rendering it if specified
 - - snapshot: a [`SynthesizerSnapshot`](#getsynthesizersnapshot) object, a copy of controllers from another synthesizer instance. If specified, synth will copy this configuration.
+- reverbBuffer - optional, an `AudioBuffer` with the impulse response to use. If not specified, SpessaSynth will use it's own buffer.
+> [!TIP]
+> If you're rendering the audio to a file, it is highly recommended to supply the synthesizer with the reverb buffer 
+> (even the stock one) because it internally `fetch`es the file which will result in reverb enabling after a second or so
+
 
 > [!WARNING]
 > Note that you need to add the worklet processor for the synthesizer to work!
