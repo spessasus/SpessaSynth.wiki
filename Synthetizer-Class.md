@@ -51,7 +51,7 @@ Plays the given note.
 synth.noteOn(channel, midiNote, velocity, enableDebugging);
 ```
 
-- channel - the MIDI channel to use. Ranges from 0 to 15.
+- channel - the MIDI channel to use. Usually ranges from 0 to 15, but it depends on the channel count.
 - midiNote - the note to play. Ranges from 0 to 127.
 - velocity - controls how loud the note is. 127 is normal loudness and 1 is the quietest. Note that velocity of 0 has the same effect as using `noteOff`. Ranges from 0 to 127.
 - enableDebugging - boolean, used only for debugging. When `true`, the console will print out tables of the soundfont generator data used to play the note.
@@ -64,7 +64,7 @@ Stops the given note.
 synth.noteOff(channel, midiNote);
 ```
 
-- channel - the MIDI channel to use. Ranges from 0 to 15.
+- channel - the MIDI channel to use. Usually ranges from 0 to 15, but it depends on the channel count.
 - midiNote - the note to play. Ranges from 0 to 127.
 
 **Note that when `highPerformanceMode` is set to true, the note will always have a release time of 50ms.**
@@ -85,7 +85,7 @@ Changes the preset for the given channel.
 synth.programChange(channel, programNumber);
 ```
 
-- channel - the MIDI channel to change. Ranges from 0 to 15.
+- channel - the MIDI channel to change. Usually ranges from 0 to 15, but it depends on the channel count.
 - programNumber - the MIDI program number to use. Ranges from 0 to 127. To use other banks, go to [controllerChange](#controllerChange).
 
 ### pitchWheel
@@ -96,8 +96,18 @@ Changes the channel's pitch, including the currently playing notes.
 synth.pitchWheel(channel, MSB, LSB);
 ```
 
-- channel - the MIDI channel to use. Ranges from 0 to 15.
+- channel - the MIDI channel to use. Usually ranges from 0 to 15, but it depends on the channel count.
 - MSB and LSB. 7-bit numbers that form a 14-bit pitch bend value. [I highly recommend this article for more info.](https://www.recordingblogs.com/wiki/midi-pitch-wheel-message)
+
+### setPitchBendRange
+
+Changes the channel's pitch bend range, in semitones. Uses Registered Parameter Number internally.
+
+```js
+synth.setPitchBendRange(channel, pitchBendRangeSemitones);
+```
+- channel - the MIDI channel to use. Usually ranges from 0 to 15, but it depends on the channel count.
+- pitchBendRangeSemitones - the pitch bend range, in full semitones.
 
 ### systemExclusive
 
@@ -119,7 +129,7 @@ Sets a given MIDI controller to a given value.
 synth.controllerChange(channel, controllerName, controllerValue);
 ```
 
-- channel - the MIDI channel to use. Ranges from 0 to 15.
+- channel - the MIDI channel to use. Usually ranges from 0 to 15, but it depends on the channel count.
 - controllerName - the `string` name of the controller to change. Refer to [this table](#default-supported-controllers) for the list of controllers supported by default.
 (Note that theoreticallly all controllers are supported). It depends on the soundFont.
 - controllerValue - the value to set the given controller to. Ranges from 0 to 127.
@@ -140,7 +150,7 @@ Causes the given midi channel to ignore controller messages for the given contro
 synth.lockController(channel, controllerNumber, isLocked);
 ```
 
-- channel - the channel to lock. Ranges from 0 to 15.
+- channel - the channel to lock. Usually ranges from 0 to 15, but it depends on the channel count.
 - controllerNumber - the MIDI CC to lock. Ranges from 0 to 127.
 - isLocked - boolean, if true then locked, if false then unlocked.
 
@@ -152,7 +162,7 @@ Mutes or unmutes a given channel
 synth.muteChannel(channel, isMuted);
 ```
 
-- channel - the channel to mute/unmute. Usually ranges from 0 to 15.
+- channel - the channel to mute/unmute. Usually Usually ranges from 0 to 15, but it depends on the channel count.
 - isMuted - if the channel should be muted. boolean.
 
 ### transpose
