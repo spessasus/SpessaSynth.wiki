@@ -38,6 +38,10 @@ const synth = new Synthetizer(tagetNode, soundFontBuffer, enableEventSystem(opti
 
 ## Methods
 
+> [!IMPORTANT]
+> The synthesizer internally sends commands to the `AudioWorklet` where all the processing happens.
+> Keep that in mind as not all methods will immediately report values! (E.g. `noteOn` won't instantly increase the voice count in `channelProperties`)
+
 ### sendMessage
 
 Sends a raw MIDI message to the synthesizer. Calls noteOn, noteOff, etc. internally.
@@ -47,6 +51,8 @@ synth.sendMessage(message);
 ```
 
 - message - an array of numbers. Each number represents a byte of the MIDI message.
+> [!NOTE]
+> This only allows sending messages to the first 16 channels.
 
 ### noteOn
 
@@ -102,7 +108,9 @@ synth.pitchWheel(channel, MSB, LSB);
 ```
 
 - channel - the MIDI channel to use. Usually ranges from 0 to 15, but it depends on the channel count.
-- MSB and LSB. 7-bit numbers that form a 14-bit pitch bend value. [I highly recommend this article for more info.](https://www.recordingblogs.com/wiki/midi-pitch-wheel-message)
+- MSB and LSB. 7-bit numbers that form a 14-bit pitch bend value. 
+> [!TIP]
+> [I highly recommend this article for more info.](https://www.recordingblogs.com/wiki/midi-pitch-wheel-message)
 
 ### setPitchBendRange
 
@@ -124,7 +132,8 @@ synth.systemExclusive(messageData);
 
 - message data - Uint8Array, the message byte data **Excluding the 0xF0 byte!**
 
-Refer to [this table](#supported-system-exclusives) for the list of supported System Exclusives.
+> [!TIP]
+> Refer to [this table](#supported-system-exclusives) for the list of supported System Exclusives.
 
 ### controllerChange
 
@@ -136,8 +145,9 @@ synth.controllerChange(channel, controllerName, controllerValue);
 
 - channel - the MIDI channel to use. Usually ranges from 0 to 15, but it depends on the channel count.
 - controllerName - the `string` name of the controller to change. Refer to [this table](#default-supported-controllers) for the list of controllers supported by default.
-(Note that theoreticallly all controllers are supported). It depends on the soundFont.
 - controllerValue - the value to set the given controller to. Ranges from 0 to 127.
+> [!NOTE]
+> Note that theoreticallly all controllers are supported as it depends on the SoundFont's modulators.
 
 ### resetControllers
 

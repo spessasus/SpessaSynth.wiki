@@ -52,6 +52,15 @@ Plays the previous song in the list.
 sequencer.previousSong();
 ```
 
+### connectMidiOutput
+Connects a given MIDI output port and plays the sequence to it.
+```js
+sequencer.connectMidiOutput(output);
+```
+- output - a [`MIDIOutput`](https://developer.mozilla.org/en-US/docs/Web/API/Web_MIDI_API) object, the output port to play to.
+> [!TIP]
+> Pass `undefined` to use SpessaSynth.
+
 ## Properties
 ### paused
 Read-only boolean, indicating that if the sequencer's playback is paused.
@@ -90,3 +99,16 @@ Length of the track in seconds. Equivalent of `Audio.duration`;
 ```js
 console.log(`The track lasts for ${sequencer.duration} seconds!`);
 ```
+
+### onTextEvent
+A callback function if defined. Will be called on a text event, like lyrics.
+```js
+seq.onTextEvent = (messageData, messageType) => {
+    const text = new TextDecoder("utf-8").decode(messageData.buffer);
+    console.log("Text event:", text)
+}
+```
+Parameters:
+- messageData - `Uint8Array`, the message's data (excluding the statusByte).
+- messageType - the [Status byte of the meta message](https://www.recordingblogs.com/wiki/midi-meta-messages)
+useful for derermining if the message is lyrics, or something else.
