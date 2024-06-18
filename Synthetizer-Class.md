@@ -26,7 +26,7 @@ const synth = new Synthetizer(tagetNode, soundFontBuffer, enableEventSystem(opti
 - reverbBuffer - optional, an `AudioBuffer` with the impulse response to use. If not specified, SpessaSynth will use it's own buffer.
 > [!TIP]
 > If you're rendering the audio to a file, it is highly recommended to supply the synthesizer with the reverb buffer 
-> (even the stock one) because it internally `fetch`es the file which will result in reverb enabling after a second or so
+> (even the stock one) because it internally `fetch`es the file which will result in reverb enabling after a second or so.
 
 
 > [!WARNING]
@@ -220,7 +220,7 @@ synth.reloadSoundFont(soundFontBuffer);
 ### getSynthesizerSnapshot
 gets a current snapshot of the Worklet synthesizer.
 > [!IMPORTANT]
-> This function is asynchronous
+> This function is asynchronous.
 
 ```js
 const snapshot = await synth.getSynthesizerSnapshot();
