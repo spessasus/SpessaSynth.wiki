@@ -243,6 +243,12 @@ the returned value is formatted as follows:
  */
 ```
 
+### debugMessage
+Prints out the synth class instance, both from the main thread and the AudioWorklet thread.
+```js
+synth.debugMessage();
+```
+
 ## Properties
 
 ### eventHandler
