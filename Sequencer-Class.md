@@ -14,13 +14,6 @@ const sequencer = new Sequencer(parsedMidis, synth);
 - synth - the synthetizer to use. An instance of the [`Synthetizer` class](Synthetizer-Class).
 
 ## Methods
-### connectRenderer
-Connects an instance of the [`Renderer` class](Renderer-Class) to the sequencer for visualization of the played sequence.
-```js
-sequencer.connectRenderer(renderer);
-```
-- renderer - an instance of the [`Renderer` class](Renderer-Class) to connect the sequencer to.
-
 ### play
 Starts playing the sequence. If the sequence was paused, it won't change any controllers, but if it wasn't (ex. the time was changed) then it will go through all the controller changes from the start before playing. **This function does NOT modify the current playback time!**
 ```js
@@ -60,6 +53,22 @@ sequencer.connectMidiOutput(output);
 - output - a [`MIDIOutput`](https://developer.mozilla.org/en-US/docs/Web/API/Web_MIDI_API) object, the output port to play to.
 > [!TIP]
 > Pass `undefined` to use SpessaSynth.
+
+### addOnSongChangeEvent
+Hooks up a given callback function to the song change event.
+```js
+sequencer.addOnSongChangeEvent(callback, id);
+```
+- callback - the function that gets called back, takes a `MIDI` instance (the new song).
+- id - `string`, unique identifier for the callback. Can be anything as long as it's unique.
+
+### addOnTimeChangeEvent
+Hooks up a given callback function to the time change event.
+```js
+sequencer.addOnTimeChangeEvent(callback, id);
+```
+- callback - the function that gets called back, takes a `number` (the new time, in seconds).
+- id - `string`, unique identifier for the callback. Can be anything as long as it's unique.
 
 ## Properties
 ### paused
@@ -103,7 +112,7 @@ console.log(`The track lasts for ${sequencer.duration} seconds!`);
 ### onTextEvent
 A callback function if defined. Will be called on a text event, like lyrics.
 ```js
-seq.onTextEvent = (messageData, messageType) => {
+sequencer.onTextEvent = (messageData, messageType) => {
     const text = new TextDecoder("utf-8").decode(messageData.buffer);
     console.log("Text event:", text)
 }
