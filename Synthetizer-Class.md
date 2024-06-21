@@ -14,7 +14,7 @@ import { Synthetizer } from "./spessasynth_lib/synthetizer/synthetizer.js";
 /**
  * @type {Synthetizer}
  */
-const synth = new Synthetizer(tagetNode, soundFontBuffer, enableEventSystem(optional), startRenderingData(optional), reverbBuffer(optional));
+const synth = new Synthetizer(tagetNode, soundFontBuffer, enableEventSystem(optional), startRenderingData(optional), effectsConfig(optional));
 ```
 
 - targetNode - the AudioNode the synth should play to. Usually AudioContext.destination.
@@ -23,10 +23,34 @@ const synth = new Synthetizer(tagetNode, soundFontBuffer, enableEventSystem(opti
 - startRenderingData - `object`, used for rendering to file. It's formatted as follows:
 - - parsedMIDI: a [`MIDI` class](MIDI-Class) instance. The synthesizer will immediately start rendering it if specified
 - - snapshot: a [`SynthesizerSnapshot`](#getsynthesizersnapshot) object, a copy of controllers from another synthesizer instance. If specified, synth will copy this configuration.
-- reverbBuffer - optional, an `AudioBuffer` with the impulse response to use. If not specified, SpessaSynth will use it's own buffer.
+- effectsConfig - optional, the configuration for audio effects. Defined as follows:
+```js
+/**
+* @typedef {Object} EffectsConfig
+* @property {boolean} chorusEnabled - indicates if the chorus effect is enabled.
+* @property {ChorusConfig} chorusConfig - the configuration for chorus. Pass undefined to use defaults
+* @property {boolean} reverbEnabled - indicates if the reverb effect is enabled.
+* @property {AudioBuffer} reverbImpulseResponse - the impulse response for the reverb. Pass undefined to use defaults
+  */
+
+/**
+ * @typedef {Object} ChorusConfig
+ * @property {number} nodesAmount - the amount of delay nodes (for each channel) and the corresponding oscillators
+ * @property {number} defaultDelay - the initial delay, in seconds
+ * @property {number} delayVariation - the difference between delays in the delay nodes
+ * @property {number} stereoDifference - the difference of delays between two channels (added to the left channel and subtracted from the right)
+ *
+ * @property {number} oscillatorFrequency - the initial delay oscillator frequency, in Hz.
+ * @property {number} oscillatorFrequencyVariation - the difference between frequencies of oscillators, in Hz
+ * @property {number} oscillatorGain - how much will oscillator alter the delay in delay nodes, in seconds
+ */
+```
 > [!TIP]
+> Pass `undefined` to `chorusConfig` or `reverbImpulseResponse` to use the defaults.
+
+> [!IMPORTANT]
 > If you're rendering the audio to a file, it is highly recommended to supply the synthesizer with the reverb buffer 
-> (even the stock one) because it internally `fetch`es the file which will result in reverb enabling after a second or so.
+> (even the stock one) through effects config, because it internally `fetch`es the file which will result in reverb enabling after a second or so.
 
 
 > [!WARNING]
