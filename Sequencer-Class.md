@@ -14,6 +14,13 @@ const sequencer = new Sequencer(parsedMidis, synth);
 - synth - the synthetizer to use. An instance of the [`Synthetizer` class](Synthetizer-Class).
 
 ## Methods
+### loadNewSongList
+Loads a new song list.
+```js
+sequencer.loadNewSongList(parsedMidis);
+```
+- parsedMidis - an array of the parsed MIDI files to play, instances of the [`MIDI` class](MIDI-Class). If only one supplied, the `loop` will be set to false.
+
 ### play
 Starts playing the sequence. If the sequence was paused, it won't change any controllers, but if it wasn't (ex. the time was changed) then it will go through all the controller changes from the start before playing. **This function does NOT modify the current playback time!**
 ```js
