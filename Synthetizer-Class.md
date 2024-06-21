@@ -164,11 +164,11 @@ synth.systemExclusive(messageData);
 Sets a given MIDI controller to a given value.
 
 ```js
-synth.controllerChange(channel, controllerName, controllerValue);
+synth.controllerChange(channel, controllerNumber, controllerValue);
 ```
 
 - channel - the MIDI channel to use. Usually ranges from 0 to 15, but it depends on the channel count.
-- controllerName - the `string` name of the controller to change. Refer to [this table](#default-supported-controllers) for the list of controllers supported by default.
+- controllerNumber - the MIDI CC number of the controller to change. Refer to [this table](#default-supported-controllers) for the list of controllers supported by default.
 - controllerValue - the value to set the given controller to. Ranges from 0 to 127.
 > [!NOTE]
 > Note that theoreticallly all controllers are supported as it depends on the SoundFont's modulators.
