@@ -2,13 +2,13 @@
 
 This is the main module that generates the sound.
 
-### Importing
+## Importing
 
 ```js
 import { Synthetizer } from "./spessasynth_lib/synthetizer/synthetizer.js";
 ```
 
-### Initialization
+## Initialization
 
 ```js
 /**
@@ -59,6 +59,14 @@ const synth = new Synthetizer(tagetNode, soundFontBuffer, enableEventSystem(opti
 > ```js
 > context.audioWorklet.addModule("./spessasynth_lib/synthetizer/worklet_system/worklet_processor.js")
 > ```
+
+### isReady
+A promise that gets resolved when the worklet synthesizer gets fully initialized (including sf3 support)
+```js
+await synth.isReady;
+```
+> [!TIP]
+> It is recommended (but not always required) to wait for this promise.
 
 ## Methods
 
