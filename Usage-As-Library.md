@@ -13,7 +13,7 @@ const synth = new Synthetizer(outputNode, soundFontBuffer);
 ```
 
 ## Simple MIDI player demo
-### [See this demo live](https://spessasus.github.io/SpessaSynth/examples/simple_demo.html)
+### [See this demo live](https://spessasus.github.io/SpessaSynth/docs/examples/simple_demo.html)
 This demo demonstrates how to quickly set up a synthetizer and a sequencer to play a MIDI file.
 
 The demo uses 4 classes:
@@ -74,7 +74,7 @@ fetch("soundfont.sf2").then(async response => {
 It's that simple!
 
 ## A more advanced demo
-### [See this demo live](https://spessasus.github.io/SpessaSynth/examples/advanced_demo.html)
+### [See this demo live](https://spessasus.github.io/SpessaSynth/docs/examples/advanced_demo.html)
 The code above is very basic, it only allows to upload a midi file.
 We can add more features such as play/pause and time controls to our player without much effort.
 
@@ -173,7 +173,7 @@ fetch("soundfont.sf2").then(async response => {
 ```
 
 ## Adding visualizations
-### [See this demo live](https://spessasus.github.io/SpessaSynth/examples/visualizer.html)
+### [See this demo live](https://spessasus.github.io/SpessaSynth/docs/examples/visualizer.html)
 Let's spice up our demo a bit!
 
 #### visualizer.html
@@ -314,7 +314,7 @@ fetch("soundfont.sf2").then(async response => {
 Quite cool, isn't it?
 
 ## Render audio to file
-### [See this demo live](https://spessasus.github.io/SpessaSynth/examples/offline_audio.html)
+### [See this demo live](https://spessasus.github.io/SpessaSynth/docs/examples/offline_audio.html)
 Let's make use of SpessaSynth 3.0. It allows us to render an audio file to a file!
 #### offline_audio.html
 Nothing new here.
