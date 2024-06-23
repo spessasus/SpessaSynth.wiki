@@ -244,8 +244,10 @@ synth.addNewChannel();
 Changes the soundfont of a Synthesizer's instance.
 
 ```js
-synth.reloadSoundFont(soundFontBuffer);
+await synth.reloadSoundFont(soundFontBuffer);
 ```
+> [!IMPORTANT]
+> This function is asynchronous.
 
 - soundFont - the soundfont to change to, an `ArrayBuffer` instance of the file.
 
@@ -447,18 +449,19 @@ eventHandler.removeEvent(name, id);
 - id - the unique id of the event you wish to remove.
 
 ## Event types
-| Name                   | Description                                  | Callback Properties                                                                                                                                                                           |
-|------------------------|----------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `noteoff`              | Note off message                             | midiNote: number - the note that was released,<br/> channel: number - the channel number which got the note released                                                                          |
-| `noteon`               | Note on message                              | midiNote: number - the note that was pressed,<br/> channel: number - the channel that the note was played on,<br/>  velocty: the velocity of the note                                         |
-| `pitchwheel`           | Pitch wheel message                          | channel: number - the the channel that was pitch bent,<br/> MSB: number - Most Significant byte of the message,<br/> LSB: number - least significant byte of the message                      |
-| `controllerchange`     | Controller change message                    | channel: number - the channel that CC was changed on, <br/> controllerNumber: number - the number of the MIDI controller list.<br/> controllerValue: number - the new value of the controller |
-| `programchange`        | Program change message                       | channel: number - the channel that had its program changed<br/> preset: Preset - [The preset](SoundFont2-Preset-Class.md) that was set                                                        |
-| `drumchange`           | Channel's drum mode was changed              | channel: number - the channel, <br/> isDrumChannel: boolean - if the channel is now a drum channel or not                                                                                     |
-| `stopall`              | All voices were stopped                      | None                                                                                                                                                                                          |
-| `newchannel`           | A new channel was added to the synth         | None                                                                                                                                                                                          |
-| `mutechannel`          | A channel has been muted/unmuted             | channel: number - the channel that was altered <br/> isMuted: boolean - if the channel is muted or unmuted                                                                                    |
-| `presetlistchange`     | The preset list has been changed/initialized | The soundfont preset list. As follows: an array of objects: `{presetName: the name of the preset, program: the preset's program number, bank: the preset's bank number}`                      |
-| `allcontrollerreset`   | All controllers have been reset              | None. Note: if there were any locked controllers, they will be restored via `controllerchange` event.                                                                                         |
+| Name                 | Description                                  | Callback Properties                                                                                                                                                                           |
+|----------------------|----------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `noteoff`            | Note off message                             | midiNote: number - the note that was released,<br/> channel: number - the channel number which got the note released                                                                          |
+| `noteon`             | Note on message                              | midiNote: number - the note that was pressed,<br/> channel: number - the channel that the note was played on,<br/>  velocty: the velocity of the note                                         |
+| `pitchwheel`         | Pitch wheel message                          | channel: number - the the channel that was pitch bent,<br/> MSB: number - Most Significant byte of the message,<br/> LSB: number - least significant byte of the message                      |
+| `controllerchange`   | Controller change message                    | channel: number - the channel that CC was changed on, <br/> controllerNumber: number - the number of the MIDI controller list.<br/> controllerValue: number - the new value of the controller |
+| `programchange`      | Program change message                       | channel: number - the channel that had its program changed<br/> preset: Preset - [The preset](SoundFont2-Preset-Class.md) that was set                                                        |
+| `drumchange`         | Channel's drum mode was changed              | channel: number - the channel, <br/> isDrumChannel: boolean - if the channel is now a drum channel or not                                                                                     |
+| `stopall`            | All voices were stopped                      | None                                                                                                                                                                                          |
+| `newchannel`         | A new channel was added to the synth         | None                                                                                                                                                                                          |
+| `mutechannel`        | A channel has been muted/unmuted             | channel: number - the channel that was altered <br/> isMuted: boolean - if the channel is muted or unmuted                                                                                    |
+| `presetlistchange`   | The preset list has been changed/initialized | The soundfont preset list. As follows: an array of objects: `{presetName: the name of the preset, program: the preset's program number, bank: the preset's bank number}`                      |
+| `allcontrollerreset` | All controllers have been reset              | None. Note: if there were any locked controllers, they will be restored via `controllerchange` event.                                                                                         |
+| `soundfonterror`     | The loaded soundfont was invalid             | The error message from the `SoundFont2` class                                                                                                                                                 |
 
 
