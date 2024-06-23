@@ -29,7 +29,7 @@ Legend:
 Note: When you select one file, the loop is set to ON, when you select multiple files, LOOP is set to OFF
 (it will go through all songs and then loop back)
 
-## Settings
+## SpessaSynthSettings
 Hover over the labels (e.g. `Selected Channel`) and a tooltip should pop up with a description
 Text that glows when hovered over can be clicked, it's a toggle.
 
