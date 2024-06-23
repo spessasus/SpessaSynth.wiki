@@ -91,6 +91,12 @@ else
 }
 ```
 
+### playbackRate
+Indicates how fast the song plays (1 is normal, 0.5 is half speed etc.)
+```js
+sequencer.playbackRate = 0.5; // the playback speed is half the normal speed
+```
+
 ### loop
 Boolean that controls if the sequencer loops.
 ```js
