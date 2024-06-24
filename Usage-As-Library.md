@@ -2,6 +2,8 @@
 **The program makes a heavy usage of the ES6 Modules!**
 
 To use the program as a library, simply copy the `spessasynth_lib` folder to your desired destination.
+> [!TIP]
+> It is recommended to obtain `spessasynth_lib` via `git` rather than releases as it usually has the latest bugfixes. (and bugs)
 
 ## Minimal setup
 The minimal working setup requires [`Synthetizer` class](Synthetizer-Class)
