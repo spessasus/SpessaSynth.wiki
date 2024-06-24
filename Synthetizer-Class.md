@@ -313,6 +313,13 @@ The current amount of voices (notes) playing or during their release phase.
 console.log(`This synthetizer is currently playing ${synth.voicesAmount} notes!`);
 ```
 
+### voiceCap
+
+The maximum allowed voices at once. If new voices are added, the voices considered unimportand are killed. Defaults to 450.
+```js
+synth.voiceCap = 100; // max 100 voices at once
+```
+
 ### currentTime
 
 The connected `AudioContext`'s time.
