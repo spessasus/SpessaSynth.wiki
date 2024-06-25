@@ -1,10 +1,11 @@
 # How to use the App
 This is a basic guide to using the application
 
-### [Jump to keybinds](#keybinds-cheat-sheet)
+[Jump to keybinds](#keybinds-cheat-sheet)
 
-### Note: it is highly recommended that you use your own soundfont instead of the built in one, to get the most out of SpessaSynth.
-### [My personal favorite can be downloaded here](https://musical-artifacts.com/artifacts/1176)
+> [!TIP]
+> It is highly recommended that you use your own soundfont instead of the built in one, to get the most out of SpessaSynth.
+> [My personal favorite can be downloaded here](https://musical-artifacts.com/artifacts/1176)
 
 Legend:
  - Local edition - the app you use once you download the repository via node.js
@@ -29,7 +30,7 @@ Legend:
 Note: When you select one file, the loop is set to ON, when you select multiple files, LOOP is set to OFF
 (it will go through all songs and then loop back)
 
-## SpessaSynthSettings
+## Settings
 Hover over the labels (e.g. `Selected Channel`) and a tooltip should pop up with a description
 Text that glows when hovered over can be clicked, it's a toggle.
 
@@ -40,11 +41,11 @@ A simple, but powerful integrated controller.
 - All icons and slider can be hovered on for a more verbose descrption
 - Most sliders (i.e. Volume, pan, etc.) can be modified. Try dragging with the left mouse button!
 - Presets (patches) are selected via the selector on the right. Note that the names vary from soundfont to soundfont.
-- Once you change the preset, it becomes **locked**. It is marked with red text and the song cannot change it. To unlock it, hover over it and click the arrow circle on the right.
+- Once you change the preset, it becomes *locked*. It is marked with red text and the song cannot change it. To unlock it, hover over it and click the arrow circle on the right.
 - You can lock controllers too! Just right click on the text. Note: to unlock it, right click again.
 - The sliders and buttons at the top control the whole synthesizer.
-
-**IMPORTANT: If you connect a MIDI device, you need to RESTART YOUR BROWSER for it to show up!**
+> [!WARNING]
+> If you connect a MIDI device, you need to RESTART YOUR BROWSER for it to show up!
 
 ## Keybinds cheat-sheet
 Here are all the keybinds

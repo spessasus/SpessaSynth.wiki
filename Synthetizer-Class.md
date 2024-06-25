@@ -2,6 +2,9 @@
 
 This is the main module that generates the sound.
 
+> [!TIP]
+> If you encounter any errors in this documentation, please **open an issue!**
+
 ## Importing
 
 ```js

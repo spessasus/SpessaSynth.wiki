@@ -1,7 +1,7 @@
 # SoundFont2 Class
 This is the module responsible for parsing a SoundFont2 (`.sf2`) file.
 
-## [SoundFont2 Specification](http://www.synthfont.com/sfspec24.pdf)
+[SoundFont2 Specification](http://www.synthfont.com/sfspec24.pdf)
 
 ### Importing
 ```js
@@ -31,6 +31,15 @@ Returns the matching [`Preset` class](SoundFont2-Preset-Class) instance.
 const preset = soundFont.getPresetByName(presetName);
 ```
 - presetName - the preset's name as string. If not found, the first preset will be returned.
+
+### mergeSoundfonts
+Merges down soundfonts, adding (**not replacing!**) presets on top of the previous ones, returning a new soundfont.
+```js
+SoundFont2.mergeSoundfonts(soundfont1, soundfont2, soundfont3, /* more here...*/)
+```
+ - soundfonts - `SoundFont2` instances, unlimited amount. The first gets used as a base and the rest are added on top of it.
+
+The return value is a new `SoundFont2`.
 
 ## Properties
 ### presets

@@ -75,8 +75,14 @@ The sequence's duration in seconds.
 console.log(parsedMIDI.duration); // 125.64;
 ```
 
+### midiPorts
+The detected midi ports for each track. Each port represents a batch of 16 channels.
+```js
+console.log(parsedMIDI.midiPorts); // [0, 0, 0, 1, 1, 2, ...]
+```
+
 ### tracks
-The actual MIDI sequence data. Go [here](#how-the-file-is-stored) to learn more.
+The actual MIDI sequence data. Described below.
 
 ## How the file is stored
 The file is stored as an array of tracks, accesible via `parsedMIDI.tracks`.
@@ -93,5 +99,7 @@ class MidiMessage
 }
 ```
 - ticks - absolute amount of MIDI Ticks from the start of the track.
-- messageStatusByte - the status byte of the message as a number from 0 to 255. [Learn more here](https://www.recordingblogs.com/wiki/status-byte-of-a-midi-message) [and here](https://www.recordingblogs.com/wiki/midi-meta-messages). **Note that for Meta Events, the status byte is the SECOND status byte, not the 0xFF!**
+- messageStatusByte - the status byte of the message as a number from 0 to 255. [Learn more here](https://www.recordingblogs.com/wiki/status-byte-of-a-midi-message) [and here](https://www.recordingblogs.com/wiki/midi-meta-messages).
+> [!IMPORTANT]
+> Note that for Meta Events, the status byte is the SECOND status byte, not the 0xFF!
 - messageData - a [`ShiftableByteArray`](Shiftable-Byte-Array-Class) instance of the event's data.
