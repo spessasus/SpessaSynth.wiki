@@ -15,7 +15,7 @@ const synth = new Synthetizer(outputNode, soundFontBuffer);
 ```
 
 ## Simple MIDI player demo
-### [See this demo live](https://spessasus.github.io/SpessaSynth/docs/examples/simple_demo.html)
+### [See this demo live](https://spessasus.github.io/SpessaSynth/examples/simple_demo.html)
 This demo demonstrates how to quickly set up a synthetizer and a sequencer to play a MIDI file.
 
 The demo uses 4 classes:
@@ -76,7 +76,7 @@ fetch("soundfont.sf2").then(async response => {
 It's that simple!
 
 ## A more advanced demo
-### [See this demo live](https://spessasus.github.io/SpessaSynth/docs/examples/advanced_demo.html)
+### [See this demo live](https://spessasus.github.io/SpessaSynth/examples/advanced_demo.html)
 The code above is very basic, it only allows to upload a midi file.
 We can add more features such as play/pause and time controls to our player without much effort.
 
@@ -175,7 +175,7 @@ fetch("soundfont.sf2").then(async response => {
 ```
 
 ## Adding visualizations
-### [See this demo live](https://spessasus.github.io/SpessaSynth/docs/examples/visualizer.html)
+### [See this demo live](https://spessasus.github.io/SpessaSynth/examples/visualizer.html)
 Let's spice up our demo a bit!
 
 #### visualizer.html
@@ -201,7 +201,7 @@ We use 2 functions of the API to achieve this:
 ```js
 synth.connectIndividualOutputs(audioNodes);
 ```
-This connects the [`AnalyserNode`](https://developer.mozilla.org/en-US/docs/Web/API/AnalyserNode)s to the synthesizer,
+This connects the [`AnalyserNode`](https://developer.mozilla.org/en-US/Web/API/AnalyserNode)s to the synthesizer,
 allowing visualizations.
 
 ```js
@@ -316,7 +316,7 @@ fetch("soundfont.sf2").then(async response => {
 Quite cool, isn't it?
 
 ## Render audio to file
-### [See this demo live](https://spessasus.github.io/SpessaSynth/docs/examples/offline_audio.html)
+### [See this demo live](https://spessasus.github.io/SpessaSynth/examples/offline_audio.html)
 Let's make use of SpessaSynth 3.0. It allows us to render an audio file to a file!
 #### offline_audio.html
 Nothing new here.
@@ -331,7 +331,7 @@ Nothing new here.
 ```
 
 #### offline_audio.js
-Here we use [`OfflineAudioContext`](https://developer.mozilla.org/en-US/docs/Web/API/OfflineAudioContext)
+Here we use [`OfflineAudioContext`](https://developer.mozilla.org/en-US/Web/API/OfflineAudioContext)
 to render the audio to file and `audioBufferToWav` helper, conveniently bundled with SpessaSynth.
 Note that we pass the MIDI file directly to the `Synthesizer` class this time.
 ```js
