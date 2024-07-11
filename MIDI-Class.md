@@ -103,3 +103,26 @@ class MidiMessage
 > [!IMPORTANT]
 > Note that for Meta Events, the status byte is the SECOND status byte, not the 0xFF!
 - messageData - a [`ShiftableByteArray`](Shiftable-Byte-Array-Class) instance of the event's data.
+
+### Exporting a .mid file
+### writeMIDIFile
+Renders the sequence as a .mid file.
+
+```js
+writeMIDIFile(midi);
+```
+- midi - the `MIDI` instance to export.
+
+The returned value is an `Uint8Array` - a binary representation of the .mid file.
+
+### ApplySnapshot
+Applies a [SynthesizerSnapshot](Synthetizer-Class.md#getsynthesizersnapshot) to the sequence *in place*.
+This means changing the programs and controllers if they [are locked](Synthetizer-Class.md#lockcontroller).
+```js
+applySnapshotToMIDI(midi, snapshot);
+```
+- midi - the `MIDI` instance to modify.
+- snapshot - the `SynthesizerSnapshot` to use.
+
+For example if channel 1 has locked preset on `Drawbar Organ`,
+this will remove all program changes for channel 1 and add one at the start to change the program to `Drawbar organ`.
