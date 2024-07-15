@@ -42,8 +42,8 @@ Ordered from last to first, all the tempo changes in the file. Will always conta
 ```js
 [
    {
-       tempo: /* tempo in BPM */,
-       ticks: /* absolute amount of MIDI Ticks from the start */
+       tempo: 140 /* tempo in BPM */,
+       ticks: 5437 /* absolute amount of MIDI Ticks from the start */
    },
 
    /*...*/
@@ -115,7 +115,37 @@ writeMIDIFile(midi);
 
 The returned value is an `Uint8Array` - a binary representation of the .mid file.
 
-### ApplySnapshot
+### modifyMIDI
+Allows to easily modify the sequence's programs and controllers.
+```js
+modifyMIDI(midi, desiredProgramChanges, desiredControllerChanges, desiredChannelsToClear);
+```
+- midi - the `MIDI` instance to modify.
+- desiredProgramChanges - an array of objects, defined as follows:
+```js
+/**
+ * @typedef desiredProgramChange {Object}
+ * @property {number} channel - the channel to modify. Note that this allows going over 16 if the MIDI is a multi port file
+ * @property {number} program - the MIDI program to use.
+ * @property {number} bank - the bank to use.
+ * @property {boolean} isDrum - if the channel is a drum channel. Will add GS Use Drums System exclusive and GS on if needed
+ */
+```
+- desiredControllerChanges - an array of objects, defined as follows:
+```js
+/**
+ * @typedef desiredControllerChange {Object}
+ * @property {number} channel - same as above.
+ * @property {number} controllerNumber - the MIDI CC number to use.
+ * @property {number} controllerValue - the desired value of the controller.
+ * 
+ */
+```
+- desiredChannelsToClear - an array of numbers, indicating the channel number to effectively mute.
+> [!WARNING]
+> Clearing the channel removes the messages rather than setting volume to 0! This operation is irreversible if the original midi file is lost.
+
+### applySnapshot
 Applies a [SynthesizerSnapshot](Synthetizer-Class.md#getsynthesizersnapshot) to the sequence *in place*.
 This means changing the programs and controllers if they [are locked](Synthetizer-Class.md#lockcontroller).
 ```js
