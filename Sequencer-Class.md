@@ -1,6 +1,9 @@
 # Sequencer Class
 This is the module that plays the [parsed MIDI files](MIDI-Class) using the [`Synthetizer` class](Synthetizer-Class).
 
+> [!TIP]
+> If you encounter any errors in this documentation, please **open an issue!**
+
 ### Importing
 ```js
 import {Sequencer} from "./spessasynth_lib/sequencer/sequencer.js";

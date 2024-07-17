@@ -1,6 +1,9 @@
 # SoundFont2 Class
 This is the module responsible for parsing a SoundFont2 (`.sf2`) file.
 
+> [!TIP]
+> If you encounter any errors in this documentation, please **open an issue!**
+
 [SoundFont2 Specification](http://www.synthfont.com/sfspec24.pdf)
 
 ### Importing

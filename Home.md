@@ -1,6 +1,9 @@
 ## Welcome to the SpessaSynth wiki!
 This is the place where I try my best to explain the program.
 
+> [!TIP]
+> If you encounter any errors in this documentation, please **open an issue!**
+
 ## Modules explained
 - [Synthetizer](wiki/Synthetizer-Class) - Responsible for generating sound.
 - [Sequencer](wiki/Sequencer-Class) - Resposnible for playing the parsed MIDI sequence.

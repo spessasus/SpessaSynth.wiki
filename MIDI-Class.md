@@ -1,6 +1,9 @@
 # MIDI Class
 This is the module responsible for parsing MIDI files into objects readable by [`Sequencer` class](Sequencer-Class).
 
+> [!TIP]
+> If you encounter any errors in this documentation, please **open an issue!**
+
 ### Importing
 ```js
 import {MIDI} from "./spessasynth_lib/midi_parser/midi_loader.js";
@@ -57,10 +60,16 @@ Ordered from last to first, all the tempo changes in the file. Will always conta
 
 ### loop
 The points of the loop detected in the MIDI file in ticks. 
-If there's nothing detected, the loop will start from the first NoteOn event and end will be the tick length of the file.
+If there's nothing detected, the loop will start from the first note on event and end will be the last note off.
 Current looping detection is: CC 2/4, 116/117 and "start", "loopStart" and "loopEnd" markers.
 ```js
 console.log(parsedMIDI.loop); // {start: 1294, end: 49573}
+```
+
+### format
+The [MIDI file format.](https://www.music.mcgill.ca/~ich/classes/mumt306/StandardMIDIfileformat.html#BM2_2) Usually 0 or 1.
+```js
+console.log(parsedMIDI.format); // 1
 ```
 
 ### firstNoteOn
@@ -102,7 +111,7 @@ class MidiMessage
 - messageStatusByte - the status byte of the message as a number from 0 to 255. [Learn more here](https://www.recordingblogs.com/wiki/status-byte-of-a-midi-message) [and here](https://www.recordingblogs.com/wiki/midi-meta-messages).
 > [!IMPORTANT]
 > Note that for Meta Events, the status byte is the SECOND status byte, not the 0xFF!
-- messageData - a [`ShiftableByteArray`](Shiftable-Byte-Array-Class) instance of the event's data.
+- messageData - a `ShiftableByteArray`(Pretty much exactly the same as `Uint8Array`) instance of the event's data.
 
 ### Exporting a .mid file
 ### writeMIDIFile
