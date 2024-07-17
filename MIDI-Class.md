@@ -127,7 +127,7 @@ The returned value is an `Uint8Array` - a binary representation of the .mid file
 ### modifyMIDI
 Allows to easily modify the sequence's programs and controllers.
 ```js
-modifyMIDI(midi, desiredProgramChanges, desiredControllerChanges, desiredChannelsToClear);
+modifyMIDI(midi, desiredProgramChanges, desiredControllerChanges, desiredChannelsToClear, desiredChannelsToTranspose);
 ```
 - midi - the `MIDI` instance to modify.
 - desiredProgramChanges - an array of objects, defined as follows:
@@ -151,6 +151,15 @@ modifyMIDI(midi, desiredProgramChanges, desiredControllerChanges, desiredChannel
  */
 ```
 - desiredChannelsToClear - an array of numbers, indicating the channel number to effectively mute.
+- desiredChannelsToTranspose - an array of objects, defined as follows:
+```js
+/**
+ * @typedef desiredTranspose {Object}
+ * @property {number} channel - same as above.
+ * @property {number} keyShift - the amount to shift the notes on this channel by. Can be negative, but must be integer.
+ */
+```
+
 > [!WARNING]
 > Clearing the channel removes the messages rather than setting volume to 0! This operation is irreversible if the original midi file is lost.
 
