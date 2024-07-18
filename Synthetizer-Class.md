@@ -2,7 +2,7 @@
 
 This is the main module that generates the sound.
 
-[**MIDI implementation chart**](MIDI-Implementation.md)
+[**MIDI implementation chart**](MIDI-Implementation)
 
 > [!TIP]
 > If you encounter any errors in this documentation, please **open an issue!**
@@ -24,7 +24,7 @@ const synth = new Synthetizer(tagetNode, soundFontBuffer, enableEventSystem(opti
 
 - targetNode - the AudioNode the synth should play to. Usually AudioContext.destination.
 - soundFontBuffer - the `ArrayBuffer` to your soundFont.
-- enableEventSystem - `boolean`, disables the event system. Useful when [rendering audio to file](Usage-As-Library.md#render-audio-to-file)
+- enableEventSystem - `boolean`, disables the event system. Useful when [rendering audio to file](Usage-As-Library#render-audio-to-file)
 - startRenderingData - `object`, used for rendering to file. It's formatted as follows:
 - - parsedMIDI: a [`MIDI` class](MIDI-Class) instance. The synthesizer will immediately start rendering it if specified
 - - snapshot: a [`SynthesizerSnapshot`](#getsynthesizersnapshot) object, a copy of controllers from another synthesizer instance. If specified, synth will copy this configuration.
@@ -170,7 +170,7 @@ synth.systemExclusive(messageData);
 - message data - Uint8Array, the message byte data **Excluding the 0xF0 byte!**
 
 > [!TIP]
-> Refer to [this table](MIDI-Implementation.md#supported-system-exclusives) for the list of supported System Exclusives.
+> Refer to [this table](MIDI-Implementation#supported-system-exclusives) for the list of supported System Exclusives.
 
 ### controllerChange
 
@@ -181,7 +181,7 @@ synth.controllerChange(channel, controllerNumber, controllerValue);
 ```
 
 - channel - the MIDI channel to use. Usually ranges from 0 to 15, but it depends on the channel count.
-- controllerNumber - the MIDI CC number of the controller to change. Refer to [this table](MIDI-Implementation.md#default-supported-controllers) for the list of controllers supported by default.
+- controllerNumber - the MIDI CC number of the controller to change. Refer to [this table](MIDI-Implementation#default-supported-controllers) for the list of controllers supported by default.
 - controllerValue - the value to set the given controller to. Ranges from 0 to 127.
 > [!NOTE]
 > Note that theoreticallly all controllers are supported as it depends on the SoundFont's modulators.
@@ -391,7 +391,7 @@ eventHandler.removeEvent(name, id);
 | `noteon`             | Key has been pressed                            | midiNote: number - the note that was pressed,<br/> channel: number - the channel that the note was played on,<br/>  velocty: the velocity of the note                                                               |
 | `pitchwheel`         | Pitch wheel has been altered                    | channel: number - the the channel that was pitch bent,<br/> MSB: number - Most Significant byte of the message,<br/> LSB: number - least significant byte of the message                                            |
 | `controllerchange`   | Controller has been changed                     | channel: number - the channel that CC was changed on, <br/> controllerNumber: number - the number of the MIDI controller list.<br/> controllerValue: number - the new value of the controller                       |
-| `programchange`      | Program has been changed                        | channel: number - the channel that had its program changed<br/> preset: Preset - [The preset](SoundFont2-Preset-Class.md) that was set                                                                              |
+| `programchange`      | Program has been changed                        | channel: number - the channel that had its program changed<br/> preset: Preset - [The preset](SoundFont2-Preset-Class) that was set                                                                                 |
 | `channelpressure`    | Channel's pressure has been changed             | channel: number - the channel affected<br/> pressure: number - the new pressure                                                                                                                                     |
 | `polypressure`       | Note's pressure has been changed                | midiNote: number - the note that was affected<br/>channel: number - the channel affected<br/> pressure: number - the new pressure                                                                                   |
 | `drumchange`         | Channel's drum mode was changed                 | channel: number - the channel, <br/> isDrumChannel: boolean - if the channel is now a drum channel or not                                                                                                           |
