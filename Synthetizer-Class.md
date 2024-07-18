@@ -256,7 +256,10 @@ Sets the synth's main volume.
 synth.setMainVolume(volume);
 ```
 
-- volume - the synth's volume. Ranges from 0 to 1.
+- volume - the synth's volume. Ranges from 0 to anything, but 1 is the recommended maximum.
+
+> [!NOTE]
+> Raising the gain above 1 can lead to unexpected results.
 
 ### addNewChannel
 
