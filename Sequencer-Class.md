@@ -10,19 +10,28 @@ import {Sequencer} from "./spessasynth_lib/sequencer/sequencer.js";
 ```
 
 ### Initialization
+
+> [!IMPORTANT]
+> The sequencer used to take a list of `MIDI` but now it takes a list of `ArrayBuffer`s and strings!
+> 
 ```js
-const sequencer = new Sequencer(parsedMidis, synth);
+const sequencer = new Sequencer(midiBuffers, synth);
 ```
-- parsedMidis - an array of the parsed MIDI files to play, instances of the [`MIDI` class](MIDI-Class).
+- midiBuffers - an array of the MIDI files to play. Objects with two properties: `binary`: the `ArrayBuffer` representation of the file.
+`altName` - alternative name of the sequence if it doesn't have one. Can be undefined.
 - synth - the synthetizer to use. An instance of the [`Synthetizer` class](Synthetizer-Class).
 
 ## Methods
 ### loadNewSongList
 Loads a new song list.
 ```js
-sequencer.loadNewSongList(parsedMidis);
+sequencer.loadNewSongList(midiBuffers);
 ```
-- parsedMidis - an array of the parsed MIDI files to play, instances of the [`MIDI` class](MIDI-Class). If only one supplied, the `loop` will be set to false.
+- midiBuffers - an array of the parsed MIDI files to play, Objects with two properties: `binary`: the `ArrayBuffer` representation of the file.
+  `altName` - alternative name of the sequence if it doesn't have one. Can be undefined.
+
+> ![NOTE]
+> If only one file is supplied, the `loop` will be set to false.
 
 ### play
 Starts playing the sequence. If the sequence was paused, it won't change any controllers, but if it wasn't (ex. the time was changed) then it will go through all the controller changes from the start before playing. **This function does NOT modify the current playback time!**
@@ -69,8 +78,12 @@ Hooks up a given callback function to the song change event.
 ```js
 sequencer.addOnSongChangeEvent(callback, id);
 ```
-- callback - the function that gets called back, takes a `MIDI` instance (the new song).
+- callback - the function that gets called back, takes a `MidiData` instance (the new song).
 - id - `string`, unique identifier for the callback. Can be anything as long as it's unique.
+
+> [!IMPORTANT]
+> This is the `MidiData` type, not `MIDI`. It has all the properties of `MIDI`, except the `tracks` property, 
+> which is the actual song data. 
 
 ### addOnTimeChangeEvent
 Hooks up a given callback function to the time change event.
@@ -79,6 +92,18 @@ sequencer.addOnTimeChangeEvent(callback, id);
 ```
 - callback - the function that gets called back, takes a `number` (the new time, in seconds).
 - id - `string`, unique identifier for the callback. Can be anything as long as it's unique.
+
+### getMIDI
+Gets the actual `MIDI` sequence, complete with track data.
+```js
+const data = await sequencer.getMIDI();
+```
+
+> [!IMPORTANT]
+> This function is asynchronous.
+
+> [!WARNING]
+> The track data can potentially have hundreds of thousands of messages for complex MIDIs. Use sparingly!
 
 ## Properties
 ### paused
@@ -119,10 +144,31 @@ Sets the current playback time. Calls `stop` and then `play` internally.
 sequencer.currentTime = 0; // go to the start
 ```
 
+### midiData
+The data of the current sequence. Essentially [`MIDI`](MIDI-Class) except for the `tracks` property (the song data).
+```js
+console.log(`This song is named "${sequencer.midiData.midiName}"`);
+```
+
+> [!TIP]
+> To get the actual MIDI data, use the `getMIDI` method.
+
 ### duration
 Length of the track in seconds. Equivalent of `Audio.duration`;
 ```js
 console.log(`The track lasts for ${sequencer.duration} seconds!`);
+```
+
+### songIndex
+The current index of the song that's playing
+```js
+console.log(sequencer.songIndex); // 0
+```
+
+### songsAmount
+The amount of songs in the queue.
+```js
+console.log(sequencer.songsAmount); // 3
 ```
 
 ### onTextEvent

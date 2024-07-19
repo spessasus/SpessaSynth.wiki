@@ -34,6 +34,15 @@ The sequence's name. The first track's `Track Name`'s event text.
 console.log(`This sequence is named "${parsedMIDI.midiName}"`);
 ```
 
+> [!TIP]
+> This property uses basic decoding. If the name is encoded in a different encoding, like shift_jis, it might be better to use rawMidiName.
+
+### rawMidiName
+The sequence's name, as a raw `Uint8Array`. Useful for handling unusual encodings.
+```js
+console.log(new TextDecoder("shift-jis").decode(parsedMIDI.rawMidiName)); // ダメなりんご！！
+```
+
 ### copyright
 The decoded copyright and description of the file. Also includes the Sound Canvas display messages.
 ```js
@@ -67,7 +76,7 @@ console.log(parsedMIDI.loop); // {start: 1294, end: 49573}
 ```
 
 ### format
-The [MIDI file format.](https://www.music.mcgill.ca/~ich/classes/mumt306/StandardMIDIfileformat.html#BM2_2) Usually 0 or 1.
+The [MIDI file format.](https://www.music.mcgill.ca/~ich/classes/mumt306/StandardMIDIfileformat.html#BM2_2) Usually 0 or 1, rarely 2.
 ```js
 console.log(parsedMIDI.format); // 1
 ```
@@ -89,6 +98,16 @@ The detected midi ports for each track. Each port represents a batch of 16 chann
 ```js
 console.log(parsedMIDI.midiPorts); // [0, 0, 0, 1, 1, 2, ...]
 ```
+
+### usedChannelsOnTrack
+All the channels that each track refers to. An array of `Set`s.
+```js
+console.log(parsedMIDI.usedChannelsOnTrack) // [ Set[0, 1, 2, 3, 4] ] - this sequence has 1 track which plays on channels 0, 1, 2, 3 and 4
+```
+
+### lyrics
+The detected lyrics, stored as binary text data, as MIDIs can use different encodings.
+Stored as an array of `Uint8Array`s, each is a single lyrics event.
 
 ### tracks
 The actual MIDI sequence data. Described below.
@@ -113,7 +132,7 @@ class MidiMessage
 > Note that for Meta Events, the status byte is the SECOND status byte, not the 0xFF!
 - messageData - a `ShiftableByteArray`(Pretty much exactly the same as `Uint8Array`) instance of the event's data.
 
-### Exporting a .mid file
+## Writing a .mid file
 ### writeMIDIFile
 Renders the sequence as a .mid file.
 
