@@ -10,16 +10,15 @@ import {Sequencer} from "./spessasynth_lib/sequencer/sequencer.js";
 ```
 
 ### Initialization
-
-> [!IMPORTANT]
-> The sequencer used to take a list of `MIDI` but now it takes a list of `ArrayBuffer`s and strings!
-> 
 ```js
 const sequencer = new Sequencer(midiBuffers, synth);
 ```
-- midiBuffers - an array of the MIDI files to play. Objects with two properties: `binary`: the `ArrayBuffer` representation of the file.
+- midiBuffers - an array of the MIDI files to play. Either `MIDI` or objects with two properties: `binary`: the `ArrayBuffer` representation of the file. Can be mixed up.
 `altName` - alternative name of the sequence if it doesn't have one. Can be undefined.
 - synth - the synthetizer to use. An instance of the [`Synthetizer` class](Synthetizer-Class).
+
+> [!TIP]
+> For performance reasons, it is recommended passing the binary data rather than the parsed `MIDI` instance.
 
 ## Methods
 ### loadNewSongList
@@ -27,7 +26,7 @@ Loads a new song list.
 ```js
 sequencer.loadNewSongList(midiBuffers);
 ```
-- midiBuffers - an array of the parsed MIDI files to play, Objects with two properties: `binary`: the `ArrayBuffer` representation of the file.
+- midiBuffers - an array of the parsed MIDI files to play,  Either `MIDI` or objects with two properties: `binary`: the `ArrayBuffer` representation of the file. Can be mixed up.
   `altName` - alternative name of the sequence if it doesn't have one. Can be undefined.
 
 > ![NOTE]
