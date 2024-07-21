@@ -109,6 +109,14 @@ console.log(parsedMIDI.usedChannelsOnTrack) // [ Set[0, 1, 2, 3, 4] ] - this seq
 The detected lyrics, stored as binary text data, as MIDIs can use different encodings.
 Stored as an array of `Uint8Array`s, each is a single lyrics event.
 
+### embeddedSoundFont
+An `ArrayBuffer` representation of the embedded soundfont in an RMID file. If no soundfont or not RMID, undefined.
+Note that this currently only supports sf2 embedded soundfont, not .dls
+
+> [!WARNING]
+> If the embedded soundfont is defined, `Sequencer` will automatically pass it to the synthesizer.
+> If you want to avoid this behavior, make sure you set it to undefined before passing the rmid file.
+
 ### tracks
 The actual MIDI sequence data. Described below.
 
