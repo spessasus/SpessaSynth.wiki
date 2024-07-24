@@ -120,6 +120,16 @@ Note that this currently only supports sf2 embedded soundfont, not .dls
 ### tracks
 The actual MIDI sequence data. Described below.
 
+### writeMIDIFile
+Renders the sequence as a .mid file. [More info](Writing-MIDI-Files)
+
+```js
+writeMIDIFile(midi);
+```
+- midi - the `MIDI` instance to export.
+
+The returned value is an `Uint8Array` - a binary representation of the .mid file.
+
 ## How the file is stored
 The file is stored as an array of tracks, accesible via `parsedMIDI.tracks`.
 Each track is an array of events. 
@@ -136,68 +146,8 @@ class MidiMessage
 ```
 - ticks - absolute amount of MIDI Ticks from the start of the track.
 - messageStatusByte - the status byte of the message as a number from 0 to 255. [Learn more here](https://www.recordingblogs.com/wiki/status-byte-of-a-midi-message) [and here](https://www.recordingblogs.com/wiki/midi-meta-messages).
+- 
 > [!IMPORTANT]
 > Note that for Meta Events, the status byte is the SECOND status byte, not the 0xFF!
-- messageData - a `ShiftableByteArray`(Pretty much exactly the same as `Uint8Array`) instance of the event's data.
 
-## Writing a .mid file
-### writeMIDIFile
-Renders the sequence as a .mid file.
-
-```js
-writeMIDIFile(midi);
-```
-- midi - the `MIDI` instance to export.
-
-The returned value is an `Uint8Array` - a binary representation of the .mid file.
-
-### modifyMIDI
-Allows to easily modify the sequence's programs and controllers.
-```js
-modifyMIDI(midi, desiredProgramChanges, desiredControllerChanges, desiredChannelsToClear, desiredChannelsToTranspose);
-```
-- midi - the `MIDI` instance to modify.
-- desiredProgramChanges - an array of objects, defined as follows:
-```js
-/**
- * @typedef desiredProgramChange {Object}
- * @property {number} channel - the channel to modify. Note that this allows going over 16 if the MIDI is a multi port file
- * @property {number} program - the MIDI program to use.
- * @property {number} bank - the bank to use.
- * @property {boolean} isDrum - if the channel is a drum channel. Will add GS Use Drums System exclusive and GS on if needed
- */
-```
-- desiredControllerChanges - an array of objects, defined as follows:
-```js
-/**
- * @typedef desiredControllerChange {Object}
- * @property {number} channel - same as above.
- * @property {number} controllerNumber - the MIDI CC number to use.
- * @property {number} controllerValue - the desired value of the controller.
- * 
- */
-```
-- desiredChannelsToClear - an array of numbers, indicating the channel number to effectively mute.
-- desiredChannelsToTranspose - an array of objects, defined as follows:
-```js
-/**
- * @typedef desiredTranspose {Object}
- * @property {number} channel - same as above.
- * @property {number} keyShift - the amount to shift the notes on this channel by. Can be negative, but must be integer.
- */
-```
-
-> [!WARNING]
-> Clearing the channel removes the messages rather than setting volume to 0! This operation is irreversible if the original midi file is lost.
-
-### applySnapshot
-Applies a [SynthesizerSnapshot](Synthetizer-Class#getsynthesizersnapshot) to the sequence *in place*.
-This means changing the programs and controllers if they [are locked](Synthetizer-Class#lockcontroller).
-```js
-applySnapshotToMIDI(midi, snapshot);
-```
-- midi - the `MIDI` instance to modify.
-- snapshot - the `SynthesizerSnapshot` to use.
-
-For example if channel 1 has locked preset on `Drawbar Organ`,
-this will remove all program changes for channel 1 and add one at the start to change the program to `Drawbar organ`.
+- messageData - a `IndexedByteArray`(Pretty much exactly the same as `Uint8Array`) instance of the event's data.

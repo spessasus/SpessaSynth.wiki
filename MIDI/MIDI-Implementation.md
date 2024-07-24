@@ -10,7 +10,7 @@ This describes what messages SpessaSynth can receive.
 | Controller Change | ✔️         | [See below](#default-supported-controllers)                                    |
 | Program Change    | ✔️         | GM, GM2, GS, XG                                                                |
 | Channel Pressure  | ✔️         | 50 cents of vibrato                                                            |
-| Pitch Wheel       | ✔️         | Controlled by pitch Wheel range                                                |
+| Pitch Wheel       | ✔️         | Controlled by pitch Wheel range (both semitones and cents)                     |
 | System exclusive  | ✔️         | [See below](#supported-system-exclusives)                                      |
 | Time Code         | ❌          | Not Applicable                                                                 |
 | Song Position     | ❌          | Not Applicable                                                                 |
@@ -76,7 +76,6 @@ Below is the list of currently implemented Non-Registered-Parameters. Note that 
 | 1        | 10       | Vibrato delay     | Controls the vibrato delay. Calculation to seconds is as follows: `(64 / value) / 2`       | 0 (disabled)        |
 | 1        | A        | TVF Filter Cutoff | Controls the filter cutoff using the CC 74 (brightness)                                    | 64 (no change)      |
 | 1D       | N/A      | Drum Reverb       | Adjusts the reverb controller if the channel is drum chanel                                | 40 (default reverb) |
-| 1E       | N/A      | Chorus Reverb     | Adjusts the chorus controller if the channel is drum chanel                                | 0 (default chorus)  |
 
 ## Supported System Exclusives
 
