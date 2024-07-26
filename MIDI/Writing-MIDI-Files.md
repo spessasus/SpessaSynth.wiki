@@ -51,8 +51,8 @@ modifyMIDI(midi, desiredProgramChanges, desiredControllerChanges, desiredChannel
 > Clearing the channel removes the messages rather than setting volume to 0! This operation is irreversible if the original midi file is lost.
 
 ### applySnapshot
-Applies a [SynthesizerSnapshot](Synthetizer-Class#getsynthesizersnapshot) to the sequence *in place*.
-This means changing the programs and controllers if they [are locked](Synthetizer-Class#lockcontroller).
+Applies a [SynthesizerSnapshot](../Synthetizer-Class#getsynthesizersnapshot) to the sequence *in place*.
+This means changing the programs and controllers if they [are locked](../Synthetizer-Class#lockcontroller).
 ```js
 applySnapshotToMIDI(midi, snapshot);
 ```
@@ -98,7 +98,9 @@ const rmidiBinary = writeRMIDI(soundfontBinary, midi, soundfont);
 - soundfont - `SoundFont2` - the soundfont that `soundfontBinary` contains. Used for correcting bank and program changes.
 
 > [!TIP]
-> use [getTrimmedSoundfont](SoundFont2/SoundFont2-Class#gettrimmedsoundfont) to drastically reduce the file size.
+> use [trimSoundfont](../SoundFont2/SoundFont2-Class#trimsoundfont) to drastically reduce the file size.
+> consider also using compression (like shown in example) to save even more space. 
+> (using these both methods I managed to cram a 1GB soundfont into a 5MB RMIDI!)
 
 ### Example
 Below is a simple example for exporting an RMIDI file
@@ -109,6 +111,7 @@ Below is a simple example for exporting an RMIDI file
 <input type='file' id='midi_upload'>
 <button id='export'>Export</button>
 ```
+
 ```js
 const sfInput = document.getElementById("soundfont_upload");
 const midiInput = document.getElementById("midi_upload");
@@ -116,14 +119,16 @@ document.getElementById("export").onchange = async () => {
     // get the files
     const soundfont = new SoundFont2(await sfInput.files[0].arrayBuffer());
     const midi = new MIDI(await midiInput.files[0].arrayBuffer());
-    
+
     // trim the soundfont
-    const soundfontBinary = getTrimmedSoundfont(soundfont, midi);
+    trimSoundfont(soundfont, midi);
+    // write out with compression to save space (0.5 is medium quality)
+    const soundfontBinary = soundfont.write({compress: true, compressionQuality: 0.5});
     // get the rmidi
     const rmidiBinary = writeRMIDI(soundfontBinary, midi, soundfont);
-    
+
     // save the file
-    const blob = new Blob([rmidiBinary.buffer], {type: "audio/rmid"});
+    const blob = new Blob([rmidiBinary.buffer], { type: "audio/rmid" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;

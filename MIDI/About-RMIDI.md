@@ -23,3 +23,5 @@ The following describes how is the file formed, according to my knowledge.
 In MidiPlayer6, all banks seem to be offset by 1. This means that to get bank 1, send bank select 2 in the embedded MIDI, etc.
 Using bank 0 in MP6 leads to the loaded soundfont being used, not the embedded one. For drums the bank is 1.
 Note that the MIDI must use valid banks and presets as MP6 will fallback to the loaded soundfont instead of defaulting to preset 0 of the embedded soundfont.
+
+Also the system cannot be GM since bank is ignored there. Either GS or XG are valid. This requires sanitizing the midi and putting either GS or XG on at the start.

@@ -42,11 +42,17 @@ const preset = soundFont.getPresetByName(presetName);
 ### write
 Writes out an sf2 file. The return value is an `Uint8Array` - the binary of the file.
 ```js
-const binary = soundFont.write();
+const binary = soundFont.write(options);
 ```
+- options - an optional object:
+- - compress - a `boolean` indicating if the uncompressed samples in the soundfont should be compressed via the lossy ogg Vorbis codec. Significanlty reduces file size.
+- - compressionQuality - `number`, from -0.1 to 1, indicates the compresion quality. 1 is the best, -0.1 is the worst.
+
+> [!IMPORTANT]
+> If the soundfont was already compressed, it will not be decompressed to avoid losing quality.
 
 > [!WARNING]
-> This method is memory and cpu hungry with large soundfonts!
+> This method is memory and cpu hungry with large soundfonts! Especially if compression is enabled
 
 ### mergeSoundfonts
 Merges down soundfonts, adding (**not replacing!**) presets on top of the previous ones, returning a new soundfont.
@@ -79,10 +85,11 @@ const infoData = {
 Check out [this cool website](https://mrtenz.github.io/soundfont2/getting-started/soundfont2-structure.html#info-chunk) for more info.
 
 ## Writing a trimmed soundfont
-### getTrimmedSoundfont
-Trims the soundfont _in place_ to only use samples in the MIDI sequence and writes it out as an `Uint8Array`.
+### trimSoundfont
+Trims the soundfont _in place_ to only use samples in the MIDI sequence.
+
 ```js
-const trimmedBinary = getTrimmedSoundfont(soundfont, midi);
+trimSoundfont(soundfont, midi);
 ```
 - soundfont - `SoundFont2` - the soundfont to trim.
 - midi - `MIDI` - the MIDI file to trim the soundfont for.
