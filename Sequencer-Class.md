@@ -29,7 +29,7 @@ sequencer.loadNewSongList(midiBuffers);
 - midiBuffers - an array of the parsed MIDI files to play,  Either `MIDI` or objects with two properties: `binary`: the `ArrayBuffer` representation of the file. Can be mixed up.
   `altName` - alternative name of the sequence if it doesn't have one. Can be undefined.
 
-> ![NOTE]
+> [!NOTE]
 > If only one file is supplied, the `loop` will be set to false.
 
 ### play
@@ -151,6 +151,12 @@ console.log(`This song is named "${sequencer.midiData.midiName}"`);
 
 > [!TIP]
 > To get the actual MIDI data, use the `getMIDI` method.
+
+
+> [!IMPORTANT]
+> The sequencer doesn't instantly get the new midi information. 
+> Make sure to use `addOnSongChangeEvent` instead of waiting or assuming that the data is available instantly.
+> Also keep in mind that The sequencer _preloads_ the samples for the MIDI, which might take a bit!
 
 ### duration
 Length of the track in seconds. Equivalent of `Audio.duration`;

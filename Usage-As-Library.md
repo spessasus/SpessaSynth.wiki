@@ -1,19 +1,26 @@
 # Library usage
 > [!IMPORTANT]
 > The program makes a heavy usage of the ES6 Modules!
-
-To use the program as a library, simply copy the `spessasynth_lib` folder to your desired destination.
 > [!TIP]
 > It is recommended to obtain `spessasynth_lib` via `git` rather than releases as it usually has the latest bugfixes. (and bugs ;)
 
+## Installation
+To use the program as a library, simply copy the `spessasynth_lib` folder to your desired destination.
+
 ## Minimal setup
-The minimal working setup requires [`Synthetizer` class](Synthetizer-Class)
+The minimal working setup requires [`Synthetizer` class](Synthetizer-Class) and the [`WORKLET_URL` constant](Synthetizer-Class#worklet_url).
 
 The setup is initialized as follows:
 ```js
-audioContext.audioWorklet.addModule("./spessasynth_lib/synthetizer/worklet_system/worklet_processor.js");
+audioContext.audioWorklet.addModule(WORKLET_URL);
 const synth = new Synthetizer(outputNode, soundFontBuffer);
 ```
+
+
+# Examples
+
+> [!IMPORTANT]
+> These examples assume that you have a soundfont named `soundfont.sf2` in the same folder as the .js file.
 
 ## Simple MIDI player demo
 ### [See this demo live](https://spessasus.github.io/SpessaSynth/examples/simple_demo.html)
@@ -24,30 +31,30 @@ The demo uses 3 classes:
 
 #### simple_demo.html
 ```html
-<h1>SpessaSynth demo</h1>
 <p id="message">Please wait for the soundFont to load.</p>
-<input type="file" id="midi_input" accept="audio/mid">
-<!-- note the type="module" -->
+<input type="file" id="midi_input" accept=".mid, .rmi">
 <script src="simple_demo.js" type="module"></script>
 ```
+
+> [!IMPORTANT]
+> Note the type="module" in the script tag.
 
 #### simple_demo.js
 What the script does:
 1. Imports the necessary variables
-2. `fetch`-es the `path/to/your/soundfont.sf2`
+2. `fetch`-es the `soundfont.sf2`
 3. Parses the read file using `SoundFont2`
 4. Initializes an `AudioContext` and a `Synthetizer` instance with the parsed soundfont
 5. Adds an `EventListener` for the file input:
-   - Parses the MIDI file using `MIDI` class
    - Initializes a `Sequencer` instance and connects it to the `Synthetizer` instance we created earlier
    - Starts the playback via `sequencer.play();`
    
 
 ```js
 // import the modules
-import { MIDI } from "./spessasynth_lib/midi_parser/midi_loader.js";
 import { Sequencer } from "./spessasynth_lib/sequencer/sequencer.js";
 import { Synthetizer } from "./spessasynth_lib/synthetizer/synthetizer.js";
+import { WORKLET_URL } from "./spessasynth_lib/synthetizer/worklet_url.js";
 
 // load the soundfont
 fetch("soundfont.sf2").then(async response => {
@@ -61,14 +68,11 @@ fetch("soundfont.sf2").then(async response => {
       if (!event.target.files[0]) {
          return;
       }
-      const file = event.target.files[0];
-      const arrayBuffer = await file.arrayBuffer();                           // convert the file to array buffer
-      const parsedMidi = new MIDI(arrayBuffer);                             // parse the MIDI file
-      const context = new AudioContext();                                     // create an audioContext
-      // add the worklet
-      await context.audioWorklet.addModule("./spessasynth_lib/synthetizer/worklet_system/worklet_processor.js")
-      const synth = new Synthetizer(context.destination, soundFontArrayBuffer);          // create the synthetizer
-      const seq = new Sequencer([parsedMidi], synth);                         // create the sequencer (it can accept multiple files, so we need to pass an array)
+      const midiFile = await(event.target.files[0].arrayBuffer());              // get the file and conver to ArrayBuffer
+      const context = new AudioContext();                                       // create an audioContext
+      await context.audioWorklet.addModule(WORKLET_URL);                        // add the worklet
+      const synth = new Synthetizer(context.destination, soundFontArrayBuffer); // create the synthetizer
+      const seq = new Sequencer([{binary: midiFile}], synth);                   // create the sequencer
       seq.play();
    })
 });
@@ -85,7 +89,7 @@ Let's add some control buttons:
 ```html
 <h1>SpessaSynth demo</h1>
 <p id="message">Please wait for the soundFont to load.</p>
-<input type="file" id="midi_input" multiple accept="audio/mid">
+<input type="file" id="midi_input" multiple accept=".mid, .rmi">
 <br><br>
 <input type="range" min="0" max="1000" value="0" id="progress">
 <br>
@@ -107,85 +111,106 @@ Now we need to add functionality to those buttons:
 #### advanced_demo.js
 ```js
 // import the modules
-import { MIDI } from "./spessasynth_lib/midi_parser/midi_loader.js";
-import { Sequencer } from "./spessasynth_lib/sequencer/sequencer.js";
-import { Synthetizer } from "./spessasynth_lib/synthetizer/synthetizer.js";
+import { WORKLET_URL } from '../spessasynth_lib/synthetizer/worklet_url.js'
+import { Sequencer } from '../spessasynth_lib/sequencer/sequencer.js'
+import { Synthetizer } from '../spessasynth_lib/synthetizer/synthetizer.js'
 
 // load the soundfont
 fetch("soundfont.sf2").then(async response => {
-   // load the soundfont into an array buffer
-   let soundFontBuffer = await response.arrayBuffer();
-   document.getElementById("message").innerText = "SoundFont has been loaded!";
+    // load the soundfont into an array buffer
+    let soundFontBuffer = await response.arrayBuffer();
+    document.getElementById("message").innerText = "SoundFont has been loaded!";
 
+    // create the context and add audio worklet
+    const context = new AudioContext();
+    await context.audioWorklet.addModule(WORKLET_URL)
+    const synth = new Synthetizer(context.destination, soundFontBuffer); // create the synthetizer
+    let seq;
 
-   // add an event listener for the file inout
-   document.getElementById("midi_input").addEventListener("change", async event => {
-      // check if any files are added
-      if (!event.target.files[0]) {
-         return;
-      }
-      // parse all the files
-      const parsedSongs = [];
-      for (let file of event.target.files) {
-         const buffer = await file.arrayBuffer();
-         parsedSongs.push(new MIDI(buffer));
-      }
-      // create the context and add audio worklet
-      const context = new AudioContext();
-      await context.audioWorklet.addModule("./spessasynth_lib/synthetizer/worklet_system/worklet_processor.js")
-      const synth = new Synthetizer(context.destination, soundFontBuffer);          // create the synthetizer
-      const seq = new Sequencer(parsedSongs, synth);                          // create the sequencer without parsed midis
-      seq.play();                                                             // play the midi
-      seq.loop = false;                                                       // the sequencer loops a single song by default
+    // add an event listener for the file inout
+    document.getElementById("midi_input").addEventListener("change", async event => {
+        // check if any files are added
+        if (!event.target.files[0]) {
+            return;
+        }
+        // resume the context if paused
+        await context.resume();
+        // parse all the files
+        const parsedSongs = [];
+        for (let file of event.target.files) {
+            const buffer = await file.arrayBuffer();
+            parsedSongs.push({
+                binary: buffer,     // binary: the binary data of the file
+                altName: file.name  // altName: the fallback name if the MIDI doesn't have one. Here we set it to the file name
+            });
+        }
+        if(seq === undefined)
+        {
+            seq = new Sequencer(parsedSongs, synth); // create the sequencer with the parsed midis
+            seq.play();                              // play the midi
+        }
+        else
+        {
+            seq.loadNewSongList(parsedSongs); // the sequencer is alreadu created, no need to create a new one.
+        }
+        seq.loop = false; // the sequencer loops a single song by default
 
-      // make the slider move with the song
-      let slider = document.getElementById("progress");
-      setInterval(() => {
-         // slider ranges from 0 to 1000
-         slider.value = (seq.currentTime / seq.duration) * 1000;
-      }, 1000);
+        // make the slider move with the song
+        let slider = document.getElementById("progress");
+        setInterval(() => {
+            // slider ranges from 0 to 1000
+            slider.value = (seq.currentTime / seq.duration) * 1000;
+        }, 100);
 
-      // add time adjustment
-      slider.onchange = () => {
-         // calculate the time
-         let targetTime = (slider.value / 1000) * seq.duration;
-         seq.currentTime = targetTime; // switch the time (the sequencer adjusts automatically)
-      }
+        // on song change, show the name
+        seq.addOnSongChangeEvent(e => {
+            document.getElementById("message").innerText = "Now playing: " + e.midiName;
+        }, "example-time-change"); // make sure to add a unique id!
 
-      // add button controls
-      document.getElementById("previous").onclick = () => {
-         seq.previousSong(); // go back by one song
-      }
-      document.getElementById("pause").onclick = () => {
-         if (seq.paused) {
-            document.getElementById("pause").innerText = "Pause";
-            seq.play(); // resume
-         }
-         else {
-            document.getElementById("pause").innerText = "Resume";
-            seq.pause(); // pause
+        // add time adjustment
+        slider.onchange = () => {
+            // calculate the time
+            seq.currentTime = (slider.value / 1000) * seq.duration; // switch the time (the sequencer adjusts automatically)
+        }
 
-         }
-      }
-      document.getElementById("next").onclick = () => {
-         seq.nextSong(); // go to next song
-      }
-   });
+        // add button controls
+        document.getElementById("previous").onclick = () => {
+            seq.previousSong(); // go back by one song
+        }
+
+        // on pause click
+        document.getElementById("pause").onclick = () => {
+            if (seq.paused) {
+                document.getElementById("pause").innerText = "Pause";
+                seq.play(); // resume
+            }
+            else {
+                document.getElementById("pause").innerText = "Resume";
+                seq.pause(); // pause
+
+            }
+        }
+        document.getElementById("next").onclick = () => {
+            seq.nextSong(); // go to next song
+        }
+    });
 });
 ```
 
 ## Adding visualizations
 ### [See this demo live](https://spessasus.github.io/SpessaSynth/examples/visualizer.html)
 Let's spice up our demo a bit!
+This is a _very_ simplified version of the web app visualization,
+but feel free to expand upon it to create something amazing!
 
 #### visualizer.html
 We need to add the canvas and our "keyboard"
 ```html
 <h1>SpessaSynth demo: visualizer</h1>
 <p id="message">Please wait for the soundFont to load.</p>
-<input type="file" id="midi_input" multiple accept="audio/mid">
+<input type="file" id="midi_input" multiple accept=".mid, .rmi">
 <br><br>
-<canvas id="canvas" width="500" height="500"></canvas>
+<canvas id="canvas" width="1000" height="500"></canvas>
 <table>
     <tbody>
         <tr id="keyboard"></tr>
@@ -213,104 +238,138 @@ synth.eventHandler.addEvent("noteon", event => {/*...*/})
 
 ```js
 // import the modules
-import { MIDI } from "./spessasynth_lib/midi_parser/midi_loader.js";
-import { Sequencer } from "./spessasynth_lib/sequencer/sequencer.js";
-import { Synthetizer } from "./spessasynth_lib/synthetizer/synthetizer.js";
+import { Sequencer } from './spessasynth_lib/sequencer/sequencer.js'
+import { Synthetizer } from './spessasynth_lib/synthetizer/synthetizer.js'
+import { WORKLET_URL } from './spessasynth_lib/synthetizer/worklet_url.js'
+
+// add different colors to channels!
+const channelColors = [
+    'rgba(255, 99, 71, 1)',   // tomato
+    'rgba(255, 165, 0, 1)',   // orange
+    'rgba(255, 215, 0, 1)',   // gold
+    'rgba(50, 205, 50, 1)',   // limegreen
+    'rgba(60, 179, 113, 1)',  // mediumseagreen
+    'rgba(0, 128, 0, 1)',     // green
+    'rgba(0, 191, 255, 1)',   // deepskyblue
+    'rgba(65, 105, 225, 1)',  // royalblue
+    'rgba(138, 43, 226, 1)',  // blueviolet
+    'rgba(50, 120, 125, 1)',  //'rgba(218, 112, 214, 1)', // percission color
+    'rgba(255, 0, 255, 1)',   // magenta
+    'rgba(255, 20, 147, 1)',  // deeppink
+    'rgba(218, 112, 214, 1)', // orchid
+    'rgba(240, 128, 128, 1)', // lightcoral
+    'rgba(255, 192, 203, 1)', // pink
+    'rgba(255, 255, 0, 1)'    // yellow
+];
+
+// adjust this to your liking
+const VISUALIZER_GAIN = 2;
 
 // load the soundfont
 fetch("soundfont.sf2").then(async response => {
-   // load the soundfont into an array buffer
-   let soundFontArrayBuffer = await response.arrayBuffer();
-   document.getElementById("message").innerText = "SoundFont has been loaded!";
+    // load the soundfont into an array buffer
+    let soundFontArrayBuffer = await response.arrayBuffer();
+    document.getElementById("message").innerText = "SoundFont has been loaded!";
 
-   // add an event listener for the file inout
-   document.getElementById("midi_input").addEventListener("change", async event => {
-      // check if any files are added
-      if (!event.target.files[0]) {
-         return;
-      }
-      const file = event.target.files[0];
-      const arrayBuffer = await file.arrayBuffer(); // convert the file to array buffer
-      const parsedMidi = new MIDI(arrayBuffer); // parse the MIDI file
-      const context = new AudioContext(); // create an audioContext
-      // add the worklet
-      await context.audioWorklet.addModule("./spessasynth_lib/synthetizer/worklet_system/worklet_processor.js");
+    // create the context and add audio worklet
+    const context = new AudioContext();
+    await context.audioWorklet.addModule(WORKLET_URL)
+    const synth = new Synthetizer(context.destination, soundFontArrayBuffer);     // create the synthetizer
+    let seq;
 
-      // prepare and play
-      const synth = new Synthetizer(context.destination, soundFontArrayBuffer); // create the synthetizer
-      const seq = new Sequencer([parsedMidi], synth); // create the sequencer (it can accept multiple files so we need to pass an array)
-      seq.play(); // play the midi
+    // add an event listener for the file inout
+    document.getElementById("midi_input").addEventListener("change", async event => {
+        // check if any files are added
+        if (!event.target.files[0]) {
+            return;
+        }
+        await context.resume();
+        const midiFile = await event.target.files[0].arrayBuffer(); // convert the file to array buffer
+        if(seq === undefined)
+        {
+            seq = new Sequencer([{binary: midiFile}], synth); // create the sequencer with the parsed midis
+            seq.play(); // play the midi
+        }
+        else
+        {
+            seq.loadNewSongList([{binary: midiFile}]); // the sequencer is alreadu created, no need to create a new one.
+        }
 
-      const canvas = document.getElementById("canvas"); // get canvas
-      const drawingContext = canvas.getContext("2d");
-      /**
-       * create the AnalyserNodes for the channels
-       */
-      const analysers = [];
-      for (let i = 0; i < 16; i++) {
-         analysers.push(context.createAnalyser()); // create analyser
-      }
+        const canvas = document.getElementById("canvas"); // get canvas
+        const drawingContext = canvas.getContext("2d");
+        // create analysers for the channels
+        const analysers = [];
+        for (let i = 0; i < 16; i++) {
+            analysers.push(context.createAnalyser()); // create analyser
+        }
 
-      // connect them to the synthesizer
-      synth.connectIndividualOutputs(analysers);
+        // connect them to the synthesizer
+        synth.connectIndividualOutputs(analysers);
 
-      // render analysers in a 4x4 grid
-      function render()
-      {
-         // clear the rectangle
-         drawingContext.clearRect(0, 0, canvas.width, canvas.height);
-         analysers.forEach((analyser, channelIndex) => {
-            // calculate positions
-            const width = canvas.width / 4;
-            const height = canvas.height / 4;
-            const step = width / analyser.frequencyBinCount;
-            const x = width * (channelIndex % 4); // this code makes us a 4x4 grid
-            const y = height * Math.floor(channelIndex / 4) + height / 2;
+        // render analysers in a 4x4 grid
+        function render()
+        {
+            // clear the rectangle
+            drawingContext.clearRect(0, 0, canvas.width, canvas.height);
+            analysers.forEach((analyser, channelIndex) => {
+                // calculate positions
+                const width = canvas.width / 4;
+                const height = canvas.height / 4;
+                const step = width / analyser.frequencyBinCount;
+                const x = width * (channelIndex % 4); // channelIndex % 4 gives us 0 to 2 range
+                const y = height * Math.floor(channelIndex / 4) + height / 2;
 
-            // draw the waveform
-            const waveData = new Float32Array(analyser.frequencyBinCount);
-            // get the data from analyser
-            analyser.getFloatTimeDomainData(waveData);
-            drawingContext.beginPath();
-            drawingContext.moveTo(x, y);
-            for (let i = 0; i < waveData.length; i++)
-            {
-               drawingContext.lineTo(x + step * i, y + waveData[i] * height);
-            }
-            drawingContext.stroke();
-         });
+                // get the data from analyser
+                const waveData = new Float32Array(analyser.frequencyBinCount);
+                analyser.getFloatTimeDomainData(waveData);
+                // set the color
+                drawingContext.strokeStyle = channelColors[channelIndex % channelColors.length];
+                // draw the waveform
+                drawingContext.moveTo(x, y);
+                drawingContext.beginPath();
+                for (let i = 0; i < waveData.length; i++)
+                {
+                    drawingContext.lineTo(x + step * i, y + waveData[i] * height * VISUALIZER_GAIN);
+                }
+                drawingContext.stroke();
+            });
 
-         // draw again
-         requestAnimationFrame(render);
-      }
-      render();
+            // draw again
+            requestAnimationFrame(render);
+        }
+        render();
 
-      // create a keyboard
-      const keyboard = document.getElementById("keyboard");
-      // create an array of 128 keys
-      const keys = [];
-      for (let i = 0; i < 128; i++)
-      {
-         const key = document.createElement("td");
-         key.style.width = "5px";
-         key.style.height = "50px";
-         key.style.border = "solid black 1px";
-         keyboard.appendChild(key);
-         keys.push(key);
-      }
+        // create a keyboard
+        const keyboard = document.getElementById("keyboard");
+        // create an array of 128 keys
+        const keys = [];
+        for (let i = 0; i < 128; i++)
+        {
+            const key = document.createElement("td");
+            key.style.width = "5px";
+            key.style.height = "50px";
+            key.style.border = "solid black 1px";
+            keyboard.appendChild(key);
+            keys.push(key);
+        }
 
-      // add listeners to show keys being pressed
+        // add listeners to show keys being pressed
 
-      // add note on listener
-      synth.eventHandler.addEvent("noteon", "demo-keyboard-note-on", event => {
-         keys[event.midiNote].style.background = "green"
-      });
+        // add note on listener
+        synth.eventHandler.addEvent("noteon", "demo-keyboard-note-on", event => {
+            keys[event.midiNote].style.background = channelColors[event.channel % channelColors.length];
+        });
 
-      // add note off listener
-      synth.eventHandler.addEvent("noteoff", "demo-keyboard-note-off", event => {
-         keys[event.midiNote].style.background = "white";
-      })
-   })
+        // add note off listener
+        synth.eventHandler.addEvent("noteoff", "demo-keyboard-note-off", event => {
+            keys[event.midiNote].style.background = "";
+        });
+        
+       // add stop all listener
+       synth.eventHandler.addEvent("stopall", "demo-keyboard-stop-all", () => {
+          keys.forEach(key => key.style.background = "");
+       });
+    });
 });
 ```
 Quite cool, isn't it?
@@ -323,7 +382,7 @@ Nothing new here.
 ```html
 <h1>SpessaSynth demo: offline audio conversion</h1>
 <p id="message">Please wait for the soundFont to load.</p>
-<input type="file" id="midi_input" accept="audio/mid">
+<input type="file" id="midi_input" accept=".mid, .rmi">
 <br><br>
 
 <!-- note the type="module" -->
@@ -336,9 +395,10 @@ to render the audio to file and `audioBufferToWav` helper, conveniently bundled 
 Note that we pass the MIDI file directly to the `Synthesizer` class this time.
 ```js
 // import the modules
-import { MIDI } from "../../spessasynth-examples/spessasynth_lib/midi_parser/midi_loader.js";
-import { Synthetizer } from "../../spessasynth-examples/spessasynth_lib/synthetizer/synthetizer.js";
-import { audioBufferToWav } from "../../spessasynth-examples/spessasynth_lib/utils/buffer_to_wav.js";
+import { WORKLET_URL } from './spessasynth_lib/synthetizer/worklet_url.js'
+import { Synthetizer } from './spessasynth_lib/synthetizer/synthetizer.js'
+import { audioBufferToWav } from './spessasynth_lib/utils/buffer_to_wav.js'
+import { MIDI } from '../spessasynth_lib/midi_parser/midi_loader.js'
 
 // load the soundfont
 fetch("soundfont.sf2").then(async response => {
@@ -352,9 +412,13 @@ fetch("soundfont.sf2").then(async response => {
         if (!event.target.files[0]) {
             return;
         }
+        // hide the input
+        document.getElementById("midi_input").style.display = "none";
         const file = event.target.files[0];
-        const arrayBuffer = await file.arrayBuffer(); // convert the file to array buffer
-        const parsedMidi = new MIDI(arrayBuffer, file.name); // parse the MIDI file
+        const arrayBuffer = await file.arrayBuffer();
+        const parsedMidi = new MIDI(arrayBuffer, file.name);
+
+        // create the rendering context
         const sampleRate = 44100; // 44100Hz
         const context = new OfflineAudioContext({
                 numberOfChannels: 2, // stereo
@@ -362,22 +426,23 @@ fetch("soundfont.sf2").then(async response => {
                 length: sampleRate * (parsedMidi.duration + 1), // sample rate times duration plus one second (for the sound to fade away rather than cut)
         });
         // add the worklet
-        await context.audioWorklet.addModule("./spessasynth_lib/synthetizer/worklet_system/worklet_processor.js");
+        await context.audioWorklet.addModule(WORKLET_URL);
+
         // here we set the event system to disabled as it's not needed. Also, we need to pass the parsed MIDI here for the synthesizer to start rendering it
         const synth = new Synthetizer(context.destination, soundFontArrayBuffer, false, {
             parsedMIDI: parsedMidi,
             snapshot: undefined // this is used to copy the data of another synthesizer, so no need to use it here
         });
-        
-       // show progress
-       const showRendering = setInterval(() => {
-          const progress = Math.floor(synth.currentTime / parsedMidi.duration * 100);
-          document.getElementById("message").innerText = `Rendering... ${progress}%`;
-       }, 500);
 
-       // start rendering the audio
-       const outputBuffer = await context.startRendering();
-       clearInterval(showRendering);
+        // show progress
+        const showRendering = setInterval(() => {
+            const progress = Math.floor(synth.currentTime / parsedMidi.duration * 100);
+            document.getElementById("message").innerText = `Rendering "${parsedMidi.midiName}"... ${progress}%`;
+        }, 500);
+
+        // start rendering the audio
+        const outputBuffer = await context.startRendering();
+        clearInterval(showRendering);
 
         // convert the buffer to wav file
         const wavFile = audioBufferToWav(outputBuffer);
@@ -390,3 +455,6 @@ fetch("soundfont.sf2").then(async response => {
     })
 });
 ```
+
+> [!TIP]
+> Look into the `src/website` folder for the actual examples of `spessasynth_lib` usages.

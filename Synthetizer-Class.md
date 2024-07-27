@@ -15,6 +15,10 @@ import { Synthetizer } from "./spessasynth_lib/synthetizer/synthetizer.js";
 
 ## Initialization
 
+> [!WARNING]
+> Note that you need to add the worklet processor for the synthesizer to work!
+> See [WORKLET_URL](#worklet_url)
+
 ```js
 /**
  * @type {Synthetizer}
@@ -60,13 +64,12 @@ const synth = new Synthetizer(tagetNode, soundFontBuffer, enableEventSystem(opti
 > (even the stock one) through effects config, because it internally `fetch`es the file which will result in reverb enabling after a second or so.
 
 
-> [!WARNING]
-> Note that you need to add the worklet processor for the synthesizer to work!
-> There's a helper `WORKLET_URL` constant to figure out the location for you
-> ```js
-> import {WORKLET_URL} from "./spessasynth_lib/synthetizer/worklet_system/worklet_url.js"
-> await context.audioWorklet.addModule(WORKLET_URL);
-> ```
+### WORKLET_URL
+A helper constant for the worklet script.
+```js
+import {WORKLET_URL} from "./spessasynth_lib/synthetizer/worklet_url.js"
+await context.audioWorklet.addModule(WORKLET_URL);
+```
 
 ### isReady
 A promise that gets resolved when the worklet synthesizer gets fully initialized (including sf3 support)
