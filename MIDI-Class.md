@@ -121,7 +121,7 @@ Note that this currently only supports sf2 embedded soundfont, not .dls
 The actual MIDI sequence data. Described below.
 
 ### writeMIDIFile
-Renders the sequence as a .mid file. [More info](MIDI/Writing-MIDI-Files)
+Renders the sequence as a .mid file. [More info](Writing-MIDI-Files)
 
 ```js
 writeMIDIFile(midi);

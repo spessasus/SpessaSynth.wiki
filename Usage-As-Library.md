@@ -19,7 +19,7 @@ const synth = new Synthetizer(outputNode, soundFontBuffer);
 This demo demonstrates how to quickly set up a synthetizer and a sequencer to play a MIDI file.
 
 The demo uses 4 classes:
-[`Synthetizer` class](Synthetizer-Class), [`SoundFont2` class](SoundFont2/SoundFont2-Class),
+[`Synthetizer` class](Synthetizer-Class), [`SoundFont2` class](SoundFont2-Class),
 [`MIDI` class](MIDI-Class) and [`Sequencer` class](Sequencer-Class).
 
 #### simple_demo.html

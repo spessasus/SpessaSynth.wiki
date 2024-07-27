@@ -98,7 +98,7 @@ const rmidiBinary = writeRMIDI(soundfontBinary, midi, soundfont);
 - soundfont - `SoundFont2` - the soundfont that `soundfontBinary` contains. Used for correcting bank and program changes.
 
 > [!TIP]
-> use [trimSoundfont](../SoundFont2/SoundFont2-Class#trimsoundfont) to drastically reduce the file size.
+> use [trimSoundfont](SoundFont2-Class#trimsoundfont) to drastically reduce the file size.
 > consider also using compression (like shown in example) to save even more space. 
 > (using these both methods I managed to cram a 1GB soundfont into a 5MB RMIDI!)
 

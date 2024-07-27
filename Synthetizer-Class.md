@@ -2,7 +2,7 @@
 
 This is the main module that generates the sound.
 
-[**MIDI implementation chart**](MIDI/MIDI-Implementation)
+[**MIDI implementation chart**](MIDI-Implementation)
 
 > [!TIP]
 > If you encounter any errors in this documentation, please **open an issue!**
@@ -170,7 +170,7 @@ synth.systemExclusive(messageData);
 - message data - Uint8Array, the message byte data **Excluding the 0xF0 byte!**
 
 > [!TIP]
-> Refer to [this table](MIDI/MIDI-Implementation#supported-system-exclusives) for the list of supported System Exclusives.
+> Refer to [this table](MIDI-Implementation#supported-system-exclusives) for the list of supported System Exclusives.
 
 ### controllerChange
 
@@ -181,7 +181,7 @@ synth.controllerChange(channel, controllerNumber, controllerValue);
 ```
 
 - channel - the MIDI channel to use. Usually ranges from 0 to 15, but it depends on the channel count.
-- controllerNumber - the MIDI CC number of the controller to change. Refer to [this table](MIDI/MIDI-Implementation#default-supported-controllers) for the list of controllers supported by default.
+- controllerNumber - the MIDI CC number of the controller to change. Refer to [this table](MIDI-Implementation#default-supported-controllers) for the list of controllers supported by default.
 - controllerValue - the value to set the given controller to. Ranges from 0 to 127.
 > [!NOTE]
 > Note that theoreticallly all controllers are supported as it depends on the SoundFont's modulators.
