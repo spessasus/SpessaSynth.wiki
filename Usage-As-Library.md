@@ -1,9 +1,10 @@
 # Library usage
-**The program makes a heavy usage of the ES6 Modules!**
+> [!IMPORTANT]
+> The program makes a heavy usage of the ES6 Modules!
 
 To use the program as a library, simply copy the `spessasynth_lib` folder to your desired destination.
 > [!TIP]
-> It is recommended to obtain `spessasynth_lib` via `git` rather than releases as it usually has the latest bugfixes. (and bugs)
+> It is recommended to obtain `spessasynth_lib` via `git` rather than releases as it usually has the latest bugfixes. (and bugs ;)
 
 ## Minimal setup
 The minimal working setup requires [`Synthetizer` class](Synthetizer-Class)
@@ -18,9 +19,8 @@ const synth = new Synthetizer(outputNode, soundFontBuffer);
 ### [See this demo live](https://spessasus.github.io/SpessaSynth/examples/simple_demo.html)
 This demo demonstrates how to quickly set up a synthetizer and a sequencer to play a MIDI file.
 
-The demo uses 4 classes:
-[`Synthetizer` class](Synthetizer-Class), [`SoundFont2` class](SoundFont2-Class),
-[`MIDI` class](MIDI-Class) and [`Sequencer` class](Sequencer-Class).
+The demo uses 3 classes:
+[`Synthetizer` class](Synthetizer-Class), [`MIDI` class](MIDI-Class) and [`Sequencer` class](Sequencer-Class).
 
 #### simple_demo.html
 ```html

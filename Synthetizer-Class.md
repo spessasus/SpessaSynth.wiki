@@ -28,7 +28,9 @@ const synth = new Synthetizer(tagetNode, soundFontBuffer, enableEventSystem(opti
 - startRenderingData - `object`, used for rendering to file. It's formatted as follows:
 - - parsedMIDI: a [`MIDI` class](MIDI-Class) instance. The synthesizer will immediately start rendering it if specified
 - - snapshot: a [`SynthesizerSnapshot`](#getsynthesizersnapshot) object, a copy of controllers from another synthesizer instance. If specified, synth will copy this configuration.
-- effectsConfig - optional, the configuration for audio effects. Defined as follows:
+- effectsConfig - optional, the configuration for audio effects. See below.
+
+#### Effects configuration object
 ```js
 /**
 * @typedef {Object} EffectsConfig
