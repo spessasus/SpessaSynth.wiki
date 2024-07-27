@@ -182,3 +182,12 @@ Parameters:
 - messageData - `Uint8Array`, the message's data (excluding the statusByte).
 - messageType - the [Status byte of the meta message](https://www.recordingblogs.com/wiki/midi-meta-messages)
 useful for derermining if the message is lyrics, or something else.
+
+### onError
+A callback function if defined. Will be called on MIDI parsing error.
+```js
+sequencer.onError = e => {
+    console.log(e);
+}
+```
+- e - `string`, the error message. For example `Invalid MIDI Header! Expected "MThd", got "#!/u"`

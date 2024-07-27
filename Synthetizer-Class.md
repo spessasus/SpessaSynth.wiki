@@ -62,9 +62,10 @@ const synth = new Synthetizer(tagetNode, soundFontBuffer, enableEventSystem(opti
 
 > [!WARNING]
 > Note that you need to add the worklet processor for the synthesizer to work!
->
+> There's a helper `WORKLET_URL` constant to figure out the location for you
 > ```js
-> context.audioWorklet.addModule("./spessasynth_lib/synthetizer/worklet_system/worklet_processor.js")
+> import {WORKLET_URL} from "./spessasynth_lib/synthetizer/worklet_system/worklet_url.js"
+> await context.audioWorklet.addModule(WORKLET_URL);
 > ```
 
 ### isReady
@@ -396,7 +397,7 @@ eventHandler.removeEvent(name, id);
 | `noteon`             | Key has been pressed                            | midiNote: number - the note that was pressed,<br/> channel: number - the channel that the note was played on,<br/>  velocty: the velocity of the note                                                               |
 | `pitchwheel`         | Pitch wheel has been altered                    | channel: number - the the channel that was pitch bent,<br/> MSB: number - Most Significant byte of the message,<br/> LSB: number - least significant byte of the message                                            |
 | `controllerchange`   | Controller has been changed                     | channel: number - the channel that CC was changed on, <br/> controllerNumber: number - the number of the MIDI controller list.<br/> controllerValue: number - the new value of the controller                       |
-| `programchange`      | Program has been changed                        | channel: number - the channel that had its program changed<br/> preset: Preset - [The preset](SoundFont2/Preset-Class) that was set                                                                                 |
+| `programchange`      | Program has been changed                        | channel: number - the channel that had its program changed<br/> preset: Preset - [The preset](Preset-Class) that was set                                                                                            |
 | `channelpressure`    | Channel's pressure has been changed             | channel: number - the channel affected<br/> pressure: number - the new pressure                                                                                                                                     |
 | `polypressure`       | Note's pressure has been changed                | midiNote: number - the note that was affected<br/>channel: number - the channel affected<br/> pressure: number - the new pressure                                                                                   |
 | `drumchange`         | Channel's drum mode was changed                 | channel: number - the channel, <br/> isDrumChannel: boolean - if the channel is now a drum channel or not                                                                                                           |
