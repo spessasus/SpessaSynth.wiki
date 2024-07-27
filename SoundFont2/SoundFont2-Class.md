@@ -18,10 +18,6 @@ const soundFont = new SoundFont2(arrayBuffer);
 - dataArray - an `arrayBuffer` representing the binary file data.
 
 ## Methods
-
-> [!WARNING]
-> This method is very memory-hungry, especially on large (>1GB) soundfonts.
-
 ### getPreset
 Returns the matching [`Preset` class](Preset-Class) instance.
 ```js
