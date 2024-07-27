@@ -32,6 +32,7 @@ const synth = new Synthetizer(tagetNode, soundFontBuffer, enableEventSystem(opti
 - startRenderingData - `object`, used for rendering to file. It's formatted as follows:
 - - parsedMIDI: a [`MIDI` class](MIDI-Class) instance. The synthesizer will immediately start rendering it if specified
 - - snapshot: a [`SynthesizerSnapshot`](#getsynthesizersnapshot) object, a copy of controllers from another synthesizer instance. If specified, synth will copy this configuration.
+- - oneOutput: a `boolean` - indicates the [One output mode](#one-output-mode)
 - effectsConfig - optional, the configuration for audio effects. See below.
 
 #### Effects configuration object
@@ -411,4 +412,55 @@ eventHandler.removeEvent(name, id);
 | `allcontrollerreset` | All controllers have been reset (and programs!) | None. Note: if there were any locked controllers, they will be restored via `controllerchange` event after. For example `allcontrollersreset` will be called and then `controllerchange` for the locked controller. |
 | `soundfonterror`     | The loaded soundfont was invalid                | The error message from the `SoundFont2` class                                                                                                                                                                       |
 
+## One output mode
+This is a special synth mode, which causes the synth to have one output (instead of 18), but 32 channels.
 
+Every midi channel has 2 audio channels. So it looks like this
+- MIDI channel 0:
+- - audio output 0
+- - audio output 1
+- MIDI channel 1:
+- - audio output 2
+- - audio output 3
+- MIDI channel 2:
+- - audio output 4
+- - audio output 5
+
+etc.
+
+
+This allows for many things, such as exporting files of individual channels. 
+Example:
+```js
+const midi = YOUR_MIDI_HERE;
+const soundfont = YOUR_SOUNDFONT_HERE;
+const sampleRate = 44100;
+const offline = new OfflineAudioContext({
+    numberOfChannels: 32,
+    length: sampleRate * midi.duration,
+    sampleRate: sampleRate
+});
+const synth = new Synthetizer(
+    offline.destination, 
+    soundfont,
+    false, // disable event system for faster rendering
+    {
+        parsedMIDI: midi,
+        oneOutput: true
+    }
+);
+// render
+const renderedData = await offline.startRendering();
+for (let i = 0; i < 16; i++) 
+{
+    const audioOut = audioBufferToWav(buf, false, i * 2);
+    // do whatever you want with the channel buffer
+    console.log('Rendered channel', i, 'data:', audioOut);
+}
+```
+
+> [!IMPORTANT]
+> Chorus and reverb are **disabled** when the one output mode is on.
+
+> [!CAUTION]
+> The OfflineAudioContext **must** be initialized with 32 channels! Otherwise there will be an error!
