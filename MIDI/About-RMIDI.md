@@ -12,7 +12,7 @@ The following describes how is the file formed, according to my knowledge.
 - `data` chunk
 - - The complete MIDI file (MThd, MTrk, etc)
 - Optional `LIST` chunk: this seems to be a copy of soundfont's INFO chunk.
-- - `INFO` string
+- - `INFO` ASCII string
 - - Optional `ICOP` chunk: copyright
 - - Optional `ICRD` chunk: creation date, string
 - - Optional `ICMT` chunk: comment/description
