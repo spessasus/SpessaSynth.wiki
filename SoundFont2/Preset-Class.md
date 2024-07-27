@@ -29,7 +29,7 @@ const samplesAndGenerators = [
     }
 ];
 ```
-More info about the `Generator` class is [here](#generator-class)
+More info about the `Generator` class is [here](Generator-Class)
 ## Properties
 ### presetName
 The preset's name as string.
@@ -45,19 +45,4 @@ console.log(preset.bank); // for example: 0
 The preset's MIDI program number. Used in MIDI `Program Change` message.
 ```js
 console.log(preset.program); // for example: 16
-```
-
-## Generator Class
-The generator class represents a single SoundFont2 generator.
-### properties
-#### generatorType
-The number of the generator type
-```js
-console.log(generator.generatorType); // for example: 5
-```
-You can find the names in the `generators.js` file located in `spessasynth_lib/soundfont/chunk`.
-#### generatorValue
-A signed 16-bit number represeting the generator's value.
-```js
-console.log(generator.generatoValue); // for example: 25
 ```
