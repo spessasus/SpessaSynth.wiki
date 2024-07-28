@@ -105,6 +105,12 @@ All the channels that each track refers to. An array of `Set`s.
 console.log(parsedMIDI.usedChannelsOnTrack) // [ Set[0, 1, 2, 3, 4] ] - this sequence has 1 track which plays on channels 0, 1, 2, 3 and 4
 ```
 
+### keyRange
+The key range of the sequence. The lowest pressed key and highest.
+```js
+console.log(parsedMIDI.keyRange); // {min: 0, max: 127}
+```
+
 ### lyrics
 The detected lyrics, stored as binary text data, as MIDIs can use different encodings.
 Stored as an array of `Uint8Array`s, each is a single lyrics event.
