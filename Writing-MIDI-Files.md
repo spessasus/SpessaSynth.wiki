@@ -43,7 +43,7 @@ modifyMIDI(midi, desiredProgramChanges, desiredControllerChanges, desiredChannel
 /**
  * @typedef desiredTranspose {Object}
  * @property {number} channel - same as above.
- * @property {number} keyShift - the amount to shift the notes on this channel by. Can be negative, but must be integer.
+ * @property {number} keyShift - the amount to shift the notes on this channel by. Can be negative. The decimal part will be tuned via the RPN fine tune command if provided.
  */
 ```
 
@@ -51,8 +51,8 @@ modifyMIDI(midi, desiredProgramChanges, desiredControllerChanges, desiredChannel
 > Clearing the channel removes the messages rather than setting volume to 0! This operation is irreversible if the original midi file is lost.
 
 ### applySnapshot
-Applies a [SynthesizerSnapshot](../Synthetizer-Class#getsynthesizersnapshot) to the sequence *in place*.
-This means changing the programs and controllers if they [are locked](../Synthetizer-Class#lockcontroller).
+Applies a [SynthesizerSnapshot](Synthetizer-Class#getsynthesizersnapshot) to the sequence *in place*.
+This means changing the programs and controllers if they [are locked](Synthetizer-Class#lockcontroller).
 ```js
 applySnapshotToMIDI(midi, snapshot);
 ```
