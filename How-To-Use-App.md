@@ -13,24 +13,28 @@ Legend:
 
 ## Selecting a soundfont
 ### Local edition
-1. Put your soundfonts into the `soundfonts folder`
+1. Put your soundfonts into the `soundfonts` folder
 2. The last soundfont you used will load automatically
 3. Use the select at the top, the soudfont will automatically load (the playback will pause while the soundfont loads to prevent lagging)
 
 ### Demo
-1. If you don't have a soundfont, click `Use the bundled SoundFont`
+1. If you don't have a soundfont, the bundled soundfont gets loaded automatically.
 2. If you do have a soundfont, click `Upload the soundfont` and select your `sf2` or `sf3` file.
 
 
 ## Playing 
 1. Click `Upload your MIDI files`
-2. Select the `.mid` files you want to play. You can select multiple files.
+2. Select the `.mid` or `.rmi` files you want to play. You can select multiple files.
 3. Use buttons at the bottom or [keybinds](#keybinds-cheat-sheet) to control the playback.
 
 Note: When you select one file, the loop is set to ON, when you select multiple files, LOOP is set to OFF
 (it will go through all songs and then loop back)
 
 ## Settings
+
+> [!CAUTION]
+> If you connect a MIDI device, you need to RESTART YOUR BROWSER for it to show up!
+
 Hover over the labels (e.g. `Selected Channel`) and a tooltip should pop up with a description
 Text that glows when hovered over can be clicked, it's a toggle.
 
@@ -44,8 +48,7 @@ A simple, but powerful integrated controller.
 - Once you change the preset, it becomes *locked*. It is marked with red text and the song cannot change it. To unlock it, hover over it and click the arrow circle on the right.
 - You can lock controllers too! Just right click on the text. Note: to unlock it, right click again.
 - The sliders and buttons at the top control the whole synthesizer.
-> [!WARNING]
-> If you connect a MIDI device, you need to RESTART YOUR BROWSER for it to show up!
+
 
 ## Keybinds cheat-sheet
 Here are all the keybinds
