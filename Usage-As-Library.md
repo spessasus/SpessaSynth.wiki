@@ -1,6 +1,7 @@
 # Library usage
 > [!IMPORTANT]
 > The program makes a heavy usage of the ES6 Modules!
+
 > [!TIP]
 > It is recommended to obtain `spessasynth_lib` via `git` rather than releases as it usually has the latest bugfixes. (and bugs ;)
 
