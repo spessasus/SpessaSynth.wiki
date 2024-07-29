@@ -1,5 +1,6 @@
 # SoundFont2 Class
-This is the module responsible for parsing a SoundFont2 (`.sf2`) file or writing it.
+
+This module handles parsing and writing SoundFont2 (`.sf2` and `.sf3`) files.
 
 > [!TIP]
 > If you encounter any errors in this documentation, please **open an issue!**
@@ -8,54 +9,57 @@ This is the module responsible for parsing a SoundFont2 (`.sf2`) file or writing
 
 ### Importing
 ```js
-import {SoundFont2} from "./spessasynth_lib/soundfont/soundfont.js";
+import { SoundFont2 } from "./spessasynth_lib/soundfont/soundfont.js";
 ```
 
 ### Initialization
 ```js
 const soundFont = new SoundFont2(arrayBuffer);
 ```
-- dataArray - an `arrayBuffer` representing the binary file data.
+- `arrayBuffer` - An `ArrayBuffer` representing the binary file data.
 
 ## Methods
+
 ### getPreset
 Returns the matching [`Preset` class](Preset-Class) instance.
 ```js
 const preset = soundFont.getPreset(bankNr, presetNr);
 ```
-- bankNr - midi bank number. Usually set with `Bank Select` controller.
-- presetNr - midi program number. Usually set with `Program Change` message.
+- `bankNr` - MIDI bank number, typically set with the `Bank Select` controller.
+- `presetNr` - MIDI program number, usually set with the `Program Change` message.
 
-If the matching preset has not been found, the first preset will be returned.
+If the matching preset is not found, the first preset will be returned.
+If the requested bank is 128, the first preset with bank 128 will be returned (drums).
 
 ### getPresetByName
 Returns the matching [`Preset` class](Preset-Class) instance.
 ```js
 const preset = soundFont.getPresetByName(presetName);
 ```
-- presetName - the preset's name as string. If not found, the first preset will be returned.
+- `presetName` - The name of the preset as a string. If not found, the first preset will be returned.
 
 ### write
-Writes out an sf2 file. The return value is an `Uint8Array` - the binary of the file.
+Writes out an SF2 or SF3 file. The return value is an `Uint8Array` - the binary of the file.
 ```js
 const binary = soundFont.write(options);
 ```
-- options - an optional object:
-- - compress - a `boolean` indicating if the uncompressed samples in the soundfont should be compressed via the lossy ogg Vorbis codec. Significanlty reduces file size.
-- - compressionQuality - `number`, from -0.1 to 1, indicates the compresion quality. 1 is the best, -0.1 is the worst.
-
+- `options` - An optional object:
+  - `compress` - A `boolean` indicating if uncompressed samples should be compressed using the lossy Ogg Vorbis codec. This significantly reduces file size.
+  - `compressionQuality` - A `number` from -0.1 to 1, indicating compression quality. 1 is the best, -0.1 is the worst.
+  - `compressionFunction` - [See this for a detailed explanation](#compressionfunction)
+  
 > [!IMPORTANT]
-> If the soundfont was already compressed, it will not be decompressed to avoid losing quality.
+> If the SoundFont was already compressed, it will not be decompressed to avoid losing quality.
 
 > [!WARNING]
-> This method is memory and cpu hungry with large soundfonts! Especially if compression is enabled
+> This method is memory and CPU intensive with large SoundFonts, especially if compression is enabled.
 
 ### mergeSoundfonts
-Merges down soundfonts, adding (**not replacing!**) presets on top of the previous ones, returning a new soundfont.
+Merges multiple SoundFonts, adding (not replacing) presets on top of the previous ones, and returns a new SoundFont.
 ```js
-SoundFont2.mergeSoundfonts(soundfont1, soundfont2, soundfont3, /* more here...*/)
+SoundFont2.mergeSoundfonts(soundfont1, soundfont2, soundfont3, /* more here... */);
 ```
- - soundfonts - `SoundFont2` instances, unlimited amount. The first gets used as a base and the rest are added on top of it.
+- `soundfonts` - `SoundFont2` instances, with any number of inputs. The first is used as a base, and the rest are added on top.
 
 The return value is a new `SoundFont2`.
 
@@ -63,89 +67,104 @@ The return value is a new `SoundFont2`.
 > This method is _static_.
 
 ## Properties
+
 ### presets
-An array of all the presets in the soundfont, ordered by bank and preset number.
+An array of all presets in the SoundFont, ordered by bank and preset number.
 ```js
 console.log(soundFont.presets);
 ```
 
 ### soundFontInfo
-Represents the soundFont2's `INFO` chunk data.
-The data is stored as an object like this:
+Represents the SoundFont2's `INFO` chunk data. Stored as an object like this:
 ```js
 const infoData = {
-    chunk: /* the read's 4 letter code, e.g. */ "INAM",
-    infoText: /* the read's data as text, e.g. */ "My cool soundFont"
+    chunk: /* the read's 4-letter code, e.g. */ "INAM",
+    infoText: /* the read's data as text, e.g. */ "My cool SoundFont"
 }
 ```
-Check out [this cool website](https://mrtenz.github.io/soundfont2/getting-started/soundfont2-structure.html#info-chunk) for more info.
+Check out [this website](https://mrtenz.github.io/soundfont2/getting-started/soundfont2-structure.html#info-chunk) for more information.
 
-## Writing a trimmed soundfont
+> [!IMPORTANT]
+> `ifil` and `iver` are stored as strings like this: `major.minor`. For example major 2 minor 1 will be `2.1`
+
+## Writing a Trimmed SoundFont
+
 ### trimSoundfont
-Trims the soundfont _in place_ to only use samples in the MIDI sequence.
-
+Trims the SoundFont _in place_ to only include samples used in the MIDI sequence, down to the exact key-velocity combinations.
 ```js
+import { trimSoundfont } from './spessasynth_lib/soundfont/write/soundfont_trimmer.js'
 trimSoundfont(soundfont, midi);
 ```
-- soundfont - `SoundFont2` - the soundfont to trim.
-- midi - `MIDI` - the MIDI file to trim the soundfont for.
+- `soundfont` - `SoundFont2` - The SoundFont to trim.
+- `midi` - `MIDI` - The MIDI file for which to trim the SoundFont.
 
-## SoundFont Internal tructure
-The below describes the internal soundfont structure. 
-Can be useful for editing the soundfont.
-Also describes some methods not mentioned above.
+## SoundFont Internal Structure
 
-Legend:
+The following describes the internal structure of a SoundFont and includes some methods not mentioned above. Useful for editing the SoundFont.
 
-Methods:
-`methodName (argumentName: type) -> description`
+**Legend:**
 
-Properties:
-`propertyName (type) -> description`
+- **Methods:** `methodName (argumentName: type) -> description`
+- **Properties:** `propertyName (type) -> description`
 
 > [!WARNING]
-> Internal values not described here such as `modulatorZoneSize` should not be tampered with.
+> Internal values not described here, such as `modulatorZoneSize`, should not be tampered with.
 
-
-[Preset Class](Preset-Class)
-
-[Generator Class](Generator-Class)
-
-[Modulator Class](Modulator-Class)
-
-[Sample Class](Sample-Class)
-
-SoundFont2
+### SoundFont2
 - `soundFontInfo` (described above)
-- `deletePreset` (preset: Preset) -> deletes a given preset
-- `deleteInstrument` (instrument: Instrument) -> deletes a given instrument. Cannot delete if it's used.
-- `deleteSample` (sample: Sample) -> deletes a given sample. Cannot delete if it's used.
-- `instruments` (Instrument[]) -> all instruments
-- `sample` (Sample[]) -> all samples
-- `presets` ([Preset](Preset-Class)[]) -> all presets. Note: some methods are ommitted. Click the link for full description of the Preset class.
-  - `presetName` (string) -> the name of the preset
-  - `program` (number) -> the preset's MIDI program
-  - `bank` (number) -> the preset's MIDI bank
-  - `library` (number) -> generally unused but preserved
-  - `genre` (number) -> generally unused but preserved
-  - `morphology` (number) -> generally unused but preserved
-  - `preload` (keyMin: number, keyMax: number) -> preloads all samples for the given range
-  - `deleteZone` (index: number) -> deletes a given preset zone and instrument if not used by anything else.
-  - `presetZones` (PresetZone[]) -> all zones of the preset
-    - `keyRange` ({min: number, max: number}) -> key range of the zone
-    - `velRange` ({min: number, max: number}) -> velocity range of the zone
-    - `generators` (Generator[]) -> generators of the zone
-    - `modulators` (Modulator[]) -> modulators of the zone
-    - `isGlobal` (boolean) -> if true, `instrument` is undefined
-    - `instrument` (Instrument) -> the zone's instrument. undefined if global
-      - `instrumentName` (string) -> the name of the instrument
-      - `safeDeleteZone` (index: number) -> `deleteZone` but only if the instrument's use count is 0. Useful to make sure that instrument is not deleted when used by other presets.
-      - `deleteZone` (index: number) -> deletes a given preset zone and instrument if not used by anything else.
-      - `instrumentZones` (InstrumentZone[]) -> all zones of the instrument
-          - `keyRange` ({min: number, max: number}) -> key range of the zone
-          - `velRange` ({min: number, max: number}) -> velocity range of the zone
-          - `generators` (Generator[]) -> generators of the zone
-          - `modulators` (Modulators[]) -> modulators of the zone
-          - `isGlobal` (boolean) -> if true, `sample` is undefined
-          - `sample` (Sample) -> the sample of the zone. undefined if global
-            - See [Sample class](Sample-Class)
+- `deletePreset` (preset: Preset) -> Deletes a given preset.
+- `deleteInstrument` (instrument: Instrument) -> Deletes a given instrument. Cannot delete if it's used.
+- `deleteSample` (sample: Sample) -> Deletes a given sample. Cannot delete if it's used.
+- `instruments` (Instrument[]) -> All instruments.
+- `samples` (Sample[]) -> All samples.
+- `presets` ([Preset](Preset-Class)[]) -> All presets. Note: Some methods are omitted. Click the link for the full description of the `Preset` class.
+  - `presetName` (string) -> The name of the preset.
+  - `program` (number) -> The preset's MIDI program.
+  - `bank` (number) -> The preset's MIDI bank.
+  - `library` (number) -> Generally unused but preserved.
+  - `genre` (number) -> Generally unused but preserved.
+  - `morphology` (number) -> Generally unused but preserved.
+  - `preload` (keyMin: number, keyMax: number) -> Preloads all samples for the given range.
+  - `deleteZone` (index: number) -> Deletes a given preset zone and instrument if not used by anything else.
+  - `presetZones` (PresetZone[]) -> All zones of the preset.
+    - `keyRange` ({min: number, max: number}) -> Key range of the zone.
+    - `velRange` ({min: number, max: number}) -> Velocity range of the zone.
+    - `generators` (Generator[]) -> Generators of the zone.
+    - `modulators` (Modulator[]) -> Modulators of the zone.
+    - `isGlobal` (boolean) -> If true, `instrument` is undefined.
+    - `instrument` (Instrument) -> The zone's instrument. Undefined if global.
+      - `instrumentName` (string) -> The name of the instrument.
+      - `safeDeleteZone` (index: number) -> `deleteZone` but only if the instrument's use count is 0. Useful to ensure the instrument is not deleted when used by other presets.
+      - `deleteZone` (index: number) -> Deletes a given preset zone and instrument if not used by anything else.
+      - `instrumentZones` (InstrumentZone[]) -> All zones of the instrument.
+        - `keyRange` ({min: number, max: number}) -> Key range of the zone.
+        - `velRange` ({min: number, max: number}) -> Velocity range of the zone.
+        - `generators` (Generator[]) -> Generators of the zone.
+        - `modulators` (Modulator[]) -> Modulators of the zone.
+        - `isGlobal` (boolean) -> If true, `sample` is undefined.
+        - `sample` (Sample) -> The sample of the zone. Undefined if global.
+          - See [Sample class](Sample-Class)
+
+### compressionFunction
+
+Import the function like this:
+```js
+import { encodeVorbis } from './spessasynth_lib/utils/encode_vorbis.js';
+```
+
+Then pass it to the write method:
+```js
+const file = soundFont.write({
+  compress: true,
+  compressionQuality: 0.5,
+  compressionFunction: encodeVorbis
+});
+```
+
+**Why not import it in the code?**
+
+Importing it directly into the code would load the entire **1.1MB** encoder file into the synthesizer’s thread (AudioWorkletProcessor), 
+which would be unnecessary if the functionality is not used. 
+This approach ensures that the file is only loaded when needed. 
+If your program does not use this functionality, 
+the file will not be loaded by the browser, saving the precious megabytes of data.
