@@ -9,13 +9,14 @@
 To use the program as a library, simply copy the `spessasynth_lib` folder to your desired destination.
 
 ## Minimal setup
-The minimal working setup requires [`Synthetizer` class](Synthetizer-Class) and the [`WORKLET_URL` constant](Synthetizer-Class#worklet_url).
+The minimal working setup requires [`Synthetizer` class](Synthetizer-Class) and the [`WORKLET_URL_ABSOLUTE` constant](Synthetizer-Class#worklet_url_absolute).
 
 The setup is initialized as follows:
 ```js
-audioContext.audioWorklet.addModule(WORKLET_URL);
+audioContext.audioWorklet.addModule(new URL("/path/to/spessasynth_lib/" + WORKLET_URL_ABSOLUTE, import.meta.url));
 const synth = new Synthetizer(outputNode, soundFontBuffer);
 ```
+Make sure to replace `/path/to/spessasynth_lib/` with the actual path **including the slash.**
 
 
 # Examples
@@ -45,8 +46,9 @@ What the script does:
 1. Imports the necessary variables
 2. `fetch`-es the `soundfont.sf2`
 3. Parses the read file using `SoundFont2`
-4. Initializes an `AudioContext` and a `Synthetizer` instance with the parsed soundfont
-5. Adds an `EventListener` for the file input:
+4. Initializes an `AudioContext` and adds the worklet
+5. Initializes `Synthetizer` instance with the parsed soundfont
+6Adds an `EventListener` for the file input:
    - Initializes a `Sequencer` instance and connects it to the `Synthetizer` instance we created earlier
    - Starts the playback via `sequencer.play();`
    
@@ -55,7 +57,7 @@ What the script does:
 // import the modules
 import { Sequencer } from "./spessasynth_lib/sequencer/sequencer.js";
 import { Synthetizer } from "./spessasynth_lib/synthetizer/synthetizer.js";
-import { WORKLET_URL } from "./spessasynth_lib/synthetizer/worklet_url.js";
+import { WORKLET_URL_ABSOLUTE } from "./spessasynth_lib/synthetizer/worklet_url.js";
 
 // load the soundfont
 fetch("soundfont.sf2").then(async response => {
@@ -69,11 +71,11 @@ fetch("soundfont.sf2").then(async response => {
       if (!event.target.files[0]) {
          return;
       }
-      const midiFile = await(event.target.files[0].arrayBuffer());              // get the file and conver to ArrayBuffer
-      const context = new AudioContext();                                       // create an audioContext
-      await context.audioWorklet.addModule(WORKLET_URL);                        // add the worklet
+      const midiFile = await(event.target.files[0].arrayBuffer()); // get the file and conver to ArrayBuffer
+      const context = new AudioContext(); // create an audioContext
+      await context.audioWorklet.addModule(new URL("path/to/spessasynth_lib/" + WORKLET_URL_ABSOLUTE, import.meta.url)); // add the worklet
       const synth = new Synthetizer(context.destination, soundFontArrayBuffer); // create the synthetizer
-      const seq = new Sequencer([{binary: midiFile}], synth);                   // create the sequencer
+      const seq = new Sequencer([{binary: midiFile}], synth); // create the sequencer
       seq.play();
    })
 });
@@ -112,7 +114,7 @@ Now we need to add functionality to those buttons:
 #### advanced_demo.js
 ```js
 // import the modules
-import { WORKLET_URL } from '../spessasynth_lib/synthetizer/worklet_url.js'
+import { WORKLET_URL_ABSOLUTE } from '../spessasynth_lib/synthetizer/worklet_url.js'
 import { Sequencer } from '../spessasynth_lib/sequencer/sequencer.js'
 import { Synthetizer } from '../spessasynth_lib/synthetizer/synthetizer.js'
 
@@ -124,7 +126,7 @@ fetch("soundfont.sf2").then(async response => {
 
     // create the context and add audio worklet
     const context = new AudioContext();
-    await context.audioWorklet.addModule(WORKLET_URL)
+    await context.audioWorklet.addModule(new URL("path/to/spessasynth_lib/" + WORKLET_URL_ABSOLUTE, import.meta.url));
     const synth = new Synthetizer(context.destination, soundFontBuffer); // create the synthetizer
     let seq;
 
@@ -241,7 +243,7 @@ synth.eventHandler.addEvent("noteon", event => {/*...*/})
 // import the modules
 import { Sequencer } from './spessasynth_lib/sequencer/sequencer.js'
 import { Synthetizer } from './spessasynth_lib/synthetizer/synthetizer.js'
-import { WORKLET_URL } from './spessasynth_lib/synthetizer/worklet_url.js'
+import { WORKLET_URL_ABSOLUTE } from './spessasynth_lib/synthetizer/worklet_url.js'
 
 // add different colors to channels!
 const channelColors = [
@@ -274,7 +276,7 @@ fetch("soundfont.sf2").then(async response => {
 
     // create the context and add audio worklet
     const context = new AudioContext();
-    await context.audioWorklet.addModule(WORKLET_URL)
+    await context.audioWorklet.addModule(new URL("path/to/spessasynth_lib/" + WORKLET_URL_ABSOLUTE, import.meta.url));
     const synth = new Synthetizer(context.destination, soundFontArrayBuffer);     // create the synthetizer
     let seq;
 
@@ -396,7 +398,7 @@ to render the audio to file and `audioBufferToWav` helper, conveniently bundled 
 Note that we pass the MIDI file directly to the `Synthesizer` class this time.
 ```js
 // import the modules
-import { WORKLET_URL } from './spessasynth_lib/synthetizer/worklet_url.js'
+import { WORKLET_URL_ABSOLUTE } from './spessasynth_lib/synthetizer/worklet_url.js'
 import { Synthetizer } from './spessasynth_lib/synthetizer/synthetizer.js'
 import { audioBufferToWav } from './spessasynth_lib/utils/buffer_to_wav.js'
 import { MIDI } from '../spessasynth_lib/midi_parser/midi_loader.js'
@@ -416,7 +418,7 @@ fetch("soundfont.sf2").then(async response => {
         // hide the input
         document.getElementById("midi_input").style.display = "none";
         const file = event.target.files[0];
-        const arrayBuffer = await file.arrayBuffer();
+        await context.audioWorklet.addModule(new URL("path/to/spessasynth_lib/" + WORKLET_URL_ABSOLUTE, import.meta.url));
         const parsedMidi = new MIDI(arrayBuffer, file.name);
 
         // create the rendering context
