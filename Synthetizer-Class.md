@@ -17,7 +17,7 @@ import { Synthetizer } from "./spessasynth_lib/synthetizer/synthetizer.js";
 
 > [!WARNING]
 > Note that you need to add the worklet processor for the synthesizer to work!
-> See [WORKLET_URL_ABSOLUTE](#worklet_url_absolute)
+> See [Importing the worklet](#importing-the-worklet)
 
 ```js
 /**
@@ -65,16 +65,17 @@ const synth = new Synthetizer(tagetNode, soundFontBuffer, enableEventSystem(opti
 > (even the stock one) through effects config, because it internally `fetch`es the file which will result in reverb enabling after a second or so.
 
 
-### WORKLET_URL_ABSOLUTE
-A helper constant for the worklet script.
+## Importing the worklet
+It depends on how you installed the library.
+### Copied spessasynth_lib folder
+Use helper constant for the worklet script.
 ```js
 import { WORKLET_URL_ABSOLUTE } from "./spessasynth_lib/synthetizer/worklet_url.js"
 await context.audioWorklet.addModule(new URL("/path/to/spessasynth_lib/" + WORKLET_URL_ABSOLUTE, import.meta.url));
 ```
 Replace `path/to/spessasynth_lib/` with the actual library path. **Remember the slash at the end!**
-
-> [!NOTE]
-> This is done to work with bundlers. (Tested with ESBuild)
+### Npm package
+Copy the `worklet_processor.min.js` from `spessasynth_lib/synthetizer` to your destination and `addModule` manually.
 
 ### isReady
 A promise that gets resolved when the worklet synthesizer gets fully initialized (including sf3 support)

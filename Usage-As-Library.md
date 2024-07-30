@@ -8,8 +8,16 @@
 ## Installation
 To use the program as a library, simply copy the `spessasynth_lib` folder to your desired destination.
 
+Or use an npm package
+```shell
+npm install spessasynth_lib
+```
+
 ## Minimal setup
-The minimal working setup requires [`Synthetizer` class](Synthetizer-Class) and the [`WORKLET_URL_ABSOLUTE` constant](Synthetizer-Class#worklet_url_absolute).
+The minimal working setup requires [`Synthetizer` class](Synthetizer-Class) and [adding the worklet module](Synthetizer-Class#importing-the-worklet).
+
+> [!IMPORTANT]
+> To import the worklet when using the npm package, see [this](Synthetizer-Class#npm-package)
 
 The setup is initialized as follows:
 ```js
