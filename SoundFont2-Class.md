@@ -9,7 +9,10 @@ This module handles parsing and writing SoundFont2 (`.sf2` and `.sf3`) files.
 
 ### Importing
 ```js
+// normal install
 import { SoundFont2 } from "./spessasynth_lib/soundfont/soundfont.js";
+// npm package
+import { SoundFont2 } from "spessasynth_lib";
 ```
 
 ### Initialization

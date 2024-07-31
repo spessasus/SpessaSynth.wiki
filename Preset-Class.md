@@ -1,8 +1,6 @@
 # Preset class
 Represents a singe SoundFont2 preset.
 
-The class should not be initialized on its own as it's used internally by the [`SoundFont2` class](SoundFont2-Class).
-
 ## Methods
 ### getSamplesAndGenerators
 Returns the samples and their generators for the given midiNote.

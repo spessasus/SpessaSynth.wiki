@@ -1,8 +1,9 @@
 # SpessaSynth Wiki
 - [Home](Home)
-## spessasynth_lib
+# spessasynth_lib Documentation
 ### [Basic usage](Usage-As-Library)
 ### [Synthetizer](Synthetizer-Class)
+### [Importing the worklet](Importing-The-Worklet)
 ### [Sequencer](Sequencer-Class)
 ### [SoundFont2](SoundFont2-Class)
 
@@ -17,10 +18,10 @@
 - [MIDI Implementation](MIDI-Implementation)
 ### [Logging](Logging)
 
-## Info
+# Info
 ### [Web App Usage](How-To-Use-App)
 ### [About Multi Port Files](About-Multi-Port)
 ### [About RMIDI](About-RMIDI)
 ### [Renderer class (not a part of lib!)](Renderer-Class)
-### [App diagram](spessasynthdiag.png)
+### [Web App diagram](spessasynthdiag.png)
 

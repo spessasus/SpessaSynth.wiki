@@ -8,13 +8,13 @@
 ## Installation
 To use the program as a library, simply copy the `spessasynth_lib` folder to your desired destination.
 
-Or use an npm package
+Or use the npm package
 ```shell
-npm install spessasynth_lib
+npm install --save spessasynth_lib
 ```
 
 ## Minimal setup
-The minimal working setup requires [`Synthetizer` class](Synthetizer-Class) and [adding the worklet module](Synthetizer-Class#importing-the-worklet).
+The minimal working setup requires [`Synthetizer` class](Synthetizer-Class) and [adding the worklet module](Importing-The-Worklet).
 
 > [!IMPORTANT]
 > To import the worklet when using the npm package, see [this](Synthetizer-Class#npm-package)
@@ -31,6 +31,9 @@ Make sure to replace `/path/to/spessasynth_lib/` with the actual path **includin
 
 > [!IMPORTANT]
 > These examples assume that you have a soundfont named `soundfont.sf2` in the same folder as the .js file.
+
+> [!NOTE]
+> These examples assume that you've copied the spessasynth_lib folder, rather than the npm package.
 
 ## Simple MIDI player demo
 ### [See this demo live](https://spessasus.github.io/SpessaSynth/examples/simple_demo.html)

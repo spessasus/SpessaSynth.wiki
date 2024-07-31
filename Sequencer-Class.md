@@ -6,7 +6,10 @@ This is the module that plays the [parsed MIDI files](MIDI-Class) using the [`Sy
 
 ### Importing
 ```js
+// normal install
 import {Sequencer} from "./spessasynth_lib/sequencer/sequencer.js";
+// npm package
+import {Sequencer} from "spessasynth_lib";
 ```
 
 ### Initialization

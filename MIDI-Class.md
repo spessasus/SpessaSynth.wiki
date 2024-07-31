@@ -6,7 +6,10 @@ This is the module responsible for parsing MIDI files into objects readable by [
 
 ### Importing
 ```js
+// normal install
 import {MIDI} from "./spessasynth_lib/midi_parser/midi_loader.js";
+// npm package
+import {MIDI} from "spessasynth_lib";
 ```
 
 ### Initialization
