@@ -102,6 +102,12 @@ The detected midi ports for each track. Each port represents a batch of 16 chann
 console.log(parsedMIDI.midiPorts); // [0, 0, 0, 1, 1, 2, ...]
 ```
 
+### midiPortChannelOffsets
+The channel offsets for each MIDI port, using the [SpessaSynth method](About-Multi-Port#spessasynth-implementation)
+```js
+console.log(parsedMIDI.midiPortChannelOffsets); // [16, 0, 48, 32, ...]
+```
+
 ### usedChannelsOnTrack
 All the channels that each track refers to. An array of `Set`s.
 ```js
