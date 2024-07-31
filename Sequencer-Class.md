@@ -95,6 +95,17 @@ sequencer.addOnTimeChangeEvent(callback, id);
 - callback - the function that gets called back, takes a `number` (the new time, in seconds).
 - id - `string`, unique identifier for the callback. Can be anything as long as it's unique.
 
+### addOnSongEndedEvent
+Hooks up a given callback function to the song end.
+```js
+sequencer.addOnSongEndedEvent(callback, id);
+```
+- callback - the function that gets called back, no arguments.
+- id - `string`, unique identifier for the callback. Can be anything as long as it's unique.
+
+> [!WARNING]
+> This will only get called if the loop is disabled.
+
 ### getMIDI
 Gets the actual `MIDI` sequence, complete with track data.
 ```js
