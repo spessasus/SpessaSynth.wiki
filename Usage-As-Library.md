@@ -17,7 +17,7 @@ npm install --save spessasynth_lib
 The minimal working setup requires [`Synthetizer` class](Synthetizer-Class) and [adding the worklet module](Importing-The-Worklet).
 
 > [!IMPORTANT]
-> To import the worklet when using the npm package, see [this](Synthetizer-Class#npm-package)
+> To import the worklet when using the npm package, see [this](Importing-The-Worklet)
 
 The setup is initialized as follows:
 ```js
