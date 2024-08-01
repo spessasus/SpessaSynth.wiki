@@ -31,7 +31,7 @@ Below is the list of controllers supported by default.
 
 | CC                   | Controller name                     | Value                                                                                                  | Explanation                                                                                                                                                              | Default value |
 |----------------------|-------------------------------------|--------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------|
-| 0                    | Bank Select                         | The bank number (0 - 127)                                                                              | Changes the bank number that is used in programChange. Note that it doesn't change the preset on its own.                                                                | 0             |
+| 0                    | Bank Select                         | The bank number (0 - 127)                                                                              | Changes the bank number that is used in programChange. Note that it doesn't change the preset on its own. [See this for more info](#supported-bank-systems)              | 0             |
 | 7                    | Main Volume                         | The volume (0 - 127) 0 is silent, 127 is normal volume                                                 | Changes the channel's volume.                                                                                                                                            | 127           |
 | 64                   | Sustain Pedal                       | 0 - 63 is off 64 - 127 is on                                                                           | Holds the noteOff messages until the pedal is off, then stops them all at once.                                                                                          | 0             |
 | 10                   | Pan                                 | 0 is left, 64 is middle, 127 is right                                                                  | Controls the channel's stereo balance                                                                                                                                    | 64            |
@@ -50,7 +50,7 @@ Below is the list of controllers supported by default.
 | 98                   | Non-Registered Parameter Number LSB | Parameter number (0 - 127)                                                                             | Selects a Non-Registered Parameter's Fine to the given value. [Here are the currently supported values.](#supported-non-registered-parameters).                          | none          |
 | 6                    | Data Entry MSB                      | Data entry value (0 - 127)                                                                             | This is sets the selected RP or NRP to the given value. Note that the RPN and NRPN controlles only select the parameter, while this controller actually sets the values. | none          |
 | 38                   | Data Entry LSB                      | Data entry value (0 - 127)                                                                             | This is sets the selected RP or NRP to the given value. Note that the RPN and NRPN controlles only select the parameter, while this controller actually sets the values. | none          |
-| 32                   | Bank Select LSB                     | The bank number (0 - 127)                                                                              | Changes the bank number that is used in programChange. Note that it doesn't change the preset on its own. (Used only in XG Mode)                                         | 0             |
+| 32                   | Bank Select LSB                     | The bank number (0 - 127)                                                                              | Changes the bank number that is used in programChange. Note that it doesn't change the preset on its own. [See this for more info](#supported-bank-systems)              | 0             |
 | 33 - 64 excluding 38 | Controller LSB values               | The lower nibble of the value (0 - 127)                                                                | Allows precise control of values such as volume, expression, pan. Extends the precision from 0 - 127 to 0 - 16384 (!)                                                    | 0             |
 
 ## Supported Registered Parameters
@@ -84,12 +84,22 @@ Below is the list of currently implemented System Exclusive messages.
 | Name                         | Description                                                                      |
 |------------------------------|----------------------------------------------------------------------------------|
 | GM on                        | Turns the GM mode on. Ignores all the Bank Select controllers.                   |
+| GM off                       | Turns the GM mode off. Defaults to GS                                            |
 | GM2 on                       | Turns the GM2 mode on.                                                           |
-| GS reset                     | Turns on the Roland GS mode.                                                     |
-| XG reset                     | Turns on the Yamaha XG mode. Changes the bank selection system to XG.            |
+| GS on                        | Turns on the Roland GS mode.                                                     |
+| XG on                        | Turns on the Yamaha XG mode. Changes the bank selection system to XG.            |
 | Roland GS Use for drums part | Can turn the desired channel into a drum channel.                                |
 | Roland Master Volume         | Controls the overall synth's volume.                                             |
 | MIDI Master Volume           | Controls the overall synth's volume.                                             |
-| Roland GS Master Pan         | Controls the synth's stereo output.                                              |
+| MIDI Master Balance          | Controls the overall synth's stereo panning.                                     |
+| Roland GS Master Pan         | Controls the overall synth's stereo panning.                                     |
 | Roland GS Master Volume      | Controls the overall synth's volume.                                             |  
 | Roland SC-88 Display Text    | The text that SC-88 MIDIs display on the device. Added to `parsedMidi.copyright` |
+
+## Supported Bank systems
+| Name | Description                                                                                                |
+|------|------------------------------------------------------------------------------------------------------------|
+| GM   | Ignores all bank selects.                                                                                  |
+| GM2  | Same as GS, except bank 120 means drum channel.                                                            |
+| GS   | Default. Bank MSB processed normally.                                                                      |
+| XG   | If bank MSB is 120, 126 or 127, the channel is set to drums, else processed normally. LSB is also applied. |
