@@ -160,7 +160,7 @@ Sets the current playback time. Calls `stop` and then `play` internally.
 sequencer.currentTime = 0; // go to the start
 ```
 
-### skipFirstNoteOn
+### skipToFirstNoteOn
 A `boolean` indicating if the sequencer should skip to the first note on when the time is set to 0.
 ```js
 sequencer.skipToFirstNoteOn = false; // sequencer will no longer skip
