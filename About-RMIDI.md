@@ -14,7 +14,6 @@ The following describes how is the file formed:
 - - The complete MIDI file (MThd, MTrk, etc)
 - Optional `LIST` chunk: metadata of the file. Very similar to SF2's chunk
 - - `INFO` ASCII string
-    <<<<<<< HEAD
 - - [Inner chunks described here](#the-info-chunk)
 - `RIFF` chunk - the complete soundfont binary. Note that the first 4 bytes of the chunk should form `sfbk`,
   like in a normal soundfont, to indicate that this is an SF2 soundfont and not a DLS one. SF3 compressed soundfonts are allowed.
@@ -56,13 +55,6 @@ Note that this should be reflected in the MIDI file itself:
 - If DBNK is 0, no offset is applied and the MIDI is unchanged.
 
 If DBNK is 0, the system can be GM as the soundfont gets loaded at bank 0.
-=======
-- - Optional `ICOP` chunk: copyright
-- - Optional `ICRD` chunk: creation date, string
-- - Optional `ICMT` chunk: comment/description
-- - Optional `ISFT` chunk: software used. In grabbag, it's `Midi Player 6.0  (32 bit)`, Here I make it `SpessaSynth`
-- `RIFF` chunk with `sfbk` ASCII string at the start - the complete soundfont binary.
-
 ### Bank offset
 In MidiPlayer6, all banks seem to be offset by 1. This means that to get bank 1, send bank select 2 in the embedded MIDI, etc.
 Using bank 0 in MP6 leads to the loaded soundfont being used, not the embedded one. For drums the bank is 1 in XG.
@@ -70,4 +62,3 @@ Using bank 0 in MP6 leads to the loaded soundfont being used, not the embedded o
 ### Program and bank Correction
 The MIDI must use valid banks and presets as MP6 will fallback to the loaded soundfont instead of defaulting to preset 0 of the embedded soundfont.
 Also the system cannot be GM since bank is ignored there. Either GS or XG are valid. This requires sanitizing the midi and putting either GS or XG on at the start.
->>>>>>> origin/master
