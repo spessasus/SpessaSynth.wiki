@@ -91,11 +91,13 @@ a.click();
 ### writeRMIDI
 Writes out an RMIDI file (midi + SF2).
 ```js
-const rmidiBinary = writeRMIDI(soundfontBinary, midi, soundfont);
+const rmidiBinary = writeRMIDI(soundfontBinary, midi, soundfont, bankOffset = 1, encoding = "Shift_JIS");
 ```
 - soundfontBinary - an `Uint8Array` of the soundfont to embed, created by `soundfont.write()`.
 - midi - `MIDI` to embed.
 - soundfont - `SoundFont2` - the soundfont that `soundfontBinary` contains. Used for correcting bank and program changes.
+- bankOffset - `number` - The bank offset to apply to the file. A value of 0 is recommended. [See this for more info](About-RMIDI#bank-offset)
+- encoding - `string` - The encoding to add to the INFO chunk of an RMID file. Make sure to pick a value that is acceptable by the `TextDecoder`
 
 > [!TIP]
 > use [trimSoundfont](SoundFont2-Class#trimsoundfont) to drastically reduce the file size.

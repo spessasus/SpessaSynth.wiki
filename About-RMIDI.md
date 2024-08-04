@@ -21,7 +21,11 @@ The following describes how is the file formed:
 If any other chunks are encountered, they should be ignored.
 
 ### The INFO chunk
-The info chunk describes the metadata of the file. If any other RIFF chunks are encountered within the INFO chunk, they should be ignored.
+The info chunk describes the metadata of the file. 
+Rules:
+- If any other RIFF chunks are encountered within the INFO chunk, they should be ignored.
+- The chunk size has to be even. If the text length is odd, the text is padded with a 0 terminator byte.
+
 It has the following fields (all optional):
 - Optional `INAM` chunk: song name. Preferably the same as the MIDI file.
 - Optional `ICOP` chunk: copyright. String of any length.
@@ -39,6 +43,8 @@ although INAM chunk is preffered.
 ### The DBNK Chunk
 The DBNK chunk is an optional RIFF chunk for the RMID INFO List.
 It always has a length of 2 and the 2 data bytes form a 16-bit little-endian offset for the soundfont banks.
+
+Currently the boundaries are: **min: 0** and **max: 127.** The other byte is reserved for future use.
 
 All banks can be offset in the MIDI file and the soundfont.
 For example, offset of 1 means that every bank in the soundfont is incremented by 1.

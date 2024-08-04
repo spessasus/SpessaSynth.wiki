@@ -124,7 +124,12 @@ console.log(parsedMIDI.keyRange); // {min: 0, max: 127}
 The detected lyrics, stored as binary text data, as MIDIs can use different encodings.
 Stored as an array of `Uint8Array`s, each is a single lyrics event.
 
-### embeddedSoundFont
+### RMID Related
+
+> [!TIP]
+> See [About RMIDI](About-RMIDI) for more info.
+
+#### embeddedSoundFont
 An `ArrayBuffer` representation of the embedded soundfont in an RMID file. If no soundfont or not RMID, undefined.
 Note that this currently only supports sf2 embedded soundfont, not .dls
 
@@ -132,10 +137,16 @@ Note that this currently only supports sf2 embedded soundfont, not .dls
 > If the embedded soundfont is defined, `Sequencer` will automatically pass it to the synthesizer.
 > If you want to avoid this behavior, make sure you set it to undefined before passing the rmid file.
 
+#### bankOffset
+A `number` representing the bank offset of the file. Only applies to RMID, for normal MIDIs it's set to 0.
+
+#### RMIDIInfo
+An `Object` representing the INFO chunk of an RMID file. Similar in structure to [SoundfontInfo](SoundFont2-Class#soundfontinfo).
+
 ### tracks
 The actual MIDI sequence data. Described below.
 
-### writeMIDIFile
+## writeMIDIFile
 Renders the sequence as a .mid file. [More info](Writing-MIDI-Files)
 
 ```js
