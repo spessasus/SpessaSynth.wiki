@@ -95,6 +95,9 @@ Below is the list of currently implemented System Exclusive messages.
 | Roland GS Master Pan         | Controls the overall synth's stereo panning.                                     |
 | Roland GS Master Volume      | Controls the overall synth's volume.                                             |  
 | Roland SC-88 Display Text    | The text that SC-88 MIDIs display on the device. Added to `parsedMidi.copyright` |
+| XG Master Volume             | Controls the overall synth's volume.                                             |
+| XG Master Transpose          | Controls the overall synth's transposition.                                      |
+| XG Part Setup                | See [this](#xg-part-setup)                                                       |
 
 ## Supported Bank systems
 | Name | Description                                                                                                |
@@ -103,3 +106,17 @@ Below is the list of currently implemented System Exclusive messages.
 | GM2  | Same as GS, except bank 120 means drum channel.                                                            |
 | GS   | Default. Bank MSB processed normally.                                                                      |
 | XG   | If bank MSB is 120, 126 or 127, the channel is set to drums, else processed normally. LSB is also applied. |
+
+
+## XG Part Setup
+Below are the supported part setup messages for XG.
+
+| Number (hex) | Name              |
+|--------------|-------------------|
+| 01           | Bank Select MSB   |
+| 02           | Bank Select LSB   |
+| 03           | Program change    |
+| 0B           | Volume            |
+| 0E           | Pan (0 is random) |
+| 13           | Reverb            |
+| 12           | Chorus            |

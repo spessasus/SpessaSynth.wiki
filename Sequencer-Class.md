@@ -14,11 +14,14 @@ import {Sequencer} from "spessasynth_lib";
 
 ### Initialization
 ```js
-const sequencer = new Sequencer(midiBuffers, synth);
+const sequencer = new Sequencer(midiBuffers, synth, options);
 ```
-- midiBuffers - an array of the MIDI files to play. Either `MIDI` or objects with two properties: `binary`: the `ArrayBuffer` representation of the file. Can be mixed up.
-`altName` - alternative name of the sequence if it doesn't have one. Can be undefined.
-- synth - the synthetizer to use. An instance of the [`Synthetizer` class](Synthetizer-Class).
+- `midiBuffers` - an array of the MIDI files to play. Either `MIDI` or objects with two properties: 
+- - `binary`: the `ArrayBuffer` representation of the file. Can be mixed up.
+- - `altName` - alternative name of the sequence if it doesn't have one. Can be undefined.
+- `synth` - the synthetizer to use. An instance of the [`Synthetizer` class](Synthetizer-Class).
+- `options` - an optional `Object` with options for the sequencer. Currently only one:
+- - `skipToFirstNoteOn` - a `boolean` indicating if the sequencer should skip to the first note on. Defaults to `true`.
 
 > [!TIP]
 > For performance reasons, it is recommended passing the binary data rather than the parsed `MIDI` instance.
@@ -155,6 +158,12 @@ console.log("The sequences is playing for"+sequencer.currentTime+" seconds.");
 Sets the current playback time. Calls `stop` and then `play` internally.
 ```js
 sequencer.currentTime = 0; // go to the start
+```
+
+### skipToFirstNoteOn
+A `boolean` indicating if the sequencer should skip to the first note on when the time is set to 0.
+```js
+sequencer.skipToFirstNoteOn = false; // sequencer will no longer skip
 ```
 
 ### midiData
