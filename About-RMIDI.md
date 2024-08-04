@@ -56,7 +56,9 @@ Note that this should be reflected in the MIDI file itself:
 
 If DBNK is 0, the system can be GM as the soundfont gets loaded at bank 0.
 ### Bank offset
-In MidiPlayer6, all banks seem to be offset by 1. This means that to get bank 1, send bank select 2 in the embedded MIDI, etc.
+In MidiPlayer6, all banks seem to be offset by 1 **by default**. It can be set to 0 by altering the `Real Time Loaded SF2 Default Bank` value to 0 in `Device Settings` dialog.
+In the future, it will also be affected by the DBNK chunk described above.
+This means that to get bank 1, send bank select 2 in the embedded MIDI, etc.
 Using bank 0 in MP6 leads to the loaded soundfont being used, not the embedded one. For drums the bank is 1 in XG.
 
 ### Program and bank Correction
