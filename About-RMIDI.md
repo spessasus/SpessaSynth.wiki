@@ -5,8 +5,20 @@ this page can serve as an "unofficial documentation" to this format.
 
 This version of RMIDI does not use DLS and has been created (I think) by [Falcosoft MidiPlayer6](https://falcosoft.hu/softwares.html).
 I'm currently in contact with Falco and we're working on improving this format.
-### General RIFF structure
-The following describes how is the file formed:
+
+### RIFF chunk
+Below is a basic riff chunk structure. This applies to all chunks in the RMID file:
+- 4 bytes representing the chunk header in ASCII (for example `RIFF`)
+- 4 bytes representing the chunk's size as a 32-bit little-endian number
+- the chunk's data. Optionally the first 4 bytes form an ASCII string of the chunk's type (example `sfbk`)
+
+> [!CAUTION]
+> The chunk's size MUST BE even. 
+> If the initial chunk data is odd, a pad byte of 0 must be added at the end.
+> **The the chunk's size also MUST include the pad byte.**
+
+### File structure
+The following describes how is the RMID file formed:
 
 `RIFF` chunk (the main chunk)
 - `RMID` ASCII string
@@ -24,7 +36,7 @@ If any other chunks are encountered, they should be ignored.
 The info chunk describes the metadata of the file. 
 Rules:
 - If any other RIFF chunks are encountered within the INFO chunk, they should be ignored.
-- The chunk size has to be even. If the text length is odd, the text is padded with a 0 terminator byte.
+- The chunk size has to be even as described in the general riff structure.
 
 It has the following fields (all optional):
 - Optional `INAM` chunk: song name. Preferably the same as the MIDI file.
