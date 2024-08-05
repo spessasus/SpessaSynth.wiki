@@ -15,7 +15,7 @@ Below is a basic riff chunk structure. This applies to all chunks in the RMID fi
 > [!CAUTION]
 > The chunk's size MUST BE even. 
 > If the initial chunk data is odd, a pad byte of 0 must be added at the end.
-> **The the chunk's size also MUST include the pad byte.**
+> **The chunk's length may contain the pad byte, but it doesn't have to**
 
 ### File structure
 The following describes how is the RMID file formed:
