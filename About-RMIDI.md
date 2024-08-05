@@ -15,7 +15,11 @@ Below is a basic riff chunk structure. This applies to all chunks in the RMID fi
 > [!CAUTION]
 > The chunk's size MUST BE even. 
 > If the initial chunk data is odd, a pad byte of 0 must be added at the end.
-> **The chunk's length may contain the pad byte, but it doesn't have to**
+> **The chunk's length must not take the pad byte into account.**
+
+> [!IMPORTANT]
+> The above constraint only applies to the RIFF chunks in the RMIDI file.
+> This doesn't apply to the RIFF chunks in the soundfont chunk.
 
 ### File structure
 The following describes how is the RMID file formed:
