@@ -42,15 +42,19 @@ Rules:
 - If any other RIFF chunks are encountered within the INFO chunk, they should be ignored.
 - The chunk size has to be even as described in the general riff structure.
 
-It has the following fields (all optional):
+It has the following fields:
 - Optional `INAM` chunk: song name. Preferably the same as the MIDI file.
 - Optional `ICOP` chunk: copyright. String of any length.
-- Optional `ICRD` chunk: creation date, string.
+- Optional `IART` chunk: Artist. String of any length.
+- Optional `ICRD` chunk: Creation date, string.
+- Optional `IPRD` chunk: album. String of any length.
+- Optional `IPIC` chunk: Attached picture (album cover for example). Binary picture data. Only PNG or JPEG is allowed.
+- Optional `IGNR` chunk: song's genre. String of any length.
 - Optional `ICMT` chunk: comment/description. String of any length.
 - Optional `IENG` chunk: the engineer who worked on the file (the creator). String of any length.
 - Optional `ISFT` chunk: software used to create the file. String of any length.
 - Optional `IENC` chunk: the encoding to use for other info chunks, string. (For example `utf-8`). Not case sensitive, but lowercase is preffered.
-  If not specified, ASCII is assumed. Note that this field MUST use ASCII.
+  If not specified, ASCII is assumed. Note that this field MUST use ASCII encoding.
 - Optional `DBNK` chunk: see [this](#the-dbnk-chunk)
 
 It's up to the software to determine which is the name of the file (track name in MIDI or INAM chunk)
