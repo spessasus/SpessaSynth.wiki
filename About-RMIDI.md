@@ -48,7 +48,7 @@ It has the following fields:
 - Optional `IART` chunk: Artist (MIDI creator). String of any length.
 - Optional `ICRD` chunk: Creation date. String of any length.
 - Optional `IPRD` chunk: Album name. String of any length.
-- Optional `IPIC` chunk: Attached picture (album cover for example). Binary picture data. Only PNG or JPEG is allowed.
+- Optional `IPIC` chunk: Attached picture (album cover for example). Binary picture data. A PNG or JPEG is recommended.
 - Optional `IGNR` chunk: song's genre. String of any length.
 - Optional `ICMT` chunk: comment/description. String of any length.
 - Optional `IENG` chunk: Engineer (the soundfont creator). String of any length.

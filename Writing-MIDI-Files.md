@@ -89,15 +89,30 @@ a.click();
 
 ## Writing an .rmi file
 ### writeRMIDI
-Writes out an RMIDI file (midi + SF2).
+Writes out an RMIDI file (midi + SF2). [See more info about this format](About-RMIDI)
 ```js
-const rmidiBinary = writeRMIDI(soundfontBinary, midi, soundfont, bankOffset = 1, encoding = "Shift_JIS");
+const rmidiBinary = writeRMIDI(soundfontBinary, midi, soundfont, bankOffset = 1, encoding = "Shift_JIS", metadata = {});
 ```
 - soundfontBinary - an `Uint8Array` of the soundfont to embed, created by `soundfont.write()`.
 - midi - `MIDI` to embed.
 - soundfont - `SoundFont2` - the soundfont that `soundfontBinary` contains. Used for correcting bank and program changes.
-- bankOffset - `number` - The bank offset to apply to the file. A value of 0 is recommended. [See this for more info](About-RMIDI#bank-offset)
-- encoding - `string` - The encoding to add to the INFO chunk of an RMID file. Make sure to pick a value that is acceptable by the `TextDecoder`
+- bankOffset - `number`, optional - The bank offset to apply to the file. A value of 0 is recommended. [See this for more info](About-RMIDI#bank-offset)
+- encoding - `string`, optional - The encoding to add to the INFO chunk of an RMID file. Make sure to pick a value that is acceptable by the `TextDecoder`
+- metadata - `Object`, optional - The metadata of the file. If left undefined, some basic metadata (like song's title) will be copied from the MIDI. 
+All of the properties below are *optional*.
+- - name - `string` - the name of the song.
+- - engineer - `string` - the engineer of the soundfont.
+- - artist - `string` - the artist of the song.
+- - album - `string` - the album's name.
+- - genre - `string` - the song's genre.
+- - comment - `string` - a comment about the song.
+- - creationDate - `string` - the creation date of the file. If not provided, current day is used.
+- - copyright - `string` - the copyright string. If not provided, `midi.copyright` is copied.
+- - picture - `ArrayBuffer` - the album cover of the song. Binary data of the image.
+
+> [!CAUTION]
+> Providing *any* of the metadata fields overrides the encoding with `utf-8`.
+> This behavior is forced due to lack of support of other encodings by the `TextEncoder` class.
 
 > [!TIP]
 > use [trimSoundfont](SoundFont2-Class#trimsoundfont) to drastically reduce the file size.
@@ -127,7 +142,14 @@ document.getElementById("export").onchange = async () => {
     // write out with compression to save space (0.5 is medium quality)
     const soundfontBinary = soundfont.write({compress: true, compressionQuality: 0.5});
     // get the rmidi
-    const rmidiBinary = writeRMIDI(soundfontBinary, midi, soundfont);
+    const rmidiBinary = writeRMIDI(soundfontBinary, midi, soundfont, 0, 'utf-8', {
+        name: "A cool song",
+        artist: "John",
+        creationDate: new Date().toDateString(),
+        album: "John's songs",
+        genre: "Rock",
+        comment: "My favorite!"
+    });
 
     // save the file
     const blob = new Blob([rmidiBinary.buffer], { type: "audio/rmid" });
