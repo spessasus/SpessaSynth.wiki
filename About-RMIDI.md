@@ -50,7 +50,7 @@ Any other chunks encountered should be ignored.
 ### INFO Chunk
 
 The INFO chunk describes the metadata of the file. It follows these rules:
-- Any additional RIFF chunks within the INFO chunk should be ignored.
+- Any additional RIFF chunks within the INFO chunk should be ignored and preserved as read.
 - The chunk size must be even, as specified in the general RIFF structure.
 
 The INFO chunk may contain:
@@ -100,7 +100,9 @@ Other formats (e.g., `gif`, `webp`) may also be supported but are not required.
 
 ### DBNK Chunk
 
-The DBNK chunk is an optional RIFF chunk within the RMIDI INFO List. It always has a length of 2 bytes, with these bytes forming a 16-bit little-endian offset for the soundfont banks.
+The DBNK chunk is an optional RIFF chunk within the RMIDI INFO List.
+
+It always has a length of 2 bytes, with these bytes forming a 16-bit unsigned little-endian offset for the soundfont banks.
 
 Current boundaries are: **min: 0** and **max: 127**. The other byte is reserved for future use.
 
