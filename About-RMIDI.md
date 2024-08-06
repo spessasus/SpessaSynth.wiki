@@ -68,7 +68,7 @@ Currently the boundaries are: **min: 0** and **max: 127.** The other byte is res
 
 All banks can be offset in the MIDI file and the soundfont.
 For example, offset of 1 means that every bank in the soundfont is incremented by 1.
-For drums the bank is 1. For XG, drums are bank 127 for offset 0. For other offsets, XG drum behavior is not definedm
+For drums the bank is 1. For XG, drums are bank 127 for offset 0. For other offsets, XG drum behavior is not defined.
 
 Note that the MIDI must use valid banks and presets as MP6 will fallback to the loaded soundfont instead of defaulting to preset 0 of the embedded soundfont.
 The behavior of missing preset requested in the MIDI sequence is undefined.
@@ -81,10 +81,8 @@ Note that this should be reflected in the MIDI file itself:
 - If DBNK is 0, no offset is applied and the MIDI is unchanged.
 
 If DBNK is 0, the system can be GM as the soundfont gets loaded at bank 0.
-### Bank offset
-The RMIDI can have a soudnfont bank offset for legacy reasons. **Note that the below does not apply to bank offset of 0 as it doesn't shift any banks.**
 
-The default bank offset is 1.
+The default bank offset is 1 as mentioned earlier.
 This means that to get bank 1, send bank select 2 in the embedded MIDI, etc.
 Using bank 0 in this case leads to the loaded soundfont being used in FSMP6, not the embedded one. This forces the file writer to adjust the banks correctly.
 
