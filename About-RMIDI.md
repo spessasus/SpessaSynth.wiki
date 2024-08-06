@@ -67,7 +67,7 @@ The INFO chunk may contain:
 - Optional `IENC` chunk: Encoding used for other INFO chunks. 
 (e.g., `utf-8`). Not case sensitive, but lowercase is preferred.
 [Software capable of reading the IENC chunk must support the following encodings](#supported-encodings).
-If not specified, ASCII is assumed. Note that this field MUST use ASCII encoding.
+If not specified, `utf-8` is assumed. Note that *this* field MUST use basic `ASCII` encoding.
 - Optional `DBNK` chunk: Soundfont's bank offset. See [DBNK Chunk](#dbnk-chunk) for details.
 
 The software should determine the file name based on either the track name in MIDI or the INAM chunk, with a preference for the INAM chunk. 
