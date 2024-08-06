@@ -13,3 +13,7 @@ This is the place where I try my best to explain the program.
 
 ## [Getting started with spessasynth_lib](Usage-As-Library)
 
+## Extras
+### [Multi-Port files explained](About-Multi-Port)
+### [Unofficial SF2 RMIDI specification](About-RMIDI)
+
