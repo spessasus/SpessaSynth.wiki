@@ -1,5 +1,5 @@
 # Writing MIDI Files
-Below is a basic guide to writing .mid and .rmi files
+Below is a basic guide to writing .mid and .rmi files.
 ## Writing a .mid file
 ### writeMIDIFile
 Renders the sequence as a .mid file.
@@ -96,7 +96,7 @@ const rmidiBinary = writeRMIDI(soundfontBinary, midi, soundfont, bankOffset = 1,
 - soundfontBinary - an `Uint8Array` of the soundfont to embed, created by `soundfont.write()`.
 - midi - `MIDI` to embed.
 - soundfont - `SoundFont2` - the soundfont that `soundfontBinary` contains. Used for correcting bank and program changes.
-- bankOffset - `number`, optional - The bank offset to apply to the file. A value of 0 is recommended. [See this for more info](About-RMIDI#bank-offset)
+- bankOffset - `number`, optional - The bank offset to apply to the file. A value of 0 is recommended. [See this for more info](About-RMIDI#dbnk-chunk)
 - encoding - `string`, optional - The encoding to add to the INFO chunk of an RMID file. Make sure to pick a value that is acceptable by the `TextDecoder`
 - metadata - `Object`, optional - The metadata of the file. If left undefined, some basic metadata (like song's title) will be copied from the MIDI. 
 All of the properties below are *optional*.
