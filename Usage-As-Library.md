@@ -1,6 +1,6 @@
 # Library usage
-> [!IMPORTANT]
-> The program makes a heavy usage of the ES6 Modules!
+> [!TIP]
+> If you encounter any errors in this documentation, please **open an issue!**
 
 > [!TIP]
 > It is recommended to obtain `spessasynth_lib` via `git` rather than releases as it usually has the latest bugfixes. (and bugs ;)
@@ -13,18 +13,19 @@ Or use the npm package
 npm install --save spessasynth_lib
 ```
 
+> [!WARNING]
+> I might forget to add a method to the npm's index.js, which results with it not being importable.
+> If that happens, **please open an issue.**
+
 ## Minimal setup
 The minimal working setup requires [`Synthetizer` class](Synthetizer-Class) and [adding the worklet module](Importing-The-Worklet).
 
-> [!IMPORTANT]
-> To import the worklet when using the npm package, see [this](Importing-The-Worklet)
-
 The setup is initialized as follows:
 ```js
-audioContext.audioWorklet.addModule(new URL("/path/to/spessasynth_lib/" + WORKLET_URL_ABSOLUTE, import.meta.url));
+audioContext.audioWorklet.addModule("path/to/worklet");
 const synth = new Synthetizer(outputNode, soundFontBuffer);
 ```
-Make sure to replace `/path/to/spessasynth_lib/` with the actual path **including the slash.**
+Make sure to replace `/path/to/worklet/` with one of the paths described [here](Importing-The-Worklet).
 
 
 # Examples
