@@ -16,7 +16,7 @@ All the input variables are booleans corresponding to the things SpessaSynth log
 - Info - all general info such as parsing soundfonts, midi files, RPN changes, etc.
 - Warnings - all messages unrecognized by the synthesizer, other warnings
 - group - the groups for parsing the soundfont and midi files.
-- table - the debug table `when enableDebugging` is set to `true` for `synth.noteOn`
+- table - the debug table when `enableDebugging` is set to `true` for `synth.noteOn`
 
 ### Synthetizer
 ```js
