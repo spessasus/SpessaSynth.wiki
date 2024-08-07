@@ -471,5 +471,7 @@ fetch("soundfont.sf2").then(async response => {
 });
 ```
 
+For more info about writing WAV files, see [writing wave files](Writing-Wave-Files)
+
 > [!TIP]
 > Look into the `src/website` folder for the actual examples of `spessasynth_lib` usages.
