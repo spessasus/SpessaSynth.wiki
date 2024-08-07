@@ -27,6 +27,8 @@ const synth = new Synthetizer(outputNode, soundFontBuffer);
 ```
 Make sure to replace `/path/to/worklet/` with one of the paths described [here](Importing-The-Worklet).
 
+> [!TIP]
+> Using the npm package? Make sure you've read [this](Npm-Size-Reduction)
 
 # Examples
 

@@ -15,6 +15,9 @@ import { SoundFont2 } from "./spessasynth_lib/soundfont/soundfont.js";
 import { SoundFont2 } from "spessasynth_lib";
 ```
 
+> [!TIP]
+> Using the npm package? Make sure you've read [this](Npm-Size-Reduction)
+
 ### Initialization
 ```js
 const soundFont = new SoundFont2(arrayBuffer);

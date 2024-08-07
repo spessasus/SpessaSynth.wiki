@@ -16,6 +16,9 @@ import { Synthetizer } from "./spessasynth_lib/synthetizer/synthetizer.js";
 import { Synthetizer } from "spessasynth_lib";
 ```
 
+> [!TIP]
+> Using the npm package? Make sure you've read [this](Npm-Size-Reduction)
+
 ## Initialization
 
 > [!CAUTION]

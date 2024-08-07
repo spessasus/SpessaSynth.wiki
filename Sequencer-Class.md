@@ -12,6 +12,9 @@ import {Sequencer} from "./spessasynth_lib/sequencer/sequencer.js";
 import {Sequencer} from "spessasynth_lib";
 ```
 
+> [!TIP]
+> Using the npm package? Make sure you've read [this](Npm-Size-Reduction)
+
 ### Initialization
 ```js
 const sequencer = new Sequencer(midiBuffers, synth, options);

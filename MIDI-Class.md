@@ -12,6 +12,9 @@ import {MIDI} from "./spessasynth_lib/midi_parser/midi_loader.js";
 import {MIDI} from "spessasynth_lib";
 ```
 
+> [!TIP]
+> Using the npm package? Make sure you've read [this](Npm-Size-Reduction)
+
 ### Initialization
 ```js
 const parsedMIDI = new MIDI(arrayBuffer);
