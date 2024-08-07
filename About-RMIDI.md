@@ -1,76 +1,115 @@
-# The SF2 RMIDI Format
+# Official SF2 RMIDI Specification
 
-SpessaSynth supports exporting to RMIDI, a format that combines MIDI and SF2 (SoundFont2) data into a single file. As no official specification exists for this RMIDI format, this document serves as unofficial documentation.
+## Preamble
+MIDI files have long faced a significant challenge: **different sounds on different devices.**
 
-This version of RMIDI does not use DLS and was created by [Falcosoft](https://falcosoft.hu) and implemented in
-[Falcosoft SoundFont Midi Player 6](https://falcosoft.hu/softwares.html#midiplayer).
+SF2 + MIDI combinations address this issue partially by ensuring that playing both files through an SF2-compliant synth results in the same sound being produced. 
+The RMIDI format is not new; it was originally developed by Microsoft as a RIFF wrapper for MIDI files and later expanded by the MIDI Manufacturers Association to support embedding DLS soundfonts.
+However, DLS is not widely used today, whereas the SoundFont2 (SF2) format serves a similar purpose and remains quite popular.
 
-I am in contact with Falco and we're working on improving this format.
+The SF2 RMIDI format integrates MIDI and SF2 files into a single file, augmented with additional metadata. 
+This document serves as the official specification for this format.
 
-> [!TIP]
-> If something is unclear in this specification, let us know,
-> preferably in [this thread.](https://www.vogons.org/viewtopic.php?p=1281224)
+This version of RMIDI was created by Zoltán Bacskó of [Falcosoft](https://falcosoft.hu) and implemented in [Falcosoft SoundFont Midi Player 6](https://falcosoft.hu/softwares.html#midiplayer). 
+I am in contact with Zoltán, who [granted permission](https://www.vogons.org/viewtopic.php?p=1282710#p1282710) to use this as the official specification.
 
+If you find any part of this specification unclear, please reach out via [this thread](https://www.vogons.org/viewtopic.php?p=1281224) or file a GitHub issue in this repository.
+
+## Table of Contents
 <!-- TOC -->
-* [The SF2 RMIDI Format](#the-sf2-rmidi-format)
+* [Official SF2 RMIDI Specification](#official-sf2-rmidi-specification)
+  * [Preamble](#preamble)
+  * [Table of Contents](#table-of-contents)
+  * [Specification](#specification)
+    * [Terminology](#terminology)
+    * [Extension](#extension)
     * [RIFF Chunk](#riff-chunk)
-    * [File Structure](#file-structure)
+    * [RMID File Structure](#rmid-file-structure)
+      * [Handling Differences](#handling-differences)
     * [INFO Chunk](#info-chunk)
-    * [Supported Encodings](#supported-encodings)
-    * [Supported Image Formats](#supported-image-formats)
+      * [Chunk Rules](#chunk-rules)
+    * [IENC Chunk Requirements](#ienc-chunk-requirements)
+    * [IPIC Chunk Requirements](#ipic-chunk-requirements)
     * [DBNK Chunk](#dbnk-chunk)
-      * [Bank offset](#bank-offset)
+      * [Bank Offset](#bank-offset)
+        * [Bank offset 0](#bank-offset-0)
+      * [Other bank offsets](#other-bank-offsets)
     * [Program and Bank Correction](#program-and-bank-correction)
     * [Software Requirements](#software-requirements)
       * [Level 1](#level-1)
       * [Level 2](#level-2)
       * [Level 3](#level-3)
       * [Level 4](#level-4)
-    * [Recommendations for writing the RMIDI files](#recommendations-for-writing-the-rmidi-files)
-    * [Reference implementation](#reference-implementation)
+    * [Recommendations for Writing RMIDI Files](#recommendations-for-writing-rmidi-files)
+    * [Reference Implementation](#reference-implementation)
 <!-- TOC -->
 
-### RIFF Chunk
-RMIDI format uses RIFF chunks to organize the data.
+## Specification
+### Terminology
+This specification assumes familiarity with the SoundFont2 format and the Standard MIDI File (SMF) format. 
+Additional terminology used in this specification includes:
 
-Each RIFF chunk in the RMIDI file follows this structure:
+- **The software**: Refers to software compliant with this specification.
+- **Bit**: The most basic data structure element, either 0 or 1.
+- **Byte**: A data structure element of eight bits, with no defined meaning to those bits.
+- **SoundFont**: A [SoundFont2](https://musescore.org/sites/musescore.org/files/2023-01/sfspec24.pdf) compliant binary.
+- **Bank**: MIDI controller 0 `Bank Select MSB` and the bank number of a soundfont preset.
+- **RIFF**: Resource Interchange File Format. A file container format for storing data in tagged chunks.
+- **Chunk**: The top-level division of a RIFF file.
+- **Little Endian**: Byte ordering in memory with the least significant byte at the lowest address.
+- **GM**: General MIDI system, ignoring all Bank select messages.
+- **XG**: Yamaha eXtended General MIDI, an extension to the General MIDI standard created by Yamaha.
+- **GS**: Roland General Standard, an extension to the General MIDI standard created by Roland.
+- **Encoding**: Assigning numbers to graphical characters.
+- **ASCII**: American Standard Code for Information Interchange, a character encoding standard for electronic communication.
+
+### Extension
+The file extension is `.rmi`, and the MIME type is `audio/rmid`. 
+The file type should be referred to as `MIDI with embedded SF2` or `Embedded MIDI`.
+
+### RIFF Chunk
+The RMIDI format uses RIFF chunks to structure the data.
+
+Each RIFF chunk in an RMIDI file follows this format:
 - 4 bytes: Chunk header in ASCII (e.g., `RIFF`)
 - 4 bytes: Chunk size as a 32-bit unsigned little-endian number
-- Chunk data: Optionally, the first 4 bytes of the data form an ASCII string representing the chunk type (e.g., `sfbk`)
+- Chunk data: Optionally, the first 4 bytes of the data represent the chunk type in ASCII (e.g., `sfbk`)
 
-> [!CAUTION]  
-> The chunk size MUST be even. If the initial chunk data is odd, a padding byte of 0 must be added at the end. 
-> The chunk's length DOES NOT include this padding byte.
+> **NOTE:**
+> The chunk size **must be even.** 
+> If the initial chunk data is odd, a padding byte of 0 must be added at the end. 
+> The chunk's length **does not** include this padding byte.
 
-> [!IMPORTANT] 
-> This constraint applies only to the RIFF chunks in the RMIDI file and does not affect RIFF chunks within the soundfont chunk.
+> **IMPORTANT:** 
+> This constraint applies only to RIFF chunks within the RMIDI file and does not affect RIFF chunks *within* the soundfont chunk.
 
-### File Structure
-
-An RMIDI file is composed of the following:
+### RMID File Structure
+An RMIDI file consists of:
 - `RIFF` chunk (main chunk)
   - `RMID` ASCII string
   - `data` chunk containing the complete MIDI file (MThd, MTrk, etc.)
-  - Optional `LIST` chunk: Metadata of the file, similar to SF2's chunk
+  - Optional `LIST` chunk: Metadata for the file, similar to SF2's chunk
     - `INFO` ASCII string
     - [Inner chunks described here](#info-chunk)
-  - `RIFF` chunk: Complete soundfont binary. The first 4 bytes of this chunk should form `sfbk`, indicating an SF2 soundfont and not a DLS one. 
-  SF3 compressed soundfonts are allowed. 
+  - `RIFF` chunk: Complete soundfont binary. The first 4 bytes of this chunk should be `sfbk`, indicating a soundfont. SF3 compressed soundfonts are allowed.
 
-Any other chunks encountered should be ignored and preserved as read.
-
-If the order of chunks in the file differs from this specification, the file should be rejected.
-The software is allowed to try and rearrange the chunk order to comply with this specification, but not required to do so.
+#### Handling Differences
+When the file structure deviates from the above:
+1. Any additional chunks should be ignored and preserved as-is.
+2. If the chunk order differs from this specification, the file should be rejected. 
+While software may support arbitrary chunk orders, compliance with this specification does not require it.
+3. If no soundfont bank is present, the file should use the loaded soundfont and assume a bank offset of 0, ignoring the DBNK chunk.
+4. If the soundfont bank uses the older DLS format, software not capable of reading DLS should reject the file. 
+Software that supports DLS should use the contained DLS and assume a bank offset of 0, ignoring the DBNK chunk.
 
 ### INFO Chunk
-The INFO chunk describes the metadata of the file and the soundfont's bank offset.
-It follows these rules:
-- Any additional RIFF chunks within the INFO chunk should be ignored and preserved as read.
+The INFO chunk describes file metadata and the soundfont's bank offset and follows these rules:
+- Any additional RIFF chunks within the INFO chunk should be ignored and preserved as-is.
 - The chunk size must be even, as specified in the general RIFF structure.
 
-The INFO chunk may contain the follwing chunks. **All of these are optional**:
+The INFO chunk may contain the following optional chunks:
 - `DBNK` chunk: Soundfont's bank offset. See [DBNK Chunk](#dbnk-chunk) for details.
-- `INAM` chunk: Song name. Ideally matches the MIDI file name but not required.
+- `INAM` chunk: Song name. Ideally matches the MIDI file name but is not required.
 - `ICOP` chunk: Copyright. String of any length.
 - `IART` chunk: Artist (MIDI creator). String of any length.
 - `ICRD` chunk: Creation date. String of any length.
@@ -80,16 +119,19 @@ The INFO chunk may contain the follwing chunks. **All of these are optional**:
 - `ICMT` chunk: Comment/description. String of any length.
 - `IENG` chunk: Engineer (soundfont creator). String of any length.
 - `ISFT` chunk: Software used to create the file. String of any length.
-- `IENC` chunk: Encoding used for other INFO chunks. 
-(e.g., `utf-8`). Not case sensitive, but lowercase is preferred.
-[Software capable of reading the IENC chunk must support the following encodings](#supported-encodings).
-If not specified, the software can try to detect the encoding or assume `utf-8`. Note that *this* field MUST use basic `ASCII` encoding.
+- `IENC` chunk: Encoding used for other INFO chunks. Not case-sensitive, but lowercase is preferred (e.g., `utf-8`). [Software capable of reading the IENC chunk must support the following encodings](#ienc-chunk-requirements). Note that this field must use basic `ASCII` encoding.
 
-The software should determine the file name based on either the track name in MIDI or the INAM chunk, with a preference for the INAM chunk. 
-Compatible software may ignore all INFO chunks **except for the DBNK chunk.**
+#### Chunk Rules
+The following rules apply to the INFO chunk:
+1. The order of chunks in INFO is arbitrary.
+2. Chunks of length 0 should be discarded.
+3. Unknown INFO chunks should be ignored and preserved as-is.
+4. If the `IENC` chunk is not specified, software can use any encoding, but assuming `utf-8` is recommended.
+5. If the software can display the song's name, it should use either the track name in MIDI or the INAM chunk, preferring the INAM chunk.
+6. Compatible software may ignore all INFO chunks **except the DBNK chunk** to remain compliant.
 
-### Supported Encodings
-For Level 3 compatibility, software must support the following encodings:
+### IENC Chunk Requirements
+For Level 3 compatibility, software must support the following encodings (both lowercase and uppercase):
 - `utf-8`
 - `shift-jis` or `Shift_JIS` (equivalent encodings)
 - `windows-1250` (Central Europe)
@@ -104,92 +146,94 @@ For Level 3 compatibility, software must support the following encodings:
 
 Software may decode other encodings but is not required to.
 
-### Supported Image Formats
+### IPIC Chunk Requirements
 For Level 4 compatibility, software must support the following image formats:
 - Portable Network Graphics (PNG)
 - Joint Photographic Experts Group (JPEG)
 
-Other formats (e.g., `gif`, `webp`) may also be supported but are not required.
+Other formats (e.g., `gif`, `webp`, `ico`) may also be supported but are not required.
 
 ### DBNK Chunk
 The DBNK chunk is an optional RIFF chunk within the RMIDI INFO List.
 
-It always has a length of 2 bytes, with these bytes forming a 16-bit unsigned little-endian offset for the soundfont banks.
-If the chunk's length is not 2 bytes or the number is out of the allowed range, the file should be rejected.
+It always has a length of 2 bytes, with these bytes forming a 16-bit unsigned little-endian offset for the soundfont banks. 
+If the chunk's length is not 2 bytes or the number is out of range, the file should be rejected.
 
-Current boundaries are: **min: 0** and **max: 127**. The other byte is reserved for future use.
+Current boundaries are: **min: 0** and **max: 127**. 
+The other byte is reserved for future use. 
 If no DBNK is specified, an offset of **1** is assumed by default.
 
-For general use, a bank offset of 0 is recommended as it allows bundling the soundfont and the MIDI without modifying them.
+For general use, a bank offset of 0 is recommended as it allows bundling the soundfont and the MIDI without modification.
 
-#### Bank offset
-The bank offset is the offset of every bank in the soundfont. (Except for bank 128).
+#### Bank Offset
+The bank offset adjusts every bank in the soundfont, except for bank 128.
 
-The following describes a bank offset of 1:
-1. An offset of 1 means that every bank in the soundfont is incremented by 1.
-2. For drums, the bank is 1. For XG drum behavior is undefined. The software might expect bank 1 or bank 127. For XG MIDIs, a bank offset of 0 is recommended.
-3. The MIDI must use valid banks and presets, as the software may fallback to the loaded soundfont instead of defaulting to preset 0 of the embedded soundfont.
-The behavior of missing presets in the MIDI sequence is undefined and should be avoided.
-4. The system cannot be GM since the bank is ignored there. GS or XG are valid. This requires sanitizing the MIDI and setting either GS or XG at the start.
+##### Bank offset 0
+A bank offset of 0 has a few special characteristics:
+1. If the software has a main soundfont, presets in the embedded soundfont override the main presets.
+2. On drum channels, the bank is 0. For XG MIDIs, drum channels use bank 127.
+3. The MIDI file can use the GM system and not contain any bank selects at all.
 
-For DBNK of 0, only constraint 3 applies.
+#### Other bank offsets
+For example, bank offset of 1 means:
+1. Every bank in the soundfont is incremented by 1.
+2. For drums, the bank is 1.
+For XG MIDIs drum behavior is undefined; the software might expect bank 1 or bank 127. 
+Using a bank offset of 0 in that case is recommended and defined.
+3. The MIDI file must reflect the change as well: all bank selects are incremented by 1 when compared to the original composition.
+4. The MIDI must use valid banks and presets, 
+as the software may fall back to the loaded soundfont instead of defaulting to preset 0 of the embedded soundfont.
+Missing presets in the MIDI sequence is undefined and should be avoided.
+5. The system cannot be GM since the bank is ignored. GS or XG are valid. This requires sanitizing the MIDI and setting either GS or XG at the start.
 
-The MIDI file must reflect this shift as well:
-- For example, if DBNK is 1 and the MIDI requests preset 001:080, 
-it should call bank select 2 instead of 1.
+For a DBNK value of 0, only constraint 3 applies.
+
+The MIDI file must reflect this shift:
+- For example, if DBNK is 1 and the MIDI requests preset 001:080, it should call bank select 2 instead of 1.
 - If DBNK is 0, no offset is applied, and the MIDI remains unchanged.
 
 ### Program and Bank Correction
-As described in constraint 3, 
-the MIDI must use valid banks and presets, as the software may fallback to the loaded soundfont instead of defaulting to preset 0 of the embedded soundfont. 
-The system cannot be GM since the bank is ignored.
-Either GS or XG are valid. 
-This requires sanitizing the MIDI and setting either GS or XG at the start.
+As stated in constraint 3, the MIDI must use valid banks and presets, as the software may fallback to the loaded soundfont instead of defaulting to preset 0 of the embedded soundfont. The system cannot be GM since the bank is ignored. GS or XG are valid. This requires sanitizing the MIDI and setting either GS or XG at the start.
 
 ### Software Requirements
-Not all chunks in the file must be read for the file to play correctly.
-To categorize the requirements, every software capable of reading this format has a specific *level of compability* assigned.
-There are four levels of software compatibility for the RMIDI format:
+Not all chunks in the file must be read for the file to play correctly. Software compatibility with the RMIDI format is categorized into levels:
 
 #### Level 1
-The basic level of RMIDI compatibility. The software must:
-- Read and interpret the `RMID` ASCII string as the indicator of the file.
+Basic RMIDI compatibility. The software must:
+- Read and interpret the `RMID` ASCII string as the file indicator.
 - Handle the `data` chunk containing the MIDI data.
 - Process the `DBNK` chunk within the INFO chunk and correctly offset the soundfont (or bank selects in the MIDI) based on this value.
 - Read the `RIFF` chunk with the soundfont data.
 
 #### Level 2
-This level requires the basic interpretation of the `INFO` chunk. The software must:
+This level requires basic interpretation of the `INFO` chunk. The software must:
 - Read all Level 1 chunks.
 - Interpret all metadata chunks (`INAM`, `IPRD`, `ICRD`, `ICOP`, etc.) as `ASCII` or `utf-8`.
-
 
 #### Level 3
 This level requires support for the `IENC` chunk. The software must:
 - Read all Level 1 and Level 2 chunks.
-- Interpret the `IENC` chunk and support the [required encodings](#supported-encodings).
+- Interpret the `IENC` chunk and support the [required encodings](#ienc-chunk-requirements).
 
-Falcosoft Midi Player currently (2024-08-07) meets this level of compatibility.
+As of 2024-08-07, Falcosoft Midi Player meets this level of compatibility.
 
 #### Level 4
 This level requires support for the `IPIC` chunk. The software must:
-- Read all Level 1, Level 2 and Level 3 chunks.
-- Interpret the `IPIC` chunk and understand the [required image formats](#supported-image-formats).
+- Read all Level 1, Level 2, and Level 3 chunks.
+- Interpret the `IPIC` chunk and support the [required image formats](#ipic-chunk-requirements).
 
-SpessaSynth currently (2024-08-06) meets this level of compability.
+As of 2024-08-06, SpessaSynth meets this level of compatibility.
 
-### Recommendations for writing the RMIDI files
-Here are the general recomendations for writing the RMIDI file.
-They are not required for the file to be valid, but recommended:
-- The soundfont should be trimmed down to only contain presets used in the file.
-- The MIDI file should always reference used banks and programs as the behavior of missing presets in the MIDI sequence is undefined and should be avoided.
-- The DBNK chunk should always be written, even if the offset is 1.
-- The IENC chunk should also always be written to ensure that all software will use the correct encoding.
-- 
+### Recommendations for Writing RMIDI Files
+The following recommendations are not required for file validity but are advised:
+1. Trim the soundfont to include only presets used in the file.
+2. Ensure the MIDI file references used banks and programs to avoid undefined behavior from missing presets.
+3. Always include the DBNK chunk, even if the offset is 1.
+4. Include the IENC chunk to ensure correct encoding is used.
+5. Omit metadata chunks rather than writing them with a length of 0 if not applicable.
 
-### Reference implementation
-Below is the SpessaSynth's implementation of the format.
-This might be helpful for developers looking to support this new standard.
+### Reference Implementation
+Below is SpessaSynth's implementation of the format in JavaScript, which may be useful for developers:
 
 - [Loading the file](https://github.com/spessasus/SpessaSynth/blob/7e49fd5da62e433a3414bbc24bf012e9af96e84b/src/spessasynth_lib/midi_parser/midi_loader.js#L63)
 - [Writing the file](https://github.com/spessasus/SpessaSynth/blob/master/src/spessasynth_lib/midi_parser/rmidi_writer.js)

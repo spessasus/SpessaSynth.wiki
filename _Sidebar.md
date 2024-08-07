@@ -21,7 +21,7 @@
 # Info
 ### [Web App Usage](How-To-Use-App)
 ### [About Multi Port Files](About-Multi-Port)
-### [Unofficial SF2 RMIDI specification](About-RMIDI)
+### [Official SF2 RMIDI specification](About-RMIDI)
 ### [Renderer class (not a part of lib!)](Renderer-Class)
 ### [Web App diagram](spessasynthdiag.png)
 
