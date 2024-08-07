@@ -128,3 +128,5 @@ RT means realtime and NRT means non-realtime.
 
 - Scale Octave Tuning (1 byte) (RT/NRT)
 - Scale Octave Tuning (2 bytes) (RT/NRT)
+- Single Note Tuning change (RT)
+- Single Note Tuning Change (RT/NRT)
