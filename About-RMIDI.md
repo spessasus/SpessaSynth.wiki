@@ -119,7 +119,8 @@ The INFO chunk may contain the following optional chunks:
 - `ICMT` chunk: Comment/description. String of any length.
 - `IENG` chunk: Engineer (soundfont creator). String of any length.
 - `ISFT` chunk: Software used to create the file. String of any length.
-- `IENC` chunk: Encoding used for other INFO chunks. Not case-sensitive, but lowercase is preferred (e.g., `utf-8`). [Software capable of reading the IENC chunk must support the following encodings](#ienc-chunk-requirements). Note that this field must use basic `ASCII` encoding.
+- `IENC` chunk: Encoding used for other INFO chunks, string.
+Not case-sensitive, but lowercase is preferred (e.g., `utf-8`). [Software capable of reading the IENC chunk must support the following encodings](#ienc-chunk-requirements). Note that this field must use basic `ASCII` encoding.
 
 #### Chunk Rules
 The following rules apply to the INFO chunk:
