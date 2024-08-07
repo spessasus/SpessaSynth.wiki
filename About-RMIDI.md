@@ -53,6 +53,8 @@ Additional terminology used in this specification includes:
 - **Bit**: The most basic data structure element, either 0 or 1.
 - **Byte**: A data structure element of eight bits, with no defined meaning to those bits.
 - **SoundFont**: A [SoundFont2](https://musescore.org/sites/musescore.org/files/2023-01/sfspec24.pdf) compliant binary.
+- **Embedded SoundFont:** The SoundFont bank embedded in an RMIDI file.
+- **Main SoundFont:** The regular SoundFont bank loaded by the software prior to loading the RMIDI file.
 - **Bank**: MIDI controller 0 `Bank Select MSB` and the bank number of a soundfont preset.
 - **RIFF**: Resource Interchange File Format. A file container format for storing data in tagged chunks.
 - **Chunk**: The top-level division of a RIFF file.
@@ -98,7 +100,7 @@ When the file structure deviates from the above:
 1. Any additional chunks should be ignored and preserved as-is.
 2. If the chunk order differs from this specification, the file should be rejected. 
 While software may support arbitrary chunk orders, compliance with this specification does not require it.
-3. If no soundfont bank is present, the file should use the loaded soundfont and assume a bank offset of 0, ignoring the DBNK chunk.
+3. If no soundfont bank is present, the file should use the main soundfont and assume a bank offset of 0, ignoring the DBNK chunk.
 4. If the soundfont bank uses the older DLS format, software not capable of reading DLS should reject the file. 
 Software that supports DLS should use the contained DLS and assume a bank offset of 0, ignoring the DBNK chunk.
 
@@ -174,6 +176,8 @@ A bank offset of 0 has a few special characteristics:
 1. If the software has a main soundfont, presets in the embedded soundfont override the main presets.
 2. On drum channels, the bank is 0. For XG MIDIs, drum channels use bank 127.
 3. The MIDI file can use the GM system and not contain any bank selects at all.
+4. If the selected bank has not been found, the channel should fall back to the first preset with the given program number of the embedded soundfont, rather than the main one.
+5. If the selected program has not been found, the channel should fall back to the first preset of the embedded soundfont, rather than the main one.
 
 #### Other bank offsets
 For example, bank offset of 1 means:
@@ -183,7 +187,7 @@ For XG MIDIs drum behavior is undefined; the software might expect bank 1 or ban
 Using a bank offset of 0 in that case is recommended and defined.
 3. The MIDI file must reflect the change as well: all bank selects are incremented by 1 when compared to the original composition.
 4. The MIDI must use valid banks and presets, 
-as the software may fall back to the loaded soundfont instead of defaulting to preset 0 of the embedded soundfont.
+as the software may fall back to the main soundfont instead of defaulting to preset 0 of the embedded soundfont.
 Missing presets in the MIDI sequence is undefined and should be avoided.
 5. The system cannot be GM since the bank is ignored. GS or XG are valid. This requires sanitizing the MIDI and setting either GS or XG at the start.
 
