@@ -97,7 +97,8 @@ Below is the list of currently implemented System Exclusive messages.
 | Roland SC-88 Display Text    | The text that SC-88 MIDIs display on the device. Added to `parsedMidi.copyright` |
 | XG Master Volume             | Controls the overall synth's volume.                                             |
 | XG Master Transpose          | Controls the overall synth's transposition.                                      |
-| XG Part Setup                | See [this](#xg-part-setup)                                                       |
+| XG Part Setup                | See [this for more info](#xg-part-setup)                                         |
+| MIDI Tuning Standard         | See [this for more info](#midi-tuning-standard)                                  |
 
 ## Supported Bank systems
 | Name | Description                                                                                                |
@@ -120,3 +121,10 @@ Below are the supported part setup messages for XG.
 | 0E           | Pan (0 is random) |
 | 13           | Reverb            |
 | 12           | Chorus            |
+
+## MIDI Tuning Standard
+Below are the supported sysExes of the MTS.
+RT means realtime and NRT means non-realtime.
+
+- Scale Octave Tuning (1 byte) (RT/NRT)
+- Scale Octave Tuning (2 bytes) (RT/NRT)
