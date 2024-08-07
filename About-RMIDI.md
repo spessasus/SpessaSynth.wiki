@@ -9,7 +9,7 @@ I am in contact with Falco and we're working on improving this format.
 
 > [!TIP]
 > If something is unclear in this specification, let us know,
-> preferably in [this thread](https://www.vogons.org/viewtopic.php?p=1281224)
+> preferably in [this thread.](https://www.vogons.org/viewtopic.php?p=1281224)
 
 <!-- TOC -->
 * [The SF2 RMIDI Format](#the-sf2-rmidi-format)
@@ -26,6 +26,7 @@ I am in contact with Falco and we're working on improving this format.
       * [Level 2](#level-2)
       * [Level 3](#level-3)
       * [Level 4](#level-4)
+    * [Recommendations for writing the RMIDI files](#recommendations-for-writing-the-rmidi-files)
     * [Reference implementation](#reference-implementation)
 <!-- TOC -->
 
@@ -55,9 +56,11 @@ An RMIDI file is composed of the following:
     - [Inner chunks described here](#info-chunk)
   - `RIFF` chunk: Complete soundfont binary. The first 4 bytes of this chunk should form `sfbk`, indicating an SF2 soundfont and not a DLS one. 
   SF3 compressed soundfonts are allowed. 
-  It is recommended to trim the soundfont to only contain the necessary samples, but it's not required.
 
 Any other chunks encountered should be ignored and preserved as read.
+
+If the order of chunks in the file differs from this specification, the file should be rejected.
+The software is allowed to try and rearrange the chunk order to comply with this specification, but not required to do so.
 
 ### INFO Chunk
 The INFO chunk describes the metadata of the file and the soundfont's bank offset.
@@ -80,7 +83,7 @@ The INFO chunk may contain the follwing chunks. **All of these are optional**:
 - `IENC` chunk: Encoding used for other INFO chunks. 
 (e.g., `utf-8`). Not case sensitive, but lowercase is preferred.
 [Software capable of reading the IENC chunk must support the following encodings](#supported-encodings).
-If not specified, `utf-8` is assumed. Note that *this* field MUST use basic `ASCII` encoding.
+If not specified, the software can try to detect the encoding or assume `utf-8`. Note that *this* field MUST use basic `ASCII` encoding.
 
 The software should determine the file name based on either the track name in MIDI or the INAM chunk, with a preference for the INAM chunk. 
 Compatible software may ignore all INFO chunks **except for the DBNK chunk.**
@@ -160,12 +163,13 @@ This level requires the basic interpretation of the `INFO` chunk. The software m
 - Read all Level 1 chunks.
 - Interpret all metadata chunks (`INAM`, `IPRD`, `ICRD`, `ICOP`, etc.) as `ASCII` or `utf-8`.
 
-Falcosoft Midi Player currently (2024-08-06) meets this level of compatibility.
 
 #### Level 3
 This level requires support for the `IENC` chunk. The software must:
 - Read all Level 1 and Level 2 chunks.
 - Interpret the `IENC` chunk and support the [required encodings](#supported-encodings).
+
+Falcosoft Midi Player currently (2024-08-07) meets this level of compatibility.
 
 #### Level 4
 This level requires support for the `IPIC` chunk. The software must:
@@ -174,10 +178,19 @@ This level requires support for the `IPIC` chunk. The software must:
 
 SpessaSynth currently (2024-08-06) meets this level of compability.
 
+### Recommendations for writing the RMIDI files
+Here are the general recomendations for writing the RMIDI file.
+They are not required for the file to be valid, but recommended:
+- The soundfont should be trimmed down to only contain presets used in the file.
+- The MIDI file should always reference used banks and programs as the behavior of missing presets in the MIDI sequence is undefined and should be avoided.
+- The DBNK chunk should always be written, even if the offset is 1.
+- The IENC chunk should also always be written to ensure that all software will use the correct encoding.
+- 
+
 ### Reference implementation
 Below is the SpessaSynth's implementation of the format.
 This might be helpful for developers looking to support this new standard.
 
 - [Loading the file](https://github.com/spessasus/SpessaSynth/blob/7e49fd5da62e433a3414bbc24bf012e9af96e84b/src/spessasynth_lib/midi_parser/midi_loader.js#L63)
 - [Writing the file](https://github.com/spessasus/SpessaSynth/blob/master/src/spessasynth_lib/midi_parser/rmidi_writer.js)
-- [Decoding and displaying the metadata](https://github.com/spessasus/SpessaSynth/blob/7e49fd5da62e433a3414bbc24bf012e9af96e84b/src/website/js/music_mode_ui/music_mode_ui.js#L138)
+- [Decoding and displaying the metadata](https://github.com/spessasus/SpessaSynth/blob/4243af6711261ba62ae78d8d1db532f2b766be75/src/website/js/music_mode_ui/music_mode_ui.js#L155)
