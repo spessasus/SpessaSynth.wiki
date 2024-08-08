@@ -143,8 +143,8 @@ Note that this currently only supports sf2 embedded soundfont, not .dls
 #### bankOffset
 A `number` representing the bank offset of the file. Only applies to RMID, for normal MIDIs it's set to 0.
 
-#### RMIDIInfo
-An `Object` representing the INFO chunk of an RMID file. Similar in structure to [SoundfontInfo](SoundFont2-Class#soundfontinfo).
+#### RMIDInfo
+An `Object` representing the INFO chunk of an RMID file. [See this for more information](https://github.com/spessasus/sf2-rmidi-specification#info-chunk).
 
 ### tracks
 The actual MIDI sequence data. Described below.

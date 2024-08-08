@@ -100,15 +100,16 @@ const rmidiBinary = writeRMIDI(soundfontBinary, midi, soundfont, bankOffset = 1,
 - encoding - `string`, optional - The encoding to add to the INFO chunk of an RMID file. Make sure to pick a value that is acceptable by the `TextDecoder`
 - metadata - `Object`, optional - The metadata of the file. If left undefined, some basic metadata (like song's title) will be copied from the MIDI. 
 All of the properties below are *optional*.
-- - name - `string` - the name of the song.
-- - engineer - `string` - the engineer of the soundfont.
-- - artist - `string` - the artist of the song.
-- - album - `string` - the album's name.
-- - genre - `string` - the song's genre.
-- - comment - `string` - a comment about the song.
-- - creationDate - `string` - the creation date of the file. If not provided, current day is used.
-- - copyright - `string` - the copyright string. If not provided, `midi.copyright` is copied.
-- - picture - `ArrayBuffer` - the album cover of the song. Binary data of the image.
+- name - `string` - the name of the song.
+- engineer - `string` - the engineer of the soundfont.
+- artist - `string` - the artist of the song.
+- album - `string` - the album's name.
+- genre - `string` - the song's genre.
+- comment - `string` - a comment about the song.
+- creationDate - `string` - the creation date of the file. If not provided, current day is used.
+- copyright - `string` - the copyright string. If not provided, `midi.copyright` is copied.
+- picture - `ArrayBuffer` - the album cover of the song. Binary data of the image.
+- midiEncoding - `string` - The encoding of the inner MIDI file. Make sure to pick a value that is acceptable by the `TextDecoder`
 
 > [!CAUTION]
 > Providing *any* of the metadata fields overrides the encoding with `utf-8`.
