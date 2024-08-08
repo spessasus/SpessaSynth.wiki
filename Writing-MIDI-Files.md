@@ -89,14 +89,14 @@ a.click();
 
 ## Writing an .rmi file
 ### writeRMIDI
-Writes out an RMIDI file (midi + SF2). [See more info about this format](About-RMIDI)
+Writes out an RMIDI file (midi + SF2). [See more info about this format](https://github.com/spessasus/sf2-rmidi-specification#readme)
 ```js
 const rmidiBinary = writeRMIDI(soundfontBinary, midi, soundfont, bankOffset = 1, encoding = "Shift_JIS", metadata = {});
 ```
 - soundfontBinary - an `Uint8Array` of the soundfont to embed, created by `soundfont.write()`.
 - midi - `MIDI` to embed.
 - soundfont - `SoundFont2` - the soundfont that `soundfontBinary` contains. Used for correcting bank and program changes.
-- bankOffset - `number`, optional - The bank offset to apply to the file. A value of 0 is recommended. [See this for more info](About-RMIDI#dbnk-chunk)
+- bankOffset - `number`, optional - The bank offset to apply to the file. A value of 0 is recommended. [See this for more info](https://github.com/spessasus/sf2-rmidi-specification#dbnk-chunk)
 - encoding - `string`, optional - The encoding to add to the INFO chunk of an RMID file. Make sure to pick a value that is acceptable by the `TextDecoder`
 - metadata - `Object`, optional - The metadata of the file. If left undefined, some basic metadata (like song's title) will be copied from the MIDI. 
 All of the properties below are *optional*.

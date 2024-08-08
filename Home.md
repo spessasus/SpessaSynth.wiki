@@ -15,7 +15,7 @@ This is the place where I try my best to explain the program.
 
 
 ## Extras
-### [Official SF2 RMIDI specification](About-RMIDI)
+### [Official SF2 RMIDI specification](https://github.com/spessasus/sf2-rmidi-specification)
 ### [SpessaSynth's MIDI Implementation](MIDI-Implementation)
 ### [Multi-Port files explained](About-Multi-Port)
 
