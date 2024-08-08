@@ -10,6 +10,7 @@ const samplesAndGenerators = preset.getSampleAndGenerators(midiNote);
  - midiNote - the note to get generators from. Ranges from 0 to 127.
 
 The returned value is as follows:
+
 ```js
 const samplesAndGenerators = [
     {
@@ -17,9 +18,9 @@ const samplesAndGenerators = [
         presetGenerators: [Generator, /*...*/ Generator], // only the preset generators, local replace global
         sample: Sample // the sample object
     },
-    
+
     /*...*/
-    
+
     {
         instrumentGenerators: [Generator, /*...*/ Generator],
         presetGenerators: [Generator, /*...*/ Generator],
