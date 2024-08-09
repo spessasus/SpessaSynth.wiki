@@ -7,6 +7,59 @@ This is the main module that generates the sound.
 > [!TIP]
 > If you encounter any errors in this documentation, please **open an issue!**
 
+
+## Table Of Contents
+<!-- TOC -->
+* [Synthetizer Class](#synthetizer-class)
+  * [Table Of Contents](#table-of-contents)
+  * [Importing](#importing)
+  * [Initialization](#initialization)
+      * [Effects configuration object](#effects-configuration-object)
+    * [isReady](#isready)
+  * [Methods](#methods)
+    * [sendMessage](#sendmessage)
+    * [noteOn](#noteon)
+    * [noteOff](#noteoff)
+    * [stopAll](#stopall)
+    * [programChange](#programchange)
+    * [pitchWheel](#pitchwheel)
+    * [setPitchBendRange](#setpitchbendrange)
+    * [systemExclusive](#systemexclusive)
+    * [controllerChange](#controllerchange)
+    * [resetControllers](#resetcontrollers)
+    * [lockController](#lockcontroller)
+    * [channelPressure](#channelpressure)
+    * [polyPressure](#polypressure)
+    * [muteChannel](#mutechannel)
+    * [transpose](#transpose)
+    * [setMainVolume](#setmainvolume)
+    * [addNewChannel](#addnewchannel)
+    * [reloadSoundfont](#reloadsoundfont)
+    * [getSynthesizerSnapshot](#getsynthesizersnapshot)
+    * [debugMessage](#debugmessage)
+  * [Properties](#properties)
+    * [eventHandler](#eventhandler)
+    * [soundfontManager](#soundfontmanager)
+    * [voicesAmount](#voicesamount)
+    * [voiceCap](#voicecap)
+    * [currentTime](#currenttime)
+    * [system](#system)
+    * [highPerformanceMode](#highperformancemode)
+    * [channelProperties](#channelproperties)
+  * [Event handling](#event-handling)
+    * [Adding event listener](#adding-event-listener)
+    * [Removing event listener](#removing-event-listener)
+  * [Event types](#event-types)
+  * [One output mode](#one-output-mode)
+  * [The Soundfont Manager](#the-soundfont-manager)
+    * [Accessing it](#accessing-it)
+    * [Accessing the list of soundfonts](#accessing-the-list-of-soundfonts)
+    * [Adding a new Soundfont](#adding-a-new-soundfont)
+    * [Removing a Soundfont](#removing-a-soundfont)
+    * [Changing the order of Soundfonts](#changing-the-order-of-soundfonts)
+    * [Clearing the Soundfonts](#clearing-the-soundfonts)
+<!-- TOC -->
+
 ## Importing
 
 ```js
@@ -273,6 +326,11 @@ synth.addNewChannel();
 
 ### reloadSoundfont
 
+> [!CAUTION]
+> This function is deprecated.
+> It may be removed without further notice.
+> Use [soundfontManager](#the-soundfont-manager) instead.
+
 Changes the soundfont of a Synthesizer's instance.
 
 ```js
@@ -306,6 +364,9 @@ synth.debugMessage();
 
 The synthesizer's event handler. Refer to [Event handling](#event-handling) for more.
 
+### soundfontManager
+
+The synthesizer's soundfont manager. Refer to [The soundfont manager](#the-soundfont-manager) for more.
 
 ### voicesAmount
 
@@ -460,3 +521,70 @@ for (let i = 0; i < 16; i++)
 
 > [!CAUTION]
 > The OfflineAudioContext **must** be initialized with 32 channels! Otherwise there will be an error!
+
+## The Soundfont Manager
+The soundfont manager allows for handling multiple soundfonts.
+
+Every operation sends a new `presetlist` event.
+
+### Accessing it
+Use the `soundfontManager` property.
+```js
+synth.soundfontManager;
+```
+
+### Accessing the list of soundfonts
+```js
+synth.soundfontManager.soundfontList;
+```
+Which is a list of objects defined as follows:
+ - id - `string` - the unique soundfont identifier.
+ - bankOffset - `number` - the bank offset for the soundfont.
+
+The list is ordered from the most important soundfont to the least
+(e.g. first soundfont is used as a base and other soundfonts get added on top (not override))
+
+> [!IMPORTANT]
+> When first creating the synthesizer,
+> soundfontList contains one soundfont with the identifier `main` and bank offset of 0.
+
+The behavior is defined as follows:
+- The program looks for the first soundfont that has the requested program:bank combo and uses it.
+- If not found, program looks for the first soundfont that has the requested program number and uses it.
+- If not found, program uses the first preset of the first soundfont.
+
+### Adding a new Soundfont
+This function adds a new soundfont at the top of the soundfont stack.
+```js
+await synth.soundfontManager.addNewSoundFont(soundfontBuffer, id, bankOffset = 0);
+```
+- soundfontBuffer - `ArrayBuffer` - the soundfont binary data.
+- id - `string` - unique ID for the soundfont. Any string as long as it's unique.
+- bankOffset - `number`, optional - the bank offset for the soundfont.
+
+> [!IMPORTANT]
+> This function is asynchronous.
+
+### Removing a Soundfont
+This function removes a specified soundfont.
+```js
+synth.soundfontManager.deleteSoundFont(id);
+```
+- id - `string` - unique ID for the soundfont to delete.
+
+### Changing the order of Soundfonts
+This function reorders the soundfonts.
+```js
+synth.soundfontManager.rearrangeSoundFonts(newOrderedList);
+```
+- newOrderedList - array of `string` - The new list of the soundfont identifiers, in the desired order.
+
+### Clearing the Soundfonts
+This function removes all soundfonts and adds a new one with id `main` and bank offset of 0.
+```js
+await synth.soundfontManager.reloadManager(soundfontBuffer);
+```
+ - soundfontBuffer - `ArrayBuffer` - the new soundfont to reload the synth with.
+                                                                                                       
+> [!IMPORTANT]
+> This function is asynchronous.
