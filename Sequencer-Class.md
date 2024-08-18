@@ -4,7 +4,42 @@ This is the module that plays the [parsed MIDI files](MIDI-Class) using the [`Sy
 > [!TIP]
 > If you encounter any errors in this documentation, please **open an issue!**
 
-### Importing
+
+## Table of Contents
+<!-- TOC -->
+* [Sequencer Class](#sequencer-class)
+  * [Table of Contents](#table-of-contents)
+  * [Importing](#importing)
+  * [Initialization](#initialization)
+  * [Methods](#methods)
+    * [loadNewSongList](#loadnewsonglist)
+    * [play](#play)
+    * [pause](#pause)
+    * [stop](#stop)
+    * [nextSong](#nextsong)
+    * [previousSong](#previoussong)
+    * [connectMidiOutput](#connectmidioutput)
+    * [addOnSongChangeEvent](#addonsongchangeevent)
+    * [addOnTimeChangeEvent](#addontimechangeevent)
+    * [addOnSongEndedEvent](#addonsongendedevent)
+    * [getMIDI](#getmidi)
+  * [Properties](#properties)
+    * [paused](#paused)
+    * [playbackRate](#playbackrate)
+    * [loop](#loop)
+    * [currentTime](#currenttime)
+      * [get](#get)
+      * [set](#set)
+    * [skipToFirstNoteOn](#skiptofirstnoteon)
+    * [midiData](#mididata)
+    * [duration](#duration)
+    * [songIndex](#songindex)
+    * [songsAmount](#songsamount)
+    * [onTextEvent](#ontextevent)
+    * [onError](#onerror)
+<!-- TOC -->
+
+## Importing
 ```js
 // normal install
 import {Sequencer} from "./spessasynth_lib/sequencer/sequencer.js";
@@ -12,10 +47,10 @@ import {Sequencer} from "./spessasynth_lib/sequencer/sequencer.js";
 import {Sequencer} from "spessasynth_lib";
 ```
 
-> [!TIP]
+> [!IMPORTANT]
 > Using the npm package? Make sure you've read [this](Npm-Size-Reduction)
 
-### Initialization
+## Initialization
 ```js
 const sequencer = new Sequencer(midiBuffers, synth, options);
 ```
@@ -28,6 +63,10 @@ const sequencer = new Sequencer(midiBuffers, synth, options);
 
 > [!TIP]
 > For performance reasons, it is recommended passing the binary data rather than the parsed `MIDI` instance.
+
+> [!CAUTION]
+> Due to the way the sequencer has been coded, 
+> only one sequencer can be used with a `Synthetizer` instance at once!
 
 ## Methods
 ### loadNewSongList

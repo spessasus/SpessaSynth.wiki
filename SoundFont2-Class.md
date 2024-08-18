@@ -7,7 +7,28 @@ This module handles parsing and writing SoundFont2 (`.sf2` and `.sf3`) files.
 
 [SoundFont2 Specification](http://www.synthfont.com/sfspec24.pdf)
 
-### Importing
+## Table of Contents
+<!-- TOC -->
+* [SoundFont2 Class](#soundfont2-class)
+  * [Table of Contents](#table-of-contents)
+  * [Importing](#importing)
+  * [Initialization](#initialization)
+  * [Methods](#methods)
+    * [getPreset](#getpreset)
+    * [getPresetByName](#getpresetbyname)
+    * [write](#write)
+    * [mergeSoundfonts](#mergesoundfonts)
+  * [Properties](#properties)
+    * [presets](#presets)
+    * [soundFontInfo](#soundfontinfo)
+  * [Writing a Trimmed SoundFont](#writing-a-trimmed-soundfont)
+    * [trimSoundfont](#trimsoundfont)
+  * [SoundFont Internal Structure](#soundfont-internal-structure)
+    * [SoundFont2](#soundfont2)
+    * [compressionFunction](#compressionfunction)
+<!-- TOC -->
+
+## Importing
 ```js
 // normal install
 import { SoundFont2 } from "./spessasynth_lib/soundfont/soundfont.js";
@@ -18,7 +39,7 @@ import { SoundFont2 } from "spessasynth_lib";
 > [!TIP]
 > Using the npm package? Make sure you've read [this](Npm-Size-Reduction)
 
-### Initialization
+## Initialization
 ```js
 const soundFont = new SoundFont2(arrayBuffer);
 ```

@@ -2,19 +2,21 @@
 
 This is the main module that generates the sound.
 
+*Yes, it's spelled "Synthe**t**izer" and not "Synthe**s**izer" here.*
+
 [**MIDI implementation chart**](MIDI-Implementation)
 
 > [!TIP]
 > If you encounter any errors in this documentation, please **open an issue!**
 
 
-## Table Of Contents
+## Table of Contents
 <!-- TOC -->
 * [Synthetizer Class](#synthetizer-class)
-  * [Table Of Contents](#table-of-contents)
+  * [Table of Contents](#table-of-contents)
   * [Importing](#importing)
   * [Initialization](#initialization)
-      * [Effects configuration object](#effects-configuration-object)
+    * [Effects configuration object](#effects-configuration-object)
     * [isReady](#isready)
   * [Methods](#methods)
     * [sendMessage](#sendmessage)
@@ -91,7 +93,7 @@ const synth = new Synthetizer(tagetNode, soundFontBuffer, enableEventSystem(opti
 - - oneOutput: a `boolean` - indicates the [One output mode](#one-output-mode)
 - effectsConfig - optional, the configuration for audio effects. See below.
 
-#### Effects configuration object
+### Effects configuration object
 ```js
 /**
 * @typedef {Object} EffectsConfig

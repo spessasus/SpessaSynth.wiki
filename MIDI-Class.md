@@ -4,7 +4,38 @@ This is the module responsible for parsing MIDI files into objects readable by [
 > [!TIP]
 > If you encounter any errors in this documentation, please **open an issue!**
 
-### Importing
+## Table of Contents
+<!-- TOC -->
+* [MIDI Class](#midi-class)
+  * [Table of Contents](#table-of-contents)
+  * [Importing](#importing)
+  * [Initialization](#initialization)
+  * [Properties](#properties)
+    * [tracksAmount](#tracksamount)
+    * [timeDivision](#timedivision)
+    * [midiName](#midiname)
+    * [rawMidiName](#rawmidiname)
+    * [copyright](#copyright)
+    * [tempoChanges](#tempochanges)
+    * [loop](#loop)
+    * [format](#format)
+    * [firstNoteOn](#firstnoteon)
+    * [duration](#duration)
+    * [midiPorts](#midiports)
+    * [midiPortChannelOffsets](#midiportchanneloffsets)
+    * [usedChannelsOnTrack](#usedchannelsontrack)
+    * [keyRange](#keyrange)
+    * [lyrics](#lyrics)
+    * [RMID Related](#rmid-related)
+      * [embeddedSoundFont](#embeddedsoundfont)
+      * [bankOffset](#bankoffset)
+      * [RMIDInfo](#rmidinfo)
+    * [tracks](#tracks)
+  * [writeMIDIFile](#writemidifile)
+  * [How the file is stored](#how-the-file-is-stored)
+<!-- TOC -->
+
+## Importing
 ```js
 // normal install
 import {MIDI} from "./spessasynth_lib/midi_parser/midi_loader.js";
@@ -15,7 +46,7 @@ import {MIDI} from "spessasynth_lib";
 > [!TIP]
 > Using the npm package? Make sure you've read [this](Npm-Size-Reduction)
 
-### Initialization
+## Initialization
 ```js
 const parsedMIDI = new MIDI(arrayBuffer);
 ```

@@ -1,9 +1,34 @@
-# Library usage
+# Getting Started with SpessaSynth
 > [!TIP]
 > If you encounter any errors in this documentation, please **open an issue!**
 
 > [!TIP]
 > It is recommended to obtain `spessasynth_lib` via `git` rather than releases as it usually has the latest bugfixes. (and bugs ;)
+
+## Table of Contents
+<!-- TOC -->
+* [Getting Started with SpessaSynth](#getting-started-with-spessasynth)
+  * [Table of Contents](#table-of-contents)
+  * [Installation](#installation)
+  * [Minimal setup](#minimal-setup)
+* [Examples](#examples)
+  * [Simple MIDI player demo](#simple-midi-player-demo)
+    * [See this demo live](#see-this-demo-live)
+      * [simple_demo.html](#simple_demohtml)
+      * [simple_demo.js](#simple_demojs)
+  * [A more advanced demo](#a-more-advanced-demo)
+    * [See this demo live](#see-this-demo-live-1)
+      * [advanced_demo.html](#advanced_demohtml)
+      * [advanced_demo.js](#advanced_demojs)
+  * [Adding visualizations](#adding-visualizations)
+    * [See this demo live](#see-this-demo-live-2)
+      * [visualizer.html](#visualizerhtml)
+      * [visualizer.js](#visualizerjs)
+  * [Render audio to file](#render-audio-to-file)
+    * [See this demo live](#see-this-demo-live-3)
+      * [offline_audio.html](#offline_audiohtml)
+      * [offline_audio.js](#offline_audiojs)
+<!-- TOC -->
 
 ## Installation
 To use the program as a library, simply copy the `spessasynth_lib` folder to your desired destination.
