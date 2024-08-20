@@ -91,15 +91,37 @@ a.click();
 ### writeRMIDI
 Writes out an RMIDI file (midi + SF2). [See more info about this format](https://github.com/spessasus/sf2-rmidi-specification#readme)
 ```js
-const rmidiBinary = writeRMIDI(soundfontBinary, midi, soundfont, bankOffset = 1, encoding = "Shift_JIS", metadata = {});
+const rmidiBinary = writeRMIDI(
+    soundfontBinary, 
+    midi, 
+    soundfont, 
+    bankOffset = 0, 
+    encoding = "Shift_JIS", 
+    metadata = {},
+    correctBankOffset = true
+);
 ```
-- soundfontBinary - an `Uint8Array` of the soundfont to embed, created by `soundfont.write()`.
-- midi - `MIDI` to embed.
-- soundfont - `SoundFont2` - the soundfont that `soundfontBinary` contains. Used for correcting bank and program changes.
-- bankOffset - `number`, optional - The bank offset to apply to the file. A value of 0 is recommended. [See this for more info](https://github.com/spessasus/sf2-rmidi-specification#dbnk-chunk)
-- encoding - `string`, optional - The encoding to add to the INFO chunk of an RMID file. Make sure to pick a value that is acceptable by the `TextDecoder`
-- metadata - `Object`, optional - The metadata of the file. If left undefined, some basic metadata (like song's title) will be copied from the MIDI. 
-All of the properties below are *optional*.
+### Parameters
+#### soundfontBinary
+an `Uint8Array` of the soundfont to embed, created by `soundfont.write()`. 
+#### midi
+`MIDI` to embed.
+
+#### soundfont
+`SoundFont2` - the soundfont that `soundfontBinary` contains. Used for correcting bank and program changes.
+
+#### bankOffset
+`number`, optional - The bank offset to apply to the file. A value of 0 is recommended. [See this for more info](https://github.com/spessasus/sf2-rmidi-specification#dbnk-chunk)
+
+#### encoding
+`string`, optional - The encoding to add to the INFO chunk of an RMID file. Make sure to pick a value that is acceptable by the `TextDecoder`
+
+#### metadata
+`Object`, optional - The metadata of the file. If left undefined, some basic metadata (like song's title) will be copied from the MIDI. 
+
+> [!IMPORTANT]
+> All of the properties below are *optional*.
+
 - name - `string` - the name of the song.
 - engineer - `string` - the engineer of the soundfont.
 - artist - `string` - the artist of the song.
@@ -114,6 +136,14 @@ All of the properties below are *optional*.
 > [!CAUTION]
 > Providing *any* of the metadata fields overrides the encoding with `utf-8`.
 > This behavior is forced due to lack of support of other encodings by the `TextEncoder` class.
+
+#### correctBankOffset
+`boolean`, optional - if the function should correct all
+program selects and bank selects in the MIDI file to reflect the embedded soundfont
+(I.E. Make it [Self-contained](https://github.com/spessasus/sf2-rmidi-specification#self-contained-file)).
+Recommended unless a specific use-case is required.
+Defaults to `true`.
+
 
 > [!TIP]
 > use [trimSoundfont](SoundFont2-Class#trimsoundfont) to drastically reduce the file size.
