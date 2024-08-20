@@ -1,5 +1,28 @@
 # Writing MIDI Files
 Below is a basic guide to writing .mid and .rmi files.
+
+## Table of Contents
+<!-- TOC -->
+* [Writing MIDI Files](#writing-midi-files)
+  * [Table of Contents](#table-of-contents)
+  * [Writing a .mid file](#writing-a-mid-file)
+    * [writeMIDIFile](#writemidifile)
+    * [modifyMIDI](#modifymidi)
+    * [applySnapshot](#applysnapshot)
+    * [Example](#example)
+  * [Writing an .rmi file](#writing-an-rmi-file)
+    * [writeRMIDI](#writermidi)
+    * [Parameters](#parameters)
+      * [soundfontBinary](#soundfontbinary)
+      * [midi](#midi)
+      * [soundfont](#soundfont)
+      * [bankOffset](#bankoffset)
+      * [encoding](#encoding)
+      * [metadata](#metadata)
+      * [correctBankOffset](#correctbankoffset)
+    * [Example](#example-1)
+<!-- TOC -->
+
 ## Writing a .mid file
 ### writeMIDIFile
 Renders the sequence as a .mid file.
