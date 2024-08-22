@@ -24,6 +24,10 @@ Below is a basic guide to writing .mid and .rmi files.
 <!-- TOC -->
 
 ## Writing a .mid file
+
+> [!IMPORTANT]
+> Also see [Creating MIDI Files From Scratch](Creating-MIDI-Files)
+
 ### writeMIDIFile
 Renders the sequence as a .mid file.
 
@@ -191,7 +195,7 @@ const sfInput = document.getElementById("soundfont_upload");
 const midiInput = document.getElementById("midi_upload");
 document.getElementById("export").onchange = async () => {
     // get the files
-    const soundfont = new SoundFont2(await sfInput.files[0].arrayBuffer());
+    const soundfont = loadSoundFont(await sfInput.files[0].arrayBuffer());
     const midi = new MIDI(await midiInput.files[0].arrayBuffer());
 
     // trim the soundfont

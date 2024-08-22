@@ -15,6 +15,8 @@
 
 - [MIDI Parser](MIDI-Class)
 - [Writing MIDI Files](Writing-MIDI-Files)
+- [Creating MIDI Files From Scratch](Creating-MIDI-Files)
+- [Writing WAV Files](Writing-Wave-Files)
 - [MIDI Implementation](MIDI-Implementation)
 ### [Logging](Logging)
 
