@@ -87,7 +87,7 @@ What the script does:
 3. Parses the read file using `SoundFont2`
 4. Initializes an `AudioContext` and adds the worklet
 5. Initializes `Synthetizer` instance with the parsed soundfont
-6Adds an `EventListener` for the file input:
+6. Adds an `EventListener` for the file input:
    - Initializes a `Sequencer` instance and connects it to the `Synthetizer` instance we created earlier
    - Starts the playback via `sequencer.play();`
    
