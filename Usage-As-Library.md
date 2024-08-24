@@ -467,8 +467,6 @@ fetch("soundfont.sf2").then(async response => {
                 sampleRate: sampleRate,
                 length: sampleRate * (parsedMidi.duration + 1), // sample rate times duration plus one second (for the sound to fade away rather than cut)
         });
-        // add the worklet
-        await context.audioWorklet.addModule(WORKLET_URL);
 
         // here we set the event system to disabled as it's not needed. Also, we need to pass the parsed MIDI here for the synthesizer to start rendering it
         const synth = new Synthetizer(context.destination, soundFontArrayBuffer, false, {
