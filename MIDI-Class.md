@@ -33,6 +33,7 @@ This is the module responsible for parsing MIDI files into objects readable by [
     * [tracks](#tracks)
   * [writeMIDIFile](#writemidifile)
   * [How the file is stored](#how-the-file-is-stored)
+    * [Extracting info from midi.tracks](#extracting-info-from-miditracks)
 <!-- TOC -->
 
 ## Importing
@@ -197,17 +198,32 @@ Each event is a `MidiMessage` class, which is defined as follows;
 ```js
 class MidiMessage
 {
-    constructor(ticks, byte, data) {
-        this.ticks = ticks;
-        this.messageStatusByte = byte;
-        this.messageData = data;
-    }
+  /**
+   * absolute amount of MIDI Ticks from the start of the track
+   * @type {number}
+   */
+  ticks;
+
+  /**
+   * the status byte of the message as a number from 0 to 255
+   * @type {number}
+   */
+  messageStatusByte;
+
+  /**
+   * @type {IndexedByteArray}
+   */
+  messageData;
 }
 ```
 - ticks - absolute amount of MIDI Ticks from the start of the track.
 - messageStatusByte - the status byte of the message as a number from 0 to 255. [Learn more here](https://www.recordingblogs.com/wiki/status-byte-of-a-midi-message) [and here](https://www.recordingblogs.com/wiki/midi-meta-messages).
-- 
+
 > [!IMPORTANT]
 > Note that for Meta Events, the status byte is the SECOND status byte, not the 0xFF!
 
-- messageData - a `IndexedByteArray`(Pretty much exactly the same as `Uint8Array`) instance of the event's data.
+- messageData - a `IndexedByteArray`(Pretty much exactly the same as `Uint8Array`) instance of the event's binary data.
+
+### Extracting info from midi.tracks
+
+For a real word use-case, see how [renderer calculates note times from the MIDI file.](https://github.com/spessasus/SpessaSynth/blob/master/src/website/js/renderer/calculate_note_times.js)
