@@ -166,7 +166,7 @@ Stored as an array of `Uint8Array`s, each is a single lyrics event.
 
 #### embeddedSoundFont
 An `ArrayBuffer` representation of the embedded soundfont in an RMID file. If no soundfont or not RMID, undefined.
-Note that this currently only supports sf2 embedded soundfont, not .dls
+This can be either SoundFont binary or DLS binary.
 
 > [!WARNING]
 > If the embedded soundfont is defined, `Sequencer` will automatically pass it to the synthesizer.

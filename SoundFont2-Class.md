@@ -1,6 +1,8 @@
-# SoundFont2 Class
+# SoundFont Parser
 
 This module handles parsing and writing SoundFont2 (`.sf2` and `.sf3`) files.
+
+It also contains support for `.dls` files.
 
 > [!TIP]
 > If you encounter any errors in this documentation, please **open an issue!**
@@ -9,7 +11,7 @@ This module handles parsing and writing SoundFont2 (`.sf2` and `.sf3`) files.
 
 ## Table of Contents
 <!-- TOC -->
-* [SoundFont2 Class](#soundfont2-class)
+* [SoundFont Parser](#soundfont-parser)
   * [Table of Contents](#table-of-contents)
   * [Importing](#importing)
   * [Initialization](#initialization)
@@ -43,7 +45,7 @@ import { loadSoundFont } from "spessasynth_lib";
 ```js
 const soundFont = loadSoundFont(arrayBuffer);
 ```
-- `arrayBuffer` - An `ArrayBuffer` representing the binary file data.
+- `arrayBuffer` - An `ArrayBuffer` representing the binary file data either DLS level 1/2 or SoundFont2.
 
 The returned value is the parsed `BasicSoundFont`, described below.
 
