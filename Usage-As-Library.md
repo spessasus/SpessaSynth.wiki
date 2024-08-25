@@ -457,7 +457,6 @@ fetch("soundfont.sf2").then(async response => {
         // hide the input
         document.getElementById("midi_input").style.display = "none";
         const file = event.target.files[0];
-        await context.audioWorklet.addModule(new URL("path/to/spessasynth_lib/" + WORKLET_URL_ABSOLUTE, import.meta.url));
         const parsedMidi = new MIDI(arrayBuffer, file.name);
 
         // create the rendering context
@@ -468,11 +467,13 @@ fetch("soundfont.sf2").then(async response => {
                 length: sampleRate * (parsedMidi.duration + 1), // sample rate times duration plus one second (for the sound to fade away rather than cut)
         });
 
+
         // here we set the event system to disabled as it's not needed. Also, we need to pass the parsed MIDI here for the synthesizer to start rendering it
         const synth = new Synthetizer(context.destination, soundFontArrayBuffer, false, {
             parsedMIDI: parsedMidi,
             snapshot: undefined // this is used to copy the data of another synthesizer, so no need to use it here
         });
+        await context.audioWorklet.addModule(new URL("path/to/spessasynth_lib/" + WORKLET_URL_ABSOLUTE, import.meta.url));
 
         // show progress
         const showRendering = setInterval(() => {
