@@ -8,11 +8,12 @@ This is the place where I try my best to explain the program.
 - [Getting started with spessasynth_lib](Usage-As-Library)
 - [Synthetizer](Synthetizer-Class) - Responsible for generating sound.
 - [Sequencer](Sequencer-Class) - Resposnible for playing the parsed MIDI sequence.
-- [SoundFont2](SoundFont2-Class) - Responsible for parsing an SF2 file.
+- [SoundFont parser](SoundFont2-Class) - Responsible for parsing an SF2 file.
 - [MIDI parser](MIDI-Class) - Responsible for parsing a MIDI file.
 - [Logging](Logging) - How to control spessasynth_lib's console output.
-- [Writing MIDI files](Writing-MIDI-Files) - How to write MIDI and RMID files
-
+- [Writing MIDI files](Writing-MIDI-Files) - How to write MIDI and RMID files.
+- [Writing Wave files](Writing-Wave-Files) - How to write WAV files from `AudioBuffer`.
+- [Converting between formats](Converting-Between-Formats) - How to convert between various file formats.
 
 ## Extras
 ### [Official SF2 RMIDI specification](https://github.com/spessasus/sf2-rmidi-specification)

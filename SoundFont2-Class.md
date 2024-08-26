@@ -9,6 +9,8 @@ It also contains support for `.dls` files.
 
 [SoundFont2 Specification](http://www.synthfont.com/sfspec24.pdf)
 
+[DLS Level 2 Specification](https://midi.org/dls)
+
 ## Table of Contents
 <!-- TOC -->
 * [SoundFont Parser](#soundfont-parser)
@@ -26,7 +28,7 @@ It also contains support for `.dls` files.
   * [Writing a Trimmed SoundFont](#writing-a-trimmed-soundfont)
     * [trimSoundfont](#trimsoundfont)
   * [SoundFont Internal Structure](#soundfont-internal-structure)
-    * [SoundFont2](#soundfont2)
+    * [BasicSoundFont](#basicsoundfont)
     * [compressionFunction](#compressionfunction)
 <!-- TOC -->
 
@@ -88,11 +90,11 @@ const binary = soundFont.write(options);
 ### mergeSoundfonts
 Merges multiple SoundFonts, adding (not replacing) presets on top of the previous ones, and returns a new SoundFont.
 ```js
-SoundFont2.mergeSoundfonts(soundfont1, soundfont2, soundfont3, /* more here... */);
+BasicSoundFont.mergeSoundfonts(soundfont1, soundfont2, soundfont3, /* more here... */);
 ```
-- `soundfonts` - `SoundFont2` instances, with any number of inputs. The first is used as a base, and the rest are added on top.
+- `soundfonts` - `BasicSoundFont` instances, with any number of inputs. The first is used as a base, and the rest are added on top.
 
-The return value is a new `SoundFont2`.
+The return value is a new `BasicSoundFont`.
 
 > [!NOTE]
 > This method is _static_.
@@ -141,7 +143,7 @@ The following describes the internal structure of a SoundFont and includes some 
 > [!WARNING]
 > Internal values not described here, such as `modulatorZoneSize`, should not be tampered with.
 
-### SoundFont2
+### BasicSoundFont
 - `soundFontInfo` (described above)
 - `deletePreset` (preset: Preset) -> Deletes a given preset.
 - `deleteInstrument` (instrument: Instrument) -> Deletes a given instrument. Cannot delete if it's used.

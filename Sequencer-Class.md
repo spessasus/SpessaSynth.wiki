@@ -120,6 +120,9 @@ sequencer.connectMidiOutput(output);
 > [!TIP]
 > Pass `undefined` to use SpessaSynth.
 
+> [!NOTE]
+> You can also use [MIDIDeviceHandler](Web-MIDI-API)
+
 ### addOnSongChangeEvent
 Hooks up a given callback function to the song change event.
 ```js

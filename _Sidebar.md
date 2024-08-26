@@ -5,12 +5,13 @@
 ### [Synthetizer](Synthetizer-Class)
 ### [Importing the worklet](Importing-The-Worklet)
 ### [Sequencer](Sequencer-Class)
-### [SoundFont2](SoundFont2-Class)
+### [SoundFont parser](SoundFont2-Class)
 
 - [Preset](Preset-Class)
 - [Sample](Sample-Class)
 - [Modulator](Modulator-Class)
 - [Generator](Generator-Class)
+
 ### [MIDI](MIDI-Class)
 
 - [MIDI Parser](MIDI-Class)
@@ -18,7 +19,11 @@
 - [Creating MIDI Files From Scratch](Creating-MIDI-Files)
 - [Writing WAV Files](Writing-Wave-Files)
 - [MIDI Implementation](MIDI-Implementation)
-### [Logging](Logging)
+- [Web MIDI API](Web-MIDI-API)
+- [Web MIDI Link](Web-MIDI-Link)
+
+### [Converting between formats](Converting-Between-Formats)
+### [Managing the console output](Logging)
 
 # Info
 ### [Web App Usage](How-To-Use-App)
