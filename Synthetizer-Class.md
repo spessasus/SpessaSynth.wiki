@@ -35,6 +35,7 @@ This is the main module that generates the sound.
     * [muteChannel](#mutechannel)
     * [transpose](#transpose)
     * [setMainVolume](#setmainvolume)
+    * [setInterpolationType](#setinterpolationtype)
     * [addNewChannel](#addnewchannel)
     * [reloadSoundfont](#reloadsoundfont)
     * [getSynthesizerSnapshot](#getsynthesizersnapshot)
@@ -293,8 +294,8 @@ Mutes or unmutes a given channel
 synth.muteChannel(channel, isMuted);
 ```
 
-- channel - the channel to mute/unmute. Usually Usually ranges from 0 to 15, but it depends on the channel count.
-- isMuted - if the channel should be muted. boolean.
+- channel - number- the channel to mute/unmute. Usually Usually ranges from 0 to 15, but it depends on the channel count.
+- isMuted - boolean - if the channel should be muted. boolean.
 
 ### transpose
 
@@ -304,7 +305,7 @@ Transposes the synth up or down in semitones. Floating point values can be used 
 synth.transpose(semitones);
 ```
 
-- semitones - the amount of semitones to transpose the synth by. Can be positive or negative or zero. Zero resets the pitch.
+- semitones - number - the amount of semitones to transpose the synth by. Can be positive or negative or zero. Zero resets the pitch.
 
 ### setMainVolume
 
@@ -314,10 +315,23 @@ Sets the synth's main volume.
 synth.setMainVolume(volume);
 ```
 
-- volume - the synth's volume. Ranges from 0 to anything, but 1 is the recommended maximum.
+- volume - number - the synth's volume. Ranges from 0 to anything, but 1 is the recommended maximum.
 
 > [!NOTE]
 > Raising the gain above 1 can lead to unexpected results.
+
+### setInterpolationType
+
+Sets the synth's interpolation method.
+
+```js
+synth.setInterpolationType(type);
+```
+
+- type - number - the interpolation type. Currently defined types:
+
+- 0 - linear interpolation (default)
+- 1 - no interpolation (nearest neighbor). Useful for songs like chiptunes.
 
 ### addNewChannel
 
