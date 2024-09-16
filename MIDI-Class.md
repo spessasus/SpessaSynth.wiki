@@ -31,7 +31,9 @@ This is the module responsible for parsing MIDI files into objects readable by [
       * [bankOffset](#bankoffset)
       * [RMIDInfo](#rmidinfo)
     * [tracks](#tracks)
-  * [writeMIDIFile](#writemidifile)
+  * [Functions](#functions)
+    * [MIDIticksTosecond](#miditickstosecond)
+    * [writeMIDIFile](#writemidifile)
   * [How the file is stored](#how-the-file-is-stored)
     * [Extracting info from midi.tracks](#extracting-info-from-miditracks)
 <!-- TOC -->
@@ -181,7 +183,10 @@ An `Object` representing the INFO chunk of an RMID file. [See this for more info
 ### tracks
 The actual MIDI sequence data. Described below.
 
-## writeMIDIFile
+## Functions
+### MIDIticksTosecond
+
+### writeMIDIFile
 Renders the sequence as a .mid file. [More info](Writing-MIDI-Files)
 
 ```js

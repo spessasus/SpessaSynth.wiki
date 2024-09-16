@@ -89,40 +89,32 @@ const synth = new Synthetizer(tagetNode, soundFontBuffer, enableEventSystem(opti
 - soundFontBuffer - the `ArrayBuffer` to your soundFont.
 - enableEventSystem - `boolean`, disables the event system. Useful when [rendering audio to file](Usage-As-Library#render-audio-to-file)
 - startRenderingData - `object`, used for rendering to file. It's formatted as follows:
-- - parsedMIDI: a [`MIDI` class](MIDI-Class) instance. The synthesizer will immediately start rendering it if specified
-- - snapshot: a [`SynthesizerSnapshot`](#getsynthesizersnapshot) object, a copy of controllers from another synthesizer instance. If specified, synth will copy this configuration.
-- - oneOutput: a `boolean` - indicates the [One output mode](#one-output-mode)
+  - parsedMIDI: a [`MIDI` class](MIDI-Class) instance. The synthesizer will immediately start rendering it if specified
+  - snapshot: a [`SynthesizerSnapshot`](#getsynthesizersnapshot) object, a copy of controllers from another synthesizer instance. If specified, synth will copy this configuration.
+  - oneOutput: a `boolean` - indicates the [One output mode](#one-output-mode)
+  - loopCount: the number of loops to play. Defaults to 0. Make sure your `OfflineAudioContext`'s length accounts for these!
 - effectsConfig - optional, the configuration for audio effects. See below.
 
 ### Effects configuration object
-```js
-/**
-* @typedef {Object} EffectsConfig
-* @property {boolean} chorusEnabled - indicates if the chorus effect is enabled.
-* @property {ChorusConfig} chorusConfig - the configuration for chorus. Pass undefined to use defaults
-* @property {boolean} reverbEnabled - indicates if the reverb effect is enabled.
-* @property {AudioBuffer} reverbImpulseResponse - the impulse response for the reverb. Pass undefined to use defaults
-  */
+- `chorusEnabled` - `boolean` - indicates if the chorus effect is enabled.
+- `chorusConfig` - `object` - the configuration for chorus. Pass `undefined` to use defaults. Described below.
+  - `nodesAmount` - `number` - the amount of delay nodes (for each channel) and the corresponding oscillators.
+  - `defaultDelay` - `number` - the initial delay, in seconds.
+  - `delayVariation` - `number` - the difference between delays in the delay nodes.
+  - `stereoDifference` - `number` - the difference of delays between two channels (added to the left channel and subtracted from the right).
+  - `oscillatorFrequency` - `number` - the initial delay oscillator frequency, in Hz.
+  - `oscillatorFrequencyVariation` - `number` - the difference between frequencies of oscillators, in Hz.
+  - `oscillatorGain` - `number` - how much the oscillator will alter the delay in delay nodes, in seconds.
+- `reverbEnabled` - `boolean` - indicates if the reverb effect is enabled.
+- `reverbImpulseResponse` - `AudioBuffer` - the impulse response for the reverb. Pass `undefined` to use defaults.
 
-/**
- * @typedef {Object} ChorusConfig
- * @property {number} nodesAmount - the amount of delay nodes (for each channel) and the corresponding oscillators
- * @property {number} defaultDelay - the initial delay, in seconds
- * @property {number} delayVariation - the difference between delays in the delay nodes
- * @property {number} stereoDifference - the difference of delays between two channels (added to the left channel and subtracted from the right)
- *
- * @property {number} oscillatorFrequency - the initial delay oscillator frequency, in Hz.
- * @property {number} oscillatorFrequencyVariation - the difference between frequencies of oscillators, in Hz
- * @property {number} oscillatorGain - how much will oscillator alter the delay in delay nodes, in seconds
- */
-```
+
 > [!TIP]
 > Pass `undefined` to `chorusConfig` or `reverbImpulseResponse` to use the defaults.
 
 > [!IMPORTANT]
 > If you're rendering the audio to a file, it is highly recommended to supply the synthesizer with the reverb buffer 
 > (even the stock one) through effects config, because it internally `fetch`es the file which will result in reverb enabling after a second or so.
-
 
 ### isReady
 A promise that gets resolved when the worklet synthesizer gets fully initialized (including sf3 support)

@@ -69,13 +69,14 @@ Below is the list of currently implemented Registered-Parameters.
 
 Below is the list of currently implemented Non-Registered-Parameters. Note that all these are not standard.
 
-| NRPN MSB | NRPN LSB | Name              | Explanation                                                                                | Default             |
-|----------|----------|-------------------|--------------------------------------------------------------------------------------------|---------------------|
-| 1        | 8        | Vibrato rate      | Controls the vibrato rate. The calculation to hertz is as follows: `hz = (value / 64) * 8` | 0 (disabled)        |
-| 1        | 9        | Vibrato depth     | Controls the vibrato depth. Depth ratio is as calculated as follows: `depth = value / 2`   | 0 (disabled)        |
-| 1        | 10       | Vibrato delay     | Controls the vibrato delay. Calculation to seconds is as follows: `(64 / value) / 2`       | 0 (disabled)        |
-| 1        | A        | TVF Filter Cutoff | Controls the filter cutoff using the CC 74 (brightness)                                    | 64 (no change)      |
-| 1D       | N/A      | Drum Reverb       | Adjusts the reverb controller if the channel is drum chanel                                | 40 (default reverb) |
+| NRPN MSB | NRPN LSB   | Name              | Explanation                                                                                | Default             |
+|----------|------------|-------------------|--------------------------------------------------------------------------------------------|---------------------|
+| 1        | 8          | Vibrato rate      | Controls the vibrato rate. The calculation to hertz is as follows: `hz = (value / 64) * 8` | 0 (disabled)        |
+| 1        | 9          | Vibrato depth     | Controls the vibrato depth. Depth ratio is as calculated as follows: `depth = value / 2`   | 0 (disabled)        |
+| 1        | 10         | Vibrato delay     | Controls the vibrato delay. Calculation to seconds is as follows: `(64 / value) / 3`       | 0 (disabled)        |
+| 1        | A          | TVF Filter Cutoff | Controls the filter cutoff using the CC 74 (brightness)                                    | 64 (no change)      |
+| 1D       | N/A        | Drum Reverb       | Adjusts the reverb controller if the channel is drum chanel                                | 40 (default reverb) |
+| 18       | key number | Drum Tuning       | Adjusts the given MIDI key's tuning if the channel is a drum channel                       |
 
 ## Supported System Exclusives
 
