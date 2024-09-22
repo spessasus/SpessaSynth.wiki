@@ -30,6 +30,7 @@ This is the main module that generates the sound.
     * [controllerChange](#controllerchange)
     * [resetControllers](#resetcontrollers)
     * [lockController](#lockcontroller)
+    * [disableGSNRPparams](#disablegsnrpparams)
     * [channelPressure](#channelpressure)
     * [polyPressure](#polypressure)
     * [muteChannel](#mutechannel)
@@ -260,6 +261,16 @@ synth.lockController(channel, controllerNumber, isLocked);
 > [!TIP]
 > To lock other modulator sources add 128 to the Source Enumerator [(Soundfont 2.04 Specification section 8.2.1)](https://www.synthfont.com/sfspec24.pdf#%5B%7B%22num%22%3A317%2C%22gen%22%3A0%7D%2C%7B%22name%22%3A%22XYZ%22%7D%2C0%2C532%2Cnull%5D)
 > For example to lock pitch wheel, use `synth.lockController(channel, 142, true)`. (128 + 14 = 142)
+
+
+### disableGSNRPparams
+
+Disables GS NRPN (Non-Registered Parameter Number) messages from being recognized.
+Such as vibrato or drum key tuning.
+
+```js
+synth.disableGSNRPparams();
+```
 
 ### channelPressure
 Applies pressure to the given channel. Usually this controls the vibrato amount.
