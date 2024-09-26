@@ -68,6 +68,7 @@ Below is the list of currently implemented Registered-Parameters.
 ## Supported Non Registered Parameters
 
 Below is the list of currently implemented Non-Registered-Parameters. Note that all these are not standard.
+**These only apply for GS**
 
 | NRPN MSB | NRPN LSB   | Name              | Explanation                                                                                | Default             |
 |----------|------------|-------------------|--------------------------------------------------------------------------------------------|---------------------|
@@ -82,24 +83,22 @@ Below is the list of currently implemented Non-Registered-Parameters. Note that 
 
 Below is the list of currently implemented System Exclusive messages.
 
-| Name                         | Description                                                                      |
-|------------------------------|----------------------------------------------------------------------------------|
-| GM on                        | Turns the GM mode on. Ignores all the Bank Select controllers.                   |
-| GM off                       | Turns the GM mode off. Defaults to GS                                            |
-| GM2 on                       | Turns the GM2 mode on.                                                           |
-| GS on                        | Turns on the Roland GS mode.                                                     |
-| XG on                        | Turns on the Yamaha XG mode. Changes the bank selection system to XG.            |
-| Roland GS Use for drums part | Can turn the desired channel into a drum channel.                                |
-| Roland Master Volume         | Controls the overall synth's volume.                                             |
-| MIDI Master Volume           | Controls the overall synth's volume.                                             |
-| MIDI Master Balance          | Controls the overall synth's stereo panning.                                     |
-| Roland GS Master Pan         | Controls the overall synth's stereo panning.                                     |
-| Roland GS Master Volume      | Controls the overall synth's volume.                                             |  
-| Roland SC-88 Display Text    | The text that SC-88 MIDIs display on the device. Added to `parsedMidi.copyright` |
-| XG Master Volume             | Controls the overall synth's volume.                                             |
-| XG Master Transpose          | Controls the overall synth's transposition.                                      |
-| XG Part Setup                | See [this for more info](#xg-part-setup)                                         |
-| MIDI Tuning Standard         | See [this for more info](#midi-tuning-standard)                                  |
+| Name                      | Description                                                                      |
+|---------------------------|----------------------------------------------------------------------------------|
+| GM on                     | Turns the GM mode on. Ignores all the Bank Select controllers.                   |
+| GM off                    | Turns the GM mode off. Defaults to GS                                            |
+| GM2 on                    | Turns the GM2 mode on.                                                           |
+| GS Reset                  | Turns on the Roland GS mode.                                                     |
+| XG Reset                  | Turns on the Yamaha XG mode. Changes the bank selection system to XG.            |
+| Roland Master Volume      | Controls the overall synth's volume.                                             |
+| GS Parameters             | See [this for more info](#gs-parameters)                                         |
+| MIDI Master Volume        | Controls the overall synth's volume.                                             |
+| MIDI Master Balance       | Controls the overall synth's stereo panning.                                     |
+| Roland SC-88 Display Text | The text that SC-88 MIDIs display on the device. Added to `parsedMidi.copyright` |
+| XG Master Volume          | Controls the overall synth's volume.                                             |
+| XG Master Transpose       | Controls the overall synth's transposition.                                      |
+| XG Part Setup             | See [this for more info](#xg-part-setup)                                         |
+| MIDI Tuning Standard      | See [this for more info](#midi-tuning-standard)                                  |
 
 ## Supported Bank systems
 | Name | Description                                                                                                |
@@ -109,6 +108,18 @@ Below is the list of currently implemented System Exclusive messages.
 | GS   | Default. Bank MSB processed normally.                                                                      |
 | XG   | If bank MSB is 120, 126 or 127, the channel is set to drums, else processed normally. LSB is also applied. |
 
+
+## GS Parameters
+Below are the supported GS SysEx Parameters.
+
+| Name                         | Description                                       |
+|------------------------------|---------------------------------------------------|
+| Roland GS Use for drums part | Can turn the desired channel into a drum channel. |
+| Roland GS Master Pan         | Controls the overall synth's stereo panning.      |
+| Roland GS Master Volume      | Controls the overall synth's volume.              | 
+| Roland GS Reverb Level       | Same as CC 91 (reverb depth)                      | 
+| Roland GS Chorus Level       | Same as CC 92 (chorus depth)                      | 
+| Roland GS Scale Tuning       | Similar to MTS Scale Octave Tuning.               |
 
 ## XG Part Setup
 Below are the supported part setup messages for XG.
