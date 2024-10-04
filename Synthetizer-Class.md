@@ -333,8 +333,9 @@ synth.setInterpolationType(type);
 
 - type - number - the interpolation type. Currently defined types:
 
-- 0 - linear interpolation (default)
+- 0 - linear interpolation. This was previously the default
 - 1 - no interpolation (nearest neighbor). Useful for songs like chiptunes.
+- 2 - cubic (4th) order interpolation. Default.
 
 ### addNewChannel
 
