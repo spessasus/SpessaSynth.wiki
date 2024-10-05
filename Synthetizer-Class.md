@@ -10,19 +10,19 @@ This is the main module that generates the sound.
 > If you encounter any errors in this documentation, please **open an issue!**
 
 
-## Table of Contents
+# Table of Contents
 <!-- TOC -->
 * [Synthetizer Class](#synthetizer-class)
-  * [Table of Contents](#table-of-contents)
-  * [Importing](#importing)
-  * [Initialization](#initialization)
-    * [Effects configuration object](#effects-configuration-object)
-    * [isReady](#isready)
-  * [Methods](#methods)
+* [Table of Contents](#table-of-contents)
+* [Importing](#importing)
+* [Initialization](#initialization)
+  * [Effects configuration object](#effects-configuration-object)
+  * [isReady](#isready)
+* [Methods](#methods)
     * [sendMessage](#sendmessage)
+  * [Channel related](#channel-related)
     * [noteOn](#noteon)
     * [noteOff](#noteoff)
-    * [stopAll](#stopall)
     * [programChange](#programchange)
     * [pitchWheel](#pitchwheel)
     * [setPitchBendRange](#setpitchbendrange)
@@ -30,18 +30,21 @@ This is the main module that generates the sound.
     * [controllerChange](#controllerchange)
     * [resetControllers](#resetcontrollers)
     * [lockController](#lockcontroller)
-    * [disableGSNRPparams](#disablegsnrpparams)
     * [channelPressure](#channelpressure)
     * [polyPressure](#polypressure)
     * [muteChannel](#mutechannel)
+    * [velocityOverride](#velocityoverride)
+  * [Global](#global)
+    * [stopAll](#stopall)
     * [transpose](#transpose)
     * [setMainVolume](#setmainvolume)
     * [setInterpolationType](#setinterpolationtype)
     * [addNewChannel](#addnewchannel)
     * [reloadSoundfont](#reloadsoundfont)
     * [getSynthesizerSnapshot](#getsynthesizersnapshot)
+    * [disableGSNRPparams](#disablegsnrpparams)
     * [debugMessage](#debugmessage)
-  * [Properties](#properties)
+* [Properties](#properties)
     * [eventHandler](#eventhandler)
     * [soundfontManager](#soundfontmanager)
     * [voicesAmount](#voicesamount)
@@ -64,7 +67,7 @@ This is the main module that generates the sound.
     * [Clearing the Soundfonts](#clearing-the-soundfonts)
 <!-- TOC -->
 
-## Importing
+# Importing
 
 ```js
 // normal install
@@ -76,7 +79,7 @@ import { Synthetizer } from "spessasynth_lib";
 > [!TIP]
 > Using the npm package? Make sure you've read [this](Npm-Size-Reduction)
 
-## Initialization
+# Initialization
 
 > [!CAUTION]
 > Note that you need to add the worklet processor for the synthesizer to work!
@@ -96,7 +99,7 @@ const synth = new Synthetizer(tagetNode, soundFontBuffer, enableEventSystem(opti
   - loopCount: the number of loops to play. Defaults to 0. Make sure your `OfflineAudioContext`'s length accounts for these!
 - effectsConfig - optional, the configuration for audio effects. See below.
 
-### Effects configuration object
+## Effects configuration object
 - `chorusEnabled` - `boolean` - indicates if the chorus effect is enabled.
 - `chorusConfig` - `object` - the configuration for chorus. Pass `undefined` to use defaults. Described below.
   - `nodesAmount` - `number` - the amount of delay nodes (for each channel) and the corresponding oscillators.
@@ -117,7 +120,7 @@ const synth = new Synthetizer(tagetNode, soundFontBuffer, enableEventSystem(opti
 > If you're rendering the audio to a file, it is highly recommended to supply the synthesizer with the reverb buffer 
 > (even the stock one) through effects config, because it internally `fetch`es the file which will result in reverb enabling after a second or so.
 
-### isReady
+## isReady
 A promise that gets resolved when the worklet synthesizer gets fully initialized (including sf3 support)
 ```js
 await synth.isReady;
@@ -125,7 +128,7 @@ await synth.isReady;
 > [!TIP]
 > It is recommended (but not always required) to wait for this promise.
 
-## Methods
+# Methods
 
 > [!IMPORTANT]
 > The synthesizer internally sends commands to the `AudioWorklet` where all the processing happens.
@@ -142,6 +145,8 @@ synth.sendMessage(message);
 - message - an array of bytes (numbers from 0 to 255). The MIDI message to process.
 > [!NOTE]
 > This only allows sending messages to the first 16 channels.
+
+## Channel related
 
 ### noteOn
 
@@ -168,14 +173,6 @@ synth.noteOff(channel, midiNote);
 - midiNote - the note to play. Ranges from 0 to 127.
 
 **Note that when `highPerformanceMode` is set to true, the note will always have a release time of 50ms.**
-
-### stopAll
-
-Stops all notes. Equivalent of MIDI "panic".
-
-```js
-synth.stopAll();
-```
 
 ### programChange
 
@@ -262,16 +259,6 @@ synth.lockController(channel, controllerNumber, isLocked);
 > To lock other modulator sources add 128 to the Source Enumerator [(Soundfont 2.04 Specification section 8.2.1)](https://www.synthfont.com/sfspec24.pdf#%5B%7B%22num%22%3A317%2C%22gen%22%3A0%7D%2C%7B%22name%22%3A%22XYZ%22%7D%2C0%2C532%2Cnull%5D)
 > For example to lock pitch wheel, use `synth.lockController(channel, 142, true)`. (128 + 14 = 142)
 
-
-### disableGSNRPparams
-
-Disables GS NRPN (Non-Registered Parameter Number) messages from being recognized.
-Such as vibrato or drum key tuning.
-
-```js
-synth.disableGSNRPparams();
-```
-
 ### channelPressure
 Applies pressure to the given channel. Usually this controls the vibrato amount.
 ```js
@@ -290,20 +277,34 @@ synth.polyPressure(channel, midiNote, pressure);
 - pressure - the pressure to apply. Ranges from 0 to 127.
 
 ### muteChannel
-
-Mutes or unmutes a given channel
-
+Mutes or unmutes a given channel.
 ```js
 synth.muteChannel(channel, isMuted);
 ```
 
-- channel - number- the channel to mute/unmute. Usually Usually ranges from 0 to 15, but it depends on the channel count.
+- channel - number - the channel to mute/unmute. Usually Usually ranges from 0 to 15, but it depends on the channel count.
 - isMuted - boolean - if the channel should be muted. boolean.
 
+
+### velocityOverride
+Forces all the notes in a given channel to have the specified velocity.
+```js
+synth.velocityOverride(channel, velocity);
+```
+
+- channel - number - the channel to use. Usually Usually ranges from 0 to 15, but it depends on the channel count.
+- velocity - number - the velocity to use. 0 disables the override.
+
+## Global
+
+### stopAll
+Stops all notes. Equivalent of MIDI "panic".
+```js
+synth.stopAll();
+```
+
 ### transpose
-
 Transposes the synth up or down in semitones. Floating point values can be used for more precise tuning.
-
 ```js
 synth.transpose(semitones);
 ```
@@ -311,9 +312,7 @@ synth.transpose(semitones);
 - semitones - number - the amount of semitones to transpose the synth by. Can be positive or negative or zero. Zero resets the pitch.
 
 ### setMainVolume
-
 Sets the synth's main volume.
-
 ```js
 synth.setMainVolume(volume);
 ```
@@ -324,9 +323,7 @@ synth.setMainVolume(volume);
 > Raising the gain above 1 can lead to unexpected results.
 
 ### setInterpolationType
-
 Sets the synth's interpolation method.
-
 ```js
 synth.setInterpolationType(type);
 ```
@@ -372,13 +369,22 @@ const snapshot = await synth.getSynthesizerSnapshot();
 the returned value is formatted [like this](https://github.com/spessasus/SpessaSynth/blob/master/src/spessasynth_lib/synthetizer/worklet_system/worklet_methods/snapshot.js#L3).
 It is essentially an object of the entire synthesizer instance from the audioWorklet side.
 
+### disableGSNRPparams
+
+Disables GS NRPN (Non-Registered Parameter Number) messages from being recognized.
+Such as vibrato or drum key tuning.
+
+```js
+synth.disableGSNRPparams();
+```
+
 ### debugMessage
 Prints out the synth class instance, both from the main thread and the AudioWorklet thread.
 ```js
 synth.debugMessage();
 ```
 
-## Properties
+# Properties
 
 ### eventHandler
 

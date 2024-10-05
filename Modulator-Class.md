@@ -60,20 +60,23 @@ Below are the defined curve types of modulators:
 ### Default Modulators
 Below is the default modulator list for SpessaSynth.
 
-| Source                                     | Secondary source                           | Destination             | Transform amount | Notes                         |
-|--------------------------------------------|--------------------------------------------|-------------------------|------------------|-------------------------------|
-| Note On velocity Negative Unipolar Concave | No controller                              | Initial attenuation     | 960              | SF2 Default                   |
-| Modulation Wheel Positive Unipolar Linear  | No controller                              | Vibrato LFO to pitch    | 50               | SF2 Default                   |
-| Volume Negative Unipolar Concave           | No controller                              | Initial attenuation     | 960              | SF2 Default                   |
-| Channel Pressure Positive Unipolar Linear  | No controller                              | Vibrato LFO to pitch    | 50               | SF2 Default                   |
-| Pitch Wheel Positive Bipolar Linear        | Pitch wheel range Positive Unipolar Linear | Fine tune               | 12700            | SF2 Default                   |
-| Pan Positive Bipolar Linear                | No controller                              | Pan                     | 1000             | SF2 Default                   |
-| Expression Negative Unipolar Concave       | No controller                              | Initial attenuation     | 960              | SF2 Default                   |
-| Reverb depth Negative Unipolar Linear      | No controller                              | Reverb effects send     | 750              | SF2 Default, amount increased |
-| Chorus depth Negative Unipolar Linear      | No controller                              | Chorus effects send     | 750              | SF2 Default, amount increased |
-| Poly Pressure Positive Unipolar Linear     | No controller                              | Vibrato LFO to pitch    | 50               | ⚠️ NOT STANDARD ⚠️            |
-| Tremolo depth Positive Unipolar Linear     | No controller                              | Mod LFO to volume       | 24               | ⚠️ NOT STANDARD ⚠️            |
-| Release Time Positive Bipolar Linear       | No controller                              | Volume envelope release | 1200             | ⚠️ NOT STANDARD ⚠️            |
-| Brightness Positive Bipolar Linear         | No controller                              | Initial filter Cutoff   | 4000             | ⚠️ NOT STANDARD ⚠️            |
+Note: cB - centibels, 1/10 of a decibel
+
+| Source                                     | Secondary source                           | Destination               | Transform amount | Notes                         |
+|--------------------------------------------|--------------------------------------------|---------------------------|------------------|-------------------------------|
+| Note On velocity Negative Unipolar Concave | No controller                              | Initial attenuation       | 960           cB | SF2 Default                   |
+| Modulation Wheel Positive Unipolar Linear  | No controller                              | Vibrato LFO to pitch      | 50         cents | SF2 Default                   |
+| Volume Negative Unipolar Concave           | No controller                              | Initial attenuation       | 960           cB | SF2 Default                   |
+| Channel Pressure Positive Unipolar Linear  | No controller                              | Vibrato LFO to pitch      | 50         cents | SF2 Default                   |
+| Pitch Wheel Positive Bipolar Linear        | Pitch wheel range Positive Unipolar Linear | Fine tune                 | 12700      cents | SF2 Default                   |
+| Pan Positive Bipolar Linear                | No controller                              | Pan                       | 1000     percent | SF2 Default                   |
+| Expression Negative Unipolar Concave       | No controller                              | Initial attenuation       | 960           cB | SF2 Default                   |
+| Reverb depth Negative Unipolar Linear      | No controller                              | Reverb effects send       | 750      percent | SF2 Default, amount increased |
+| Chorus depth Negative Unipolar Linear      | No controller                              | Chorus effects send       | 750      percent | SF2 Default, amount increased |
+| Poly Pressure Positive Unipolar Linear     | No controller                              | Vibrato LFO to pitch      | 50         cents | ⚠️ NOT STANDARD ⚠️            |
+| CC 92 depth Positive Unipolar Linear       | No controller                              | Mod LFO to volume         | 24            cB | ⚠️ NOT STANDARD ⚠️            |
+| CC 72 Positive Bipolar Linear              | No controller                              | Volume envelope release   | 1200   timecents | ⚠️ NOT STANDARD ⚠️            |
+| CC 74 Positive Bipolar Linear              | No controller                              | Initial filter Cutoff     | 4000   abs cents | ⚠️ NOT STANDARD ⚠️            |
+| CC 71 Positive Bipolar Linear              | No controller                              | Initial filter Reasonance | 250           cB | ⚠️ NOT STANDARD ⚠️            |
 
 
