@@ -9,8 +9,8 @@ This is the main module that generates the sound.
 > [!TIP]
 > If you encounter any errors in this documentation, please **open an issue!**
 
-
 # Table of Contents
+
 <!-- TOC -->
 * [Synthetizer Class](#synthetizer-class)
 * [Table of Contents](#table-of-contents)
@@ -86,45 +86,63 @@ import { Synthetizer } from "spessasynth_lib";
 > See [Importing the worklet](Importing-The-Worklet)
 
 ```js
-const synth = new Synthetizer(tagetNode, soundFontBuffer, enableEventSystem(optional), startRenderingData(optional), effectsConfig(optional));
+const synth = new Synthetizer(
+    tagetNode,
+    soundFontBuffer,
+    enableEventSystem(optional),
+    startRenderingData(optional),
+    effectsConfig(optional)
+);
 ```
 
 - targetNode - the AudioNode the synth should play to. Usually AudioContext.destination.
 - soundFontBuffer - the `ArrayBuffer` to your soundFont.
-- enableEventSystem - `boolean`, disables the event system. Useful when [rendering audio to file](Usage-As-Library#render-audio-to-file)
+- enableEventSystem - `boolean`, disables the event system.
+Useful
+  when [rendering audio to file](Usage-As-Library#render-audio-to-file)
 - startRenderingData - `object`, used for rendering to file. It's formatted as follows:
   - parsedMIDI: a [`MIDI` class](MIDI-Class) instance. The synthesizer will immediately start rendering it if specified
-  - snapshot: a [`SynthesizerSnapshot`](#getsynthesizersnapshot) object, a copy of controllers from another synthesizer instance. If specified, synth will copy this configuration.
+  - snapshot: a [`SynthesizerSnapshot`](#getsynthesizersnapshot) object, a copy of controllers from another synthesizer
+    instance.
+    If specified, synth will copy this configuration.
   - oneOutput: a `boolean` - indicates the [One output mode](#one-output-mode)
-  - loopCount: the number of loops to play. Defaults to 0. Make sure your `OfflineAudioContext`'s length accounts for these!
+  - loopCount: the number of loops to play.
+  Defaults to 0.
+  Make sure your `OfflineAudioContext`'s length accounts for
+    these!
 - effectsConfig - optional, the configuration for audio effects. See below.
 
 ## Effects configuration object
+
 - `chorusEnabled` - `boolean` - indicates if the chorus effect is enabled.
 - `chorusConfig` - `object` - the configuration for chorus. Pass `undefined` to use defaults. Described below.
   - `nodesAmount` - `number` - the amount of delay nodes (for each channel) and the corresponding oscillators.
   - `defaultDelay` - `number` - the initial delay, in seconds.
   - `delayVariation` - `number` - the difference between delays in the delay nodes.
-  - `stereoDifference` - `number` - the difference of delays between two channels (added to the left channel and subtracted from the right).
+  - `stereoDifference` - `number` - the difference of delays between two channels (added to the left channel and
+    subtracted from the right).
   - `oscillatorFrequency` - `number` - the initial delay oscillator frequency, in Hz.
   - `oscillatorFrequencyVariation` - `number` - the difference between frequencies of oscillators, in Hz.
   - `oscillatorGain` - `number` - how much the oscillator will alter the delay in delay nodes, in seconds.
 - `reverbEnabled` - `boolean` - indicates if the reverb effect is enabled.
 - `reverbImpulseResponse` - `AudioBuffer` - the impulse response for the reverb. Pass `undefined` to use defaults.
 
-
 > [!TIP]
 > Pass `undefined` to `chorusConfig` or `reverbImpulseResponse` to use the defaults.
 
 > [!IMPORTANT]
-> If you're rendering the audio to a file, it is highly recommended to supply the synthesizer with the reverb buffer 
-> (even the stock one) through effects config, because it internally `fetch`es the file which will result in reverb enabling after a second or so.
+> If you're rendering the audio to a file, it is highly recommended to supply the synthesizer with the reverb buffer
+> (even the stock one) through effects config, because it internally `fetch`es the file which will result in reverb
+> enabling after a second or so.
 
 ## isReady
+
 A promise that gets resolved when the worklet synthesizer gets fully initialized (including sf3 support)
+
 ```js
 await synth.isReady;
 ```
+
 > [!TIP]
 > It is recommended (but not always required) to wait for this promise.
 
@@ -132,7 +150,9 @@ await synth.isReady;
 
 > [!IMPORTANT]
 > The synthesizer internally sends commands to the `AudioWorklet` where all the processing happens.
-> Keep that in mind as not all methods will immediately report values! (E.g. `noteOn` won't instantly increase the voice count in `channelProperties`)
+> Keep that in mind as not all methods will immediately report values!
+> (E.g. `noteOn` won't instantly increase the voice
+> count in `channelProperties`)
 
 ### sendMessage
 
@@ -143,6 +163,7 @@ synth.sendMessage(message);
 ```
 
 - message - an array of bytes (numbers from 0 to 255). The MIDI message to process.
+
 > [!NOTE]
 > This only allows sending messages to the first 16 channels.
 
@@ -158,8 +179,14 @@ synth.noteOn(channel, midiNote, velocity, enableDebugging);
 
 - channel - the MIDI channel to use. Usually ranges from 0 to 15, but it depends on the channel count.
 - midiNote - the note to play. Ranges from 0 to 127.
-- velocity - controls how loud the note is. 127 is normal loudness and 1 is the quietest. Note that velocity of 0 has the same effect as using `noteOff`. Ranges from 0 to 127.
-- enableDebugging - boolean, used only for debugging. When `true`, the console will print out tables of the soundfont generator data used to play the note.
+- velocity - controls how loud the note is.
+127 is normal loudness and 1 is the quietest.
+Note that velocity of 0 has
+  the same effect as using `noteOff`.
+  Ranges from 0 to 127.
+- enableDebugging - boolean, used only for debugging.
+When `true`, the console will print out tables of the soundfont
+  generator data used to play the note.
 
 ### noteOff
 
@@ -183,7 +210,10 @@ synth.programChange(channel, programNumber);
 ```
 
 - channel - the MIDI channel to change. Usually ranges from 0 to 15, but it depends on the channel count.
-- programNumber - the MIDI program number to use. Ranges from 0 to 127. To use other banks, go to [controllerChange](#controllerChange).
+- programNumber - the MIDI program number to use.
+Ranges from 0 to 127.
+To use other banks, go
+  to [controllerChange](#controllerChange).
 
 ### pitchWheel
 
@@ -194,7 +224,8 @@ synth.pitchWheel(channel, MSB, LSB);
 ```
 
 - channel - the MIDI channel to use. Usually ranges from 0 to 15, but it depends on the channel count.
-- MSB and LSB. 7-bit numbers that form a 14-bit pitch bend value. 
+- MSB and LSB. 7-bit numbers that form a 14-bit pitch bend value.
+
 > [!TIP]
 > [I highly recommend this article for more info.](https://www.recordingblogs.com/wiki/midi-pitch-wheel-message)
 
@@ -205,6 +236,7 @@ Changes the channel's pitch bend range, in semitones. Uses Registered Parameter 
 ```js
 synth.setPitchBendRange(channel, pitchBendRangeSemitones);
 ```
+
 - channel - the MIDI channel to use. Usually ranges from 0 to 15, but it depends on the channel count.
 - pitchBendRangeSemitones - the pitch bend range, in full semitones.
 
@@ -230,8 +262,11 @@ synth.controllerChange(channel, controllerNumber, controllerValue);
 ```
 
 - channel - the MIDI channel to use. Usually ranges from 0 to 15, but it depends on the channel count.
-- controllerNumber - the MIDI CC number of the controller to change. Refer to [this table](MIDI-Implementation#default-supported-controllers) for the list of controllers supported by default.
+- controllerNumber - the MIDI CC number of the controller to change.
+Refer
+  to [this table](MIDI-Implementation#default-supported-controllers) for the list of controllers supported by default.
 - controllerValue - the value to set the given controller to. Ranges from 0 to 127.
+
 > [!NOTE]
 > Note that theoreticallly all controllers are supported as it depends on the SoundFont's modulators.
 
@@ -256,38 +291,51 @@ synth.lockController(channel, controllerNumber, isLocked);
 - isLocked - boolean, if true then locked, if false then unlocked.
 
 > [!TIP]
-> To lock other modulator sources add 128 to the Source Enumerator [(Soundfont 2.04 Specification section 8.2.1)](https://www.synthfont.com/sfspec24.pdf#%5B%7B%22num%22%3A317%2C%22gen%22%3A0%7D%2C%7B%22name%22%3A%22XYZ%22%7D%2C0%2C532%2Cnull%5D)
+> To lock other modulator sources add 128 to the Source
+>
+Enumerator [(Soundfont 2.04 Specification section 8.2.1)](https://www.synthfont.com/sfspec24.pdf#%5B%7B%22num%22%3A317%2C%22gen%22%3A0%7D%2C%7B%22name%22%3A%22XYZ%22%7D%2C0%2C532%2Cnull%5D)
 > For example to lock pitch wheel, use `synth.lockController(channel, 142, true)`. (128 + 14 = 142)
 
 ### channelPressure
+
 Applies pressure to the given channel. Usually this controls the vibrato amount.
+
 ```js
 synth.channelPressure(channel, pressure);
 ```
+
 - channel - the channel to use. Usually ranges from 0 to 15, but it depends on the channel count.
 - pressure - the pressure to apply. Ranges from 0 to 127.
 
 ### polyPressure
+
 Applies pressure to the given note on a given channel. Usually this controls the vibrato amount.
+
 ```js
 synth.polyPressure(channel, midiNote, pressure);
 ```
+
 - channel - the channel to use. Usually ranges from 0 to 15, but it depends on the channel count.
 - midiNote - the note to apply pressure to. Ranges from 0 to 127.
 - pressure - the pressure to apply. Ranges from 0 to 127.
 
 ### muteChannel
+
 Mutes or unmutes a given channel.
+
 ```js
 synth.muteChannel(channel, isMuted);
 ```
 
-- channel - number - the channel to mute/unmute. Usually Usually ranges from 0 to 15, but it depends on the channel count.
+- channel - number - the channel to mute/unmute.
+Usually Usually ranges from 0 to 15, but it depends on the channel
+  count.
 - isMuted - boolean - if the channel should be muted. boolean.
 
-
 ### velocityOverride
+
 Forces all the notes in a given channel to have the specified velocity.
+
 ```js
 synth.velocityOverride(channel, velocity);
 ```
@@ -298,21 +346,30 @@ synth.velocityOverride(channel, velocity);
 ## Global
 
 ### stopAll
+
 Stops all notes. Equivalent of MIDI "panic".
+
 ```js
 synth.stopAll();
 ```
 
 ### transpose
+
 Transposes the synth up or down in semitones. Floating point values can be used for more precise tuning.
+
 ```js
 synth.transpose(semitones);
 ```
 
-- semitones - number - the amount of semitones to transpose the synth by. Can be positive or negative or zero. Zero resets the pitch.
+- semitones - number - the amount of semitones to transpose the synth by.
+Can be positive or negative or zero.
+Zero
+  resets the pitch.
 
 ### setMainVolume
+
 Sets the synth's main volume.
+
 ```js
 synth.setMainVolume(volume);
 ```
@@ -323,7 +380,9 @@ synth.setMainVolume(volume);
 > Raising the gain above 1 can lead to unexpected results.
 
 ### setInterpolationType
+
 Sets the synth's interpolation method.
+
 ```js
 synth.setInterpolationType(type);
 ```
@@ -337,6 +396,7 @@ synth.setInterpolationType(type);
 ### addNewChannel
 
 Adds a new channel. Invokes a `newchannel` event.
+
 ```js
 synth.addNewChannel();
 ```
@@ -353,12 +413,14 @@ Changes the soundfont of a Synthesizer's instance.
 ```js
 await synth.reloadSoundFont(soundFontBuffer);
 ```
+
 > [!IMPORTANT]
 > This function is asynchronous.
 
 - soundFont - the soundfont to change to, an `ArrayBuffer` instance of the file.
 
 ### getSynthesizerSnapshot
+
 gets a current snapshot of the Worklet synthesizer.
 > [!IMPORTANT]
 > This function is asynchronous.
@@ -366,7 +428,9 @@ gets a current snapshot of the Worklet synthesizer.
 ```js
 const snapshot = await synth.getSynthesizerSnapshot();
 ```
-the returned value is formatted [like this](https://github.com/spessasus/SpessaSynth/blob/master/src/spessasynth_lib/synthetizer/worklet_system/worklet_methods/snapshot.js#L3).
+
+the returned value is
+formatted [like this](https://github.com/spessasus/SpessaSynth/blob/master/src/spessasynth_lib/synthetizer/worklet_system/worklet_methods/snapshot.js#L3).
 It is essentially an object of the entire synthesizer instance from the audioWorklet side.
 
 ### disableGSNRPparams
@@ -379,7 +443,9 @@ synth.disableGSNRPparams();
 ```
 
 ### debugMessage
+
 Prints out the synth class instance, both from the main thread and the AudioWorklet thread.
+
 ```js
 synth.debugMessage();
 ```
@@ -405,6 +471,7 @@ console.log(`This synthetizer is currently playing ${synth.voicesAmount} notes!`
 ### voiceCap
 
 The maximum allowed voices at once. If new voices are added, the voices considered unimportand are killed. Defaults to 450.
+
 ```js
 synth.voiceCap = 100; // max 100 voices at once
 ```
@@ -427,7 +494,9 @@ console.log(synth.system); // "gm"
 
 ### highPerformanceMode
 
-Boolean, if the high performance mode is enabled. High performance mode currently overrides release time to be almost instant.
+Boolean, if the high performance mode is enabled.
+High performance mode currently overrides release time to be almost
+instant.
 Intended for "Black MIDIs".
 
 ```js
@@ -437,6 +506,7 @@ synth.highPerformanceMode = true; // we can now play black MIDIs! >:)
 ### channelProperties
 
 The current channel properties. An `array` of objects formatted like this:
+
 ```js
 /**
  * @typedef {Object} ChannelProperty
@@ -464,9 +534,14 @@ Use the property `.eventHandler` to access the system.
 eventHandler.addEvent(name, id, callback);
 ```
 
- - name - the type of the event. refer to the table below.
- - id - unique id for the event listener. Can be anything, as long as it's unique.
- - callback. a fuction that gets called on the event. Callback takes an `object` argument. The properties depend on the event type. Refer to the table below.
+- name - the type of the event. refer to the table below.
+- id - unique id for the event listener. Can be anything, as long as it's unique.
+- callback.
+a fuction that gets called on the event.
+Callback takes an `object` argument.
+The properties depend on the
+  event type.
+  Refer to the table below.
 
 ### Removing event listener
 
@@ -478,6 +553,7 @@ eventHandler.removeEvent(name, id);
 - id - the unique id of the event you wish to remove.
 
 ## Event types
+
 | Name                 | Description                                     | Callback Properties                                                                                                                                                                                                 |
 |----------------------|-------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `noteoff`            | Key has been released                           | midiNote: number - the note that was released,<br/> channel: number - the channel number which got the note released                                                                                                |
@@ -496,24 +572,32 @@ eventHandler.removeEvent(name, id);
 | `soundfonterror`     | The loaded soundfont was invalid                | The error message from the `SoundFont2` class                                                                                                                                                                       |
 
 ## One output mode
+
 This is a special synth mode, which causes the synth to have one output (instead of 18), but 32 channels.
 
 Every midi channel has 2 audio channels. So it looks like this
+
 - MIDI channel 0:
-- - audio output 0
-- - audio output 1
+-
+  - audio output 0
+-
+  - audio output 1
 - MIDI channel 1:
-- - audio output 2
-- - audio output 3
+-
+  - audio output 2
+-
+  - audio output 3
 - MIDI channel 2:
-- - audio output 4
-- - audio output 5
+-
+  - audio output 4
+-
+  - audio output 5
 
 etc.
 
-
-This allows for many things, such as exporting files of individual channels. 
+This allows for many things, such as exporting files of individual channels.
 Example:
+
 ```js
 const midi = YOUR_MIDI_HERE;
 const soundfont = YOUR_SOUNDFONT_HERE;
@@ -524,7 +608,7 @@ const offline = new OfflineAudioContext({
     sampleRate: sampleRate
 });
 const synth = new Synthetizer(
-    offline.destination, 
+    offline.destination,
     soundfont,
     false, // disable event system for faster rendering
     {
@@ -534,7 +618,7 @@ const synth = new Synthetizer(
 );
 // render
 const renderedData = await offline.startRendering();
-for (let i = 0; i < 16; i++) 
+for (let i = 0; i < 16; i++)
 {
     const audioOut = audioBufferToWav(buf, false, i * 2);
     // do whatever you want with the channel buffer
@@ -549,23 +633,29 @@ for (let i = 0; i < 16; i++)
 > The OfflineAudioContext **must** be initialized with 32 channels! Otherwise there will be an error!
 
 ## The Soundfont Manager
+
 The soundfont manager allows for handling multiple soundfonts.
 
 Every operation sends a new `presetlist` event.
 
 ### Accessing it
+
 Use the `soundfontManager` property.
+
 ```js
 synth.soundfontManager;
 ```
 
 ### Accessing the list of soundfonts
+
 ```js
 synth.soundfontManager.soundfontList;
 ```
+
 Which is a list of objects defined as follows:
- - id - `string` - the unique soundfont identifier.
- - bankOffset - `number` - the bank offset for the soundfont.
+
+- id - `string` - the unique soundfont identifier.
+- bankOffset - `number` - the bank offset for the soundfont.
 
 The list is ordered from the most important soundfont to the least
 (e.g. first soundfont is used as a base and other soundfonts get added on top (not override))
@@ -575,15 +665,19 @@ The list is ordered from the most important soundfont to the least
 > soundfontList contains one soundfont with the identifier `main` and bank offset of 0.
 
 The behavior is defined as follows:
+
 - The program looks for the first soundfont that has the requested program:bank combo and uses it.
 - If not found, program looks for the first soundfont that has the requested program number and uses it.
 - If not found, program uses the first preset of the first soundfont.
 
 ### Adding a new Soundfont
+
 This function adds a new soundfont at the top of the soundfont stack.
+
 ```js
 await synth.soundfontManager.addNewSoundFont(soundfontBuffer, id, bankOffset = 0);
 ```
+
 - soundfontBuffer - `ArrayBuffer` - the soundfont binary data.
 - id - `string` - unique ID for the soundfont. Any string as long as it's unique.
 - bankOffset - `number`, optional - the bank offset for the soundfont.
@@ -592,25 +686,34 @@ await synth.soundfontManager.addNewSoundFont(soundfontBuffer, id, bankOffset = 0
 > This function is asynchronous.
 
 ### Removing a Soundfont
+
 This function removes a specified soundfont.
+
 ```js
 synth.soundfontManager.deleteSoundFont(id);
 ```
+
 - id - `string` - unique ID for the soundfont to delete.
 
 ### Changing the order of Soundfonts
+
 This function reorders the soundfonts.
+
 ```js
 synth.soundfontManager.rearrangeSoundFonts(newOrderedList);
 ```
+
 - newOrderedList - array of `string` - The new list of the soundfont identifiers, in the desired order.
 
 ### Clearing the Soundfonts
+
 This function removes all soundfonts and adds a new one with id `main` and bank offset of 0.
+
 ```js
 await synth.soundfontManager.reloadManager(soundfontBuffer);
 ```
- - soundfontBuffer - `ArrayBuffer` - the new soundfont to reload the synth with.
-                                                                                                       
+
+- soundfontBuffer - `ArrayBuffer` - the new soundfont to reload the synth with.
+
 > [!IMPORTANT]
 > This function is asynchronous.

@@ -1,16 +1,38 @@
 # MIDI Implementation
 This describes what messages SpessaSynth can receive.
 
+## Table Of Contents
+<!-- TOC -->
+* [MIDI Implementation](#midi-implementation)
+  * [Table Of Contents](#table-of-contents)
+  * [Supported MIDI Messages](#supported-midi-messages)
+  * [Controllers](#controllers)
+    * [Default Supported Controllers](#default-supported-controllers)
+    * [Default controller values](#default-controller-values)
+  * [Parameter Numbers](#parameter-numbers)
+    * [Supported Registered Parameters](#supported-registered-parameters)
+    * [Supported Non Registered Parameters](#supported-non-registered-parameters)
+  * [System Exlusives](#system-exlusives)
+    * [Supported System Exclusives](#supported-system-exclusives)
+    * [Supported Bank systems](#supported-bank-systems)
+    * [GS Parameters](#gs-parameters)
+    * [XG Part Setup](#xg-part-setup)
+    * [MIDI Tuning Standard](#midi-tuning-standard)
+<!-- TOC -->
+
 ## Supported MIDI Messages
+
+Note: ⚠️NON-STANDARD!⚠️ means that this is an additional modulator that is not specified in the SF2 specification.
+
 | Message           | Supported? | Notes                                                                          |
 |-------------------|------------|--------------------------------------------------------------------------------|
 | Note On           | ✔️         |                                                                                |
  | Note Off          | ✔️         | Does not support note off velocity (Per SF2 specification)                     |
-| Note Aftertouch   | ✔️         | 50 cents of vibrato ⚠️NOT STANDARD!⚠️                                          |
+| Note Aftertouch   | ✔️         | 50 cents of vibrato ⚠️NON-STANDARD!⚠️                                          |
 | Controller Change | ✔️         | [See below](#default-supported-controllers)                                    |
 | Program Change    | ✔️         | GM, GM2, GS, XG                                                                |
 | Channel Pressure  | ✔️         | 50 cents of vibrato                                                            |
-| Pitch Wheel       | ✔️         | Controlled by pitch Wheel range (both semitones and cents)                     |
+| Pitch Wheel       | ✔️         | Controlled by Pitch Wheel range (both semitones and cents)                     |
 | System exclusive  | ✔️         | [See below](#supported-system-exclusives)                                      |
 | Time Code         | ❌          | Not Applicable                                                                 |
 | Song Position     | ❌          | Not Applicable                                                                 |
@@ -23,38 +45,61 @@ This describes what messages SpessaSynth can receive.
 | Active Sense      | ❌          | Not Applicable                                                                 |
 | System Reset      | ✔️         | Can only be received via MIDI ports as 0xFF in MIDI files means a meta message |
 
-## Default Supported Controllers
+## Controllers
+### Default Supported Controllers
 
 Below is the list of controllers supported by default.
 > [!NOTE]
 > Theoretically all controllers are supported as it depends on the SoundFont's modulators. These are the controllers that are supported by default/have default modulators.
 
-| CC                   | Controller name                     | Value                                                                                                  | Explanation                                                                                                                                                              | Default value |
-|----------------------|-------------------------------------|--------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------|
-| 0                    | Bank Select                         | The bank number (0 - 127)                                                                              | Changes the bank number that is used in programChange. Note that it doesn't change the preset on its own. [See this for more info](#supported-bank-systems)              | 0             |
-| 7                    | Main Volume                         | The volume (0 - 127) 0 is silent, 127 is normal volume                                                 | Changes the channel's volume.                                                                                                                                            | 100           |
-| 64                   | Sustain Pedal                       | 0 - 63 is off 64 - 127 is on                                                                           | Holds the noteOff messages until the pedal is off, then stops them all at once.                                                                                          | 0             |
-| 10                   | Pan                                 | 0 is left, 64 is middle, 127 is right                                                                  | Controls the channel's stereo balance                                                                                                                                    | 64            |
-| 123 or 120           | All Notes Off or All Sound Off      | Not Applicable                                                                                         | Stops all the notes. Equivalent to MIDI "panic".                                                                                                                         | N.A.          |
-| 11                   | Expression controller               | The expression (0 - 127) 0 is silent, 127 is normal volume                                             | Works exactly like Main Volume, but it's independent.                                                                                                                    | 127           |
-| 1                    | Modulation Wheel                    | The modulation depth (0 - 127) mapped to max 50 cents of detune                                        | Controls the vibrato for the given patch.                                                                                                                                | 0             |
-| 91                   | Effects 1 Depth (reverb)            | The reverb depth (0 - 127)                                                                             | Controls the reverb effect send for the given channel.                                                                                                                   | 40            |
-| 92                   | Effects 2 Depth (tremolo)           | The tremolo depth (0 - 127) mapped to 25dB of loudness variation  ⚠️NOT STANDARD!⚠️                    | Controls the tremolo (trembling) effect for the given patch.                                                                                                             | 0             |
-| 93                   | Effects 3 Depth (chorus)            | The chorus depth (0 - 127)                                                                             | Controls the chorus effect for the given channel.                                                                                                                        | 0             |
-| 71                   | Filter Reasonance                   | The reasonance (0 - 127) 0 is 25 dB less, 64 is unchanged, 127 is 25 dB more ⚠️NOT STANDARD!⚠️         | Controls the filter reasonance of the given patch.                                                                                                                       | 64            |
-| 72                   | Release Time                        | The release time (0- 127) 64 is normal, 0 is the fastest, 127 is the slowest    ⚠️NOT STANDARD!⚠️      | Controls the release time for the given patch.                                                                                                                           | 64            |
-| 74                   | Brightness                          | The brightness (0 - 127) 0 is muffled, 64 is no additional filter, 127 is most clear ⚠️NOT STANDARD!⚠️ | Controls the brightness (lowpass frequency) of the given patch.                                                                                                          | 64            |
-| 121                  | Reset All Controllers               | Not Applicable                                                                                         | Resets all controllers to their default values.                                                                                                                          | N.A.          |
-| 101                  | Registered Parameter Number MSB     | Parameter number (0 - 127)                                                                             | Selects a Registered Parameter's Coarse to the given value. [Here are the currently supported values.](#supported-registered-parameters).                                | none          |
-| 100                  | Registered Parameter Number LSB     | Parameter number (0 - 127)                                                                             | Selects a Registered Parameter's Fine to the given value. [Here are the currently supported values.](#supported-registered-parameters).                                  | none          |
-| 99                   | Non-Registered Parameter Number MSB | Parameter number (0 - 127)                                                                             | Selects a Non-Registered Parameter's Coarse to the given value. [Here are the currently supported values.](#supported-non-registered-parameters).                        | none          |
-| 98                   | Non-Registered Parameter Number LSB | Parameter number (0 - 127)                                                                             | Selects a Non-Registered Parameter's Fine to the given value. [Here are the currently supported values.](#supported-non-registered-parameters).                          | none          |
-| 6                    | Data Entry MSB                      | Data entry value (0 - 127)                                                                             | This is sets the selected RP or NRP to the given value. Note that the RPN and NRPN controlles only select the parameter, while this controller actually sets the values. | none          |
-| 38                   | Data Entry LSB                      | Data entry value (0 - 127)                                                                             | This is sets the selected RP or NRP to the given value. Note that the RPN and NRPN controlles only select the parameter, while this controller actually sets the values. | none          |
-| 32                   | Bank Select LSB                     | The bank number (0 - 127)                                                                              | Changes the bank number that is used in programChange. Note that it doesn't change the preset on its own. [See this for more info](#supported-bank-systems)              | 0             |
-| 33 - 64 excluding 38 | Controller LSB values               | The lower nibble of the value (0 - 127)                                                                | Allows precise control of values such as volume, expression, pan. Extends the precision from 0 - 127 to 0 - 16384 (!)                                                    | 0             |
+| CC                   | Controller name                     | Value                                                                                                  | Explanation                                                                                                                                                            | Default value |
+|----------------------|-------------------------------------|--------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------|
+| 0                    | Bank Select                         | The bank number (0 - 127)                                                                              | Changes the bank number that is used in programChange. Note that it doesn't change the preset on its own. [See this for more info](#supported-bank-systems)            | 0             |
+| 1                    | Modulation Wheel                    | The modulation depth (0 - 127) mapped to max 50 cents of detune                                        | Controls the vibrato for the given patch.                                                                                                                              | 0             |
+| 6                    | Data Entry MSB                      | Data entry value (0 - 127)                                                                             | This sets the selected RP or NRP to the given value. Note that the RPN and NRPN controllers only select the parameter, while this controller actually sets the values. | none          |
+| 7                    | Main Volume                         | The volume (0 - 127) 0 is silent, 127 is normal volume                                                 | Changes the channel's volume.                                                                                                                                          | 100           |
+| 10                   | Pan                                 | 0 is left, 64 is middle, 127 is right                                                                  | Controls the channel's stereo balance                                                                                                                                  | 64            |
+| 11                   | Expression controller               | The expression (0 - 127) 0 is silent, 127 is normal volume                                             | Works exactly like Main Volume, but it's independent.                                                                                                                  | 127           |
+| 32                   | Bank Select LSB                     | The bank number (0 - 127)                                                                              | Changes the bank number that is used in programChange. Note that it doesn't change the preset on its own. [See this for more info](#supported-bank-systems)            | 0             |
+| 33 - 64 excluding 38 | Controller LSB values               | The lower nibble of the value (0 - 127)                                                                | Allows precise control of values such as volume, expression, pan. Extends the precision from 0 - 127 to 0 - 16384 (!)                                                  | 0             |
+| 38                   | Data Entry LSB                      | Data entry value (0 - 127)                                                                             | This sets the selected RP or NRP to the given value. Note that the RPN and NRPN controllers only select the parameter, while this controller actually sets the values. | none          |
+| 64                   | Sustain Pedal                       | 0 - 63 is off 64 - 127 is on                                                                           | Holds the noteOff messages until the pedal is off, then stops them all at once.                                                                                        | 0             |
+| 71                   | Filter Reasonance                   | The resonance (0 - 127) 0 is 25 dB less, 64 is unchanged, 127 is 25 dB more          ⚠️NON-STANDARD!⚠️ | Controls the filter resonance of the given patch.                                                                                                                      | 64            |
+| 72                   | Release Time                        | The release time (0- 127) 64 is normal, 0 is the fastest, 127 is the slowest         ⚠️NON-STANDARD!⚠️ | Controls the release time for the given patch.                                                                                                                         | 64            |
+| 74                   | Brightness                          | The brightness (0 - 127) 0 is muffled, 64 is no additional filter, 127 is most clear ⚠️NON-STANDARD!⚠️ | Controls the brightness (lowpass frequency) of the given patch.                                                                                                        | 64            |
+| 91                   | Effects 1 Depth (reverb)            | The reverb depth (0 - 127)                                                                             | Controls the reverb effect send for the given channel.                                                                                                                 | 40            |
+| 92                   | Effects 2 Depth (tremolo)           | The tremolo depth (0 - 127) mapped to 25dB of loudness variation                     ⚠️NON-STANDARD!⚠️ | Controls the tremolo (trembling) effect for the given patch.                                                                                                           | 0             |
+| 93                   | Effects 3 Depth (chorus)            | The chorus depth (0 - 127)                                                                             | Controls the chorus effect for the given channel.                                                                                                                      | 0             |
+| 99                   | Non-Registered Parameter Number MSB | Parameter number (0 - 127)                                                                             | Selects a Non-Registered Parameter's Coarse to the given value. [Here are the currently supported values.](#supported-non-registered-parameters).                      | none          |
+| 98                   | Non-Registered Parameter Number LSB | Parameter number (0 - 127)                                                                             | Selects a Non-Registered Parameter's Fine to the given value. [Here are the currently supported values.](#supported-non-registered-parameters).                        | none          |
+| 100                  | Registered Parameter Number LSB     | Parameter number (0 - 127)                                                                             | Selects a Registered Parameter's Fine to the given value. [Here are the currently supported values.](#supported-registered-parameters).                                | none          |
+| 101                  | Registered Parameter Number MSB     | Parameter number (0 - 127)                                                                             | Selects a Registered Parameter's Coarse to the given value. [Here are the currently supported values.](#supported-registered-parameters).                              | none          |
+| 120 or 123           | All Notes Off or All Sound Off      | Not Applicable                                                                                         | Stops all the notes. Equivalent to MIDI "panic".                                                                                                                       | N.A.          |
+| 121                  | Reset All Controllers               | Not Applicable                                                                                         | Resets all controllers to their default values.                                                                                                                        | N.A.          |
 
-## Supported Registered Parameters
+### Default controller values
+
+Below are all the controller values which are not zero when the controllers are reset.
+
+| CC Number | Name                         | Reset Value |
+|-----------|------------------------------|-------------|
+| 7         | Main Volume                  | 100         |
+| 8         | Balance                      | 64          |
+| 11        | Expression Controller        | 127         |
+| 10        | Pan                          | 64          |
+| 71        | Timbre Harmonic Content      | 64          |
+| 72        | Release Time                 | 64          |
+| 73        | Attack Time                  | 64          |
+| 74        | Brightness                   | 64          |
+| 75        | Sound Controller 6           | 64          |
+| 76        | Sound Controller 7           | 64          |
+| 77        | Sound Controller 8           | 64          |
+| 78        | Sound Controller 9           | 64          |
+| 81        | General Purpose Controller 6 | 64          |
+| 83        | General Purpose Controller 8 | 64          |
+
+## Parameter Numbers
+### Supported Registered Parameters
 
 Below is the list of currently implemented Registered-Parameters.
 
@@ -66,9 +111,9 @@ Below is the list of currently implemented Registered-Parameters.
 | 0       | 5       | Channel Modulation Depth   | The channel's modulation (vibrato) depth. Note that this doesn't set the cents directly, but rather scales the soundfont modulator value (for example if set to twice the MIDI default value, the modulator controlling vibrato depth will be multiplied by 2) | default sf2 depth (50 cents) |
 | 127     | 127     | Reset parameters           | Resets all parameters                                                                                                                                                                                                                                          | N.A.                         |
 
-## Supported Non Registered Parameters
+### Supported Non Registered Parameters
 
-Below is the list of currently implemented Non-Registered-Parameters. Note that all these are not standard.
+Below is the list of currently implemented Non-Registered-Parameters. Note that all these are NON-STandard.
 **These only apply for GS**
 
 | NRPN MSB | NRPN LSB   | Name              | Explanation                                                                                | Default             |
@@ -80,7 +125,8 @@ Below is the list of currently implemented Non-Registered-Parameters. Note that 
 | 1D       | N/A        | Drum Reverb       | Adjusts the reverb controller if the channel is drum chanel                                | 40 (default reverb) |
 | 18       | key number | Drum Tuning       | Adjusts the given MIDI key's tuning if the channel is a drum channel                       |
 
-## Supported System Exclusives
+## System Exlusives
+### Supported System Exclusives
 
 Below is the list of currently implemented System Exclusive messages.
 
@@ -101,7 +147,7 @@ Below is the list of currently implemented System Exclusive messages.
 | XG Part Setup             | See [this for more info](#xg-part-setup)                                         |
 | MIDI Tuning Standard      | See [this for more info](#midi-tuning-standard)                                  |
 
-## Supported Bank systems
+### Supported Bank systems
 | Name | Description                                                                                                |
 |------|------------------------------------------------------------------------------------------------------------|
 | GM   | Ignores all bank selects.                                                                                  |
@@ -110,7 +156,7 @@ Below is the list of currently implemented System Exclusive messages.
 | XG   | If bank MSB is 120, 126 or 127, the channel is set to drums, else processed normally. LSB is also applied. |
 
 
-## GS Parameters
+### GS Parameters
 Below are the supported GS SysEx Parameters.
 
 | Name                         | Description                                       |
@@ -122,7 +168,7 @@ Below are the supported GS SysEx Parameters.
 | Roland GS Chorus Level       | Same as CC 92 (chorus depth)                      | 
 | Roland GS Scale Tuning       | Similar to MTS Scale Octave Tuning.               |
 
-## XG Part Setup
+### XG Part Setup
 Below are the supported part setup messages for XG.
 
 | Number (hex) | Name              |
@@ -135,7 +181,7 @@ Below are the supported part setup messages for XG.
 | 13           | Reverb            |
 | 12           | Chorus            |
 
-## MIDI Tuning Standard
+### MIDI Tuning Standard
 Below are the supported sysExes of the MTS.
 RT means realtime and NRT means non-realtime.
 
