@@ -76,7 +76,7 @@ Note: cB - centibels, 1/10 of a decibel
 | Poly Pressure Positive Unipolar Linear     | No controller                              | Vibrato LFO to pitch      | 50         cents | ⚠️ NOT STANDARD ⚠️            |
 | CC 92 depth Positive Unipolar Linear       | No controller                              | Mod LFO to volume         | 24            cB | ⚠️ NOT STANDARD ⚠️            |
 | CC 72 Positive Bipolar Linear              | No controller                              | Volume envelope release   | 1200   timecents | ⚠️ NOT STANDARD ⚠️            |
-| CC 74 Positive Bipolar Convex              | No controller                              | Initial filter Cutoff     | 6000   abs cents | ⚠️ NOT STANDARD ⚠️            |
+| CC 74 Positive Bipolar Linear              | No controller                              | Initial filter Cutoff     | 6000   abs cents | ⚠️ NOT STANDARD ⚠️            |
 | CC 71 Positive Bipolar Linear              | No controller                              | Initial filter Reasonance | 250           cB | ⚠️ NOT STANDARD ⚠️            |
 
 
