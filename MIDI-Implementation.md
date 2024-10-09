@@ -52,6 +52,9 @@ Below is the list of controllers supported by default.
 > [!NOTE]
 > Theoretically all controllers are supported as it depends on the SoundFont's modulators. These are the controllers that are supported by default/have default modulators.
 
+> [!TIP]
+> For more info, see [default modulators](Modulator-Class#default-modulators)
+
 | CC                   | Controller name                     | Value                                                                                                  | Explanation                                                                                                                                                            | Default value |
 |----------------------|-------------------------------------|--------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------|
 | 0                    | Bank Select                         | The bank number (0 - 127)                                                                              | Changes the bank number that is used in programChange. Note that it doesn't change the preset on its own. [See this for more info](#supported-bank-systems)            | 0             |
