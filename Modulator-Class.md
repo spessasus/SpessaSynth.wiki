@@ -69,7 +69,7 @@ Note: cB - centibels, 1/10 of a decibel
 | Volume Negative Unipolar Concave           | No controller                              | Initial attenuation       | 960           cB | SF2 Default                   |
 | Channel Pressure Positive Unipolar Linear  | No controller                              | Vibrato LFO to pitch      | 50         cents | SF2 Default                   |
 | Pitch Wheel Positive Bipolar Linear        | Pitch wheel range Positive Unipolar Linear | Fine tune                 | 12700      cents | SF2 Default                   |
-| Pan Positive Bipolar Linear                | No controller                              | Pan                       | 1000     percent | SF2 Default                   |
+| Pan Positive Bipolar Linear                | No controller                              | Pan                       | 500      percent | SF2 Default                   |
 | Expression Negative Unipolar Concave       | No controller                              | Initial attenuation       | 960           cB | SF2 Default                   |
 | Reverb depth Negative Unipolar Linear      | No controller                              | Reverb effects send       | 750      percent | SF2 Default, amount increased |
 | Chorus depth Negative Unipolar Linear      | No controller                              | Chorus effects send       | 750      percent | SF2 Default, amount increased |
