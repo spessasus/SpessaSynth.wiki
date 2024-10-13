@@ -55,11 +55,12 @@ import {Sequencer} from "spessasynth_lib";
 const sequencer = new Sequencer(midiBuffers, synth, options);
 ```
 - `midiBuffers` - an array of the MIDI files to play. Either `MIDI` or objects with two properties: 
-- - `binary`: the `ArrayBuffer` representation of the file. Can be mixed up.
-- - `altName` - alternative name of the sequence if it doesn't have one. Can be undefined.
+  - `binary`: the `ArrayBuffer` representation of the file. Can be mixed up.
+  - `altName` - alternative name of the sequence if it doesn't have one. Can be undefined.
 - `synth` - the synthetizer to use. An instance of the [`Synthetizer` class](Synthetizer-Class).
 - `options` - an optional `Object` with options for the sequencer. Currently only one:
-- - `skipToFirstNoteOn` - a `boolean` indicating if the sequencer should skip to the first note on. Defaults to `true`.
+  - `skipToFirstNoteOn` - a `boolean` indicating if the sequencer should skip to the first note on. Defaults to `true`.
+  - `autoPlay` - a `boolean` indicating if the first supplied sequence should start playing. Defaults to `true`.
 
 > [!TIP]
 > For performance reasons, it is recommended passing the binary data rather than the parsed `MIDI` instance.
@@ -67,15 +68,18 @@ const sequencer = new Sequencer(midiBuffers, synth, options);
 > [!CAUTION]
 > Due to the way the sequencer has been coded, 
 > only one sequencer can be used with a `Synthetizer` instance at once!
+> If this is something that you want to be fixed, feel free to open an issue.
 
 ## Methods
 ### loadNewSongList
 Loads a new song list.
 ```js
-sequencer.loadNewSongList(midiBuffers);
+sequencer.loadNewSongList(midiBuffers, autoPlay = true);
 ```
-- midiBuffers - an array of the parsed MIDI files to play,  Either `MIDI` or objects with two properties: `binary`: the `ArrayBuffer` representation of the file. Can be mixed up.
-  `altName` - alternative name of the sequence if it doesn't have one. Can be undefined.
+- midiBuffers - an array of the parsed MIDI files to play,  Either `MIDI` or objects (can be mixed up) with two properties: 
+  - `binary` - the `ArrayBuffer` representation of the file.
+  - `altName` - alternative name of the sequence if it doesn't have one (like file name for example). `string`, can be undefined.
+- `autoPlay` - a `boolean` indicating if the first supplied sequence should start playing. Defaults to `true`.
 
 > [!NOTE]
 > If only one file is supplied, the `loop` will be set to false.
