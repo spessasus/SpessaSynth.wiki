@@ -17,6 +17,8 @@ This is the main module that generates the sound.
 * [Importing](#importing)
 * [Initialization](#initialization)
   * [Effects configuration object](#effects-configuration-object)
+    * [Chorus config](#chorus-config)
+    * [Main effects config](#main-effects-config)
   * [isReady](#isready)
 * [Methods](#methods)
     * [sendMessage](#sendmessage)
@@ -41,6 +43,8 @@ This is the main module that generates the sound.
     * [setInterpolationType](#setinterpolationtype)
     * [addNewChannel](#addnewchannel)
     * [reloadSoundfont](#reloadsoundfont)
+    * [setReverbResponse](#setreverbresponse)
+    * [setChorusConfig](#setchorusconfig)
     * [getSynthesizerSnapshot](#getsynthesizersnapshot)
     * [disableGSNRPparams](#disablegsnrpparams)
     * [debugMessage](#debugmessage)
@@ -110,12 +114,11 @@ Useful
   Defaults to 0.
   Make sure your `OfflineAudioContext`'s length accounts for
     these!
-- effectsConfig - optional, the configuration for audio effects. See below.
+- effectsConfig - optional, the configuration for audio effects. [See below.](#main-effects-config)
 
 ## Effects configuration object
-
-- `chorusEnabled` - `boolean` - indicates if the chorus effect is enabled.
-- `chorusConfig` - `object` - the configuration for chorus. Pass `undefined` to use defaults. Described below.
+### Chorus config
+- `chorusConfig` - `object` - this is the chorus config object:
   - `nodesAmount` - `number` - the amount of delay nodes (for each channel) and the corresponding oscillators.
   - `defaultDelay` - `number` - the initial delay, in seconds.
   - `delayVariation` - `number` - the difference between delays in the delay nodes.
@@ -124,6 +127,10 @@ Useful
   - `oscillatorFrequency` - `number` - the initial delay oscillator frequency, in Hz.
   - `oscillatorFrequencyVariation` - `number` - the difference between frequencies of oscillators, in Hz.
   - `oscillatorGain` - `number` - how much the oscillator will alter the delay in delay nodes, in seconds.
+
+### Main effects config
+- `chorusEnabled` - `boolean` - indicates if the chorus effect is enabled.
+- `chorusConfig` - `ChorusConfig` - the configuration for chorus. Pass `undefined` to use defaults. Described above.
 - `reverbEnabled` - `boolean` - indicates if the reverb effect is enabled.
 - `reverbImpulseResponse` - `AudioBuffer` - the impulse response for the reverb. Pass `undefined` to use defaults.
 
@@ -418,6 +425,22 @@ await synth.reloadSoundFont(soundFontBuffer);
 > This function is asynchronous.
 
 - soundFont - the soundfont to change to, an `ArrayBuffer` instance of the file.
+
+### setReverbResponse
+Sets the new impulse response for the reverb algorhitm.
+
+```js
+synth.setReverbResponse(buffer);
+```
+- buffer - `AudioBuffer` - contains the new impulse response to use.
+
+### setChorusConfig
+Sets and updates the chorus processor with a given config.
+
+```js
+synth.setChorusConfig(config);
+```
+- config - `ChorusConfig` - the new configuration. Format is described [here.](#chorus-config)
 
 ### getSynthesizerSnapshot
 
