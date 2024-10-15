@@ -28,7 +28,7 @@ It also contains support for `.dls` files.
   * [Writing a Trimmed SoundFont](#writing-a-trimmed-soundfont)
     * [trimSoundfont](#trimsoundfont)
   * [SoundFont Internal Structure](#soundfont-internal-structure)
-    * [BasicSoundFont](#basicsoundfont)
+    * [BasicSoundFont structure](#basicsoundfont-structure)
     * [compressionFunction](#compressionfunction)
 <!-- TOC -->
 
@@ -143,13 +143,13 @@ The following describes the internal structure of a SoundFont and includes some 
 > [!WARNING]
 > Internal values not described here, such as `modulatorZoneSize`, should not be tampered with.
 
-### BasicSoundFont
+### BasicSoundFont structure
 - `soundFontInfo` (described above)
 - `deletePreset` (preset: Preset) -> Deletes a given preset.
 - `deleteInstrument` (instrument: Instrument) -> Deletes a given instrument. Cannot delete if it's used.
 - `deleteSample` (sample: Sample) -> Deletes a given sample. Cannot delete if it's used.
 - `instruments` (Instrument[]) -> All instruments.
-- `samples` (Sample[]) -> All samples.
+- `samples` ([Sample](Sample-Class)[]) -> All samples.
 - `presets` ([Preset](Preset-Class)[]) -> All presets. Note: Some methods are omitted. Click the link for the full description of the `Preset` class.
   - `presetName` (string) -> The name of the preset.
   - `program` (number) -> The preset's MIDI program.
@@ -162,8 +162,8 @@ The following describes the internal structure of a SoundFont and includes some 
   - `presetZones` (PresetZone[]) -> All zones of the preset.
     - `keyRange` ({min: number, max: number}) -> Key range of the zone.
     - `velRange` ({min: number, max: number}) -> Velocity range of the zone.
-    - `generators` (Generator[]) -> Generators of the zone.
-    - `modulators` (Modulator[]) -> Modulators of the zone.
+    - `generators` ([Generator](Generator-Class)[]) -> Generators of the zone.
+    - `modulators` ([Modulator](Modulator-Class)[]) -> Modulators of the zone.
     - `isGlobal` (boolean) -> If true, `instrument` is undefined.
     - `instrument` (Instrument) -> The zone's instrument. Undefined if global.
       - `instrumentName` (string) -> The name of the instrument.
@@ -172,8 +172,8 @@ The following describes the internal structure of a SoundFont and includes some 
       - `instrumentZones` (InstrumentZone[]) -> All zones of the instrument.
         - `keyRange` ({min: number, max: number}) -> Key range of the zone.
         - `velRange` ({min: number, max: number}) -> Velocity range of the zone.
-        - `generators` (Generator[]) -> Generators of the zone.
-        - `modulators` (Modulator[]) -> Modulators of the zone.
+        - `generators` ([Generator](Generator-Class)[]) -> Generators of the zone.
+        - `modulators` ([Modulator](Modulator-Class)) -> Modulators of the zone.
         - `isGlobal` (boolean) -> If true, `sample` is undefined.
         - `sample` (Sample) -> The sample of the zone. Undefined if global.
           - See [Sample class](Sample-Class)
@@ -194,7 +194,7 @@ const file = soundFont.write({
 });
 ```
 
-**Why not import it in the code?**
+**Why is it not imported directly within the code?**
 
 Importing it directly into the code would load the entire **1.1MB** encoder file into the synthesizer’s thread (AudioWorkletProcessor), 
 which would be unnecessary if the functionality is not used. 
