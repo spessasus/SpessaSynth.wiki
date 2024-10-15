@@ -58,7 +58,7 @@ const sequencer = new Sequencer(midiBuffers, synth, options);
   - `binary`: the `ArrayBuffer` representation of the file. Can be mixed up.
   - `altName` - alternative name of the sequence if it doesn't have one. Can be undefined.
 - `synth` - the synthetizer to use. An instance of the [`Synthetizer` class](Synthetizer-Class).
-- `options` - an optional `Object` with options for the sequencer. Currently only one:
+- `options` - an optional `Object` with options for the sequencer:
   - `skipToFirstNoteOn` - a `boolean` indicating if the sequencer should skip to the first note on. Defaults to `true`.
   - `autoPlay` - a `boolean` indicating if the first supplied sequence should start playing. Defaults to `true`.
 
@@ -201,7 +201,7 @@ Property used for changing and reading the current playback time.
 #### get
 Returns the current playback time in seconds.
 ```js
-console.log("The sequences is playing for"+sequencer.currentTime+" seconds.");
+console.log("The sequence is currently "+sequencer.currentTime+" seconds in.");
 ```
 #### set
 Sets the current playback time. Calls `stop` and then `play` internally.
