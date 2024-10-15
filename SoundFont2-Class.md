@@ -180,9 +180,28 @@ The following describes the internal structure of a SoundFont and includes some 
 
 ### compressionFunction
 
-Import the function like this:
+spessasynth_lib used to provide this function, but it is rarely used,
+so it now has to be obtained separately.
+
+Either simply copy [this folder](https://github.com/spessasus/SpessaSynth/tree/master/src/website/externals/libvorbis)
+into your project,
+
+Or you can write your own function. It must take the following arguments:
+- audioData: an array of `Float32Array`. Always has length of 1.
+- channelCount: length of audioData (the array, not the `Float32Array`s inside.
+- sampleRate: in Hertz
+- quality: -0.1 is the lowest, 1 is the highest
+
+The function cannot be asynchronous. 
+It should return `Uint8Array` containing the compressed bitstream.
+
+> [!WARNING]
+> Writing your own function is for advanced users only.
+> Using the function linked above is recommended.
+
+Import your function:
 ```js
-import { encodeVorbis } from './spessasynth_lib/utils/encode_vorbis.js';
+import { encodeVorbis } from './libvorbis/encode_vorbis.js'; // adjust the path if necessary
 ```
 
 Then pass it to the write method:
@@ -194,10 +213,8 @@ const file = soundFont.write({
 });
 ```
 
-**Why is it not imported directly within the code?**
+**Why is it not bundled?**
 
-Importing it directly into the code would load the entire **1.1MB** encoder file into the synthesizer’s thread (AudioWorkletProcessor), 
+Importing it into the would increase size by the entire **1.1MB** encoder, 
 which would be unnecessary if the functionality is not used. 
-This approach ensures that the file is only loaded when needed. 
-If your program does not use this functionality, 
-the file will not be loaded by the browser, saving the precious megabytes of data.
+This approach ensures that only software that uses this functionality can rely on this large file.

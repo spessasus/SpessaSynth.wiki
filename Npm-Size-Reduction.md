@@ -2,7 +2,9 @@
 The npm package works slightly differently than the standard install.
 
 ## The problem
-The library contains a vorbis encoder (for writing compressed soundfonts), which weighs **over 1.2MB**.
+The library contains a lot of other functionality than just the synthesizer,
+which probably most people are going to use.
+This is wasted bandwith.
 
 This is a problem, because it will be bundled by default when using bundlers such as webpack.
 
@@ -33,4 +35,4 @@ module.exports = {
 };
 ```
 
-This prevents OggVorbisEncoder from being included when not necessary.
+This prevents unused modules from being included when not necessary.

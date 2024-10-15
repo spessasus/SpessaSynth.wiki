@@ -22,12 +22,17 @@ Downloadable Sounds (DLS), or MIDI-related formats (RMI, MIDI), these examples w
 <!-- TOC -->
 
 ## SF2 To SF3
+
+> [!NOTE]
+> This example uses soundfont3 compression.
+> Make sure you've [read this](SoundFont2-Class#compressionfunction)
+
 ```js
 const sfont = loadSoundFont(input);
 const output = sfont.write({
     compress: true,
     compressionQuality: 0.5, // adjust this to your liking
-    compressionFunction: encodeVorbis
+    compressionFunction: EncodeVorbisFunction // make sure to obtain the function for compression
 });
 ```
 

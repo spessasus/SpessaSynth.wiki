@@ -187,10 +187,11 @@ Below is a simple example for exporting an RMIDI file
 <button id='export'>Export</button>
 ```
 
-```js
-// Remember to import the compression function!
-import { encodeVorbis } from 'spessasynth_lib'
+> [!NOTE]
+> This example uses soundfont3 compression.
+> Make sure you've [read this](SoundFont2-Class#compressionfunction)
 
+```js
 const sfInput = document.getElementById("soundfont_upload");
 const midiInput = document.getElementById("midi_upload");
 document.getElementById("export").onchange = async () => {
@@ -204,7 +205,7 @@ document.getElementById("export").onchange = async () => {
     const soundfontBinary = soundfont.write({
         compress: true, 
         compressionQuality: 0.5,
-        compressionFunction: encodeVorbis
+        compressionFunction: EncodeVorbisFunction // Remember to obtain your compression function
     });
     // get the rmidi
     const rmidiBinary = writeRMIDI(soundfontBinary, midi, soundfont, 0, 'utf-8', {
