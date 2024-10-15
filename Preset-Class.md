@@ -3,7 +3,8 @@ Represents a singe SoundFont2 preset.
 
 ## Methods
 ### getSamplesAndGenerators
-Returns the samples and their generators for the given midiNote.
+Returns the samples and their generators (and modulators) for the given midiNote.
+The name is kept from the time that SpessaSynth did not support modulators.
 ```js
 const samplesAndGenerators = preset.getSampleAndGenerators(midiNote);
 ```
@@ -16,6 +17,7 @@ const samplesAndGenerators = [
     {
         instrumentGenerators: [Generator, /*...*/ Generator], // only the instrument generators, local replace global
         presetGenerators: [Generator, /*...*/ Generator], // only the preset generators, local replace global
+        modulators: [Modulator, /*...*/ Modulator], // summed and replaced modulators, ready to use
         sample: Sample // the sample object
     },
 
@@ -24,6 +26,7 @@ const samplesAndGenerators = [
     {
         instrumentGenerators: [Generator, /*...*/ Generator],
         presetGenerators: [Generator, /*...*/ Generator],
+        modulators: [Modulator, /*...*/ Modulator], // summed and replaced modulators, ready to use
         sample: Sample
     }
 ];
