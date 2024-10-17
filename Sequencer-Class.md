@@ -24,19 +24,23 @@ This is the module that plays the [parsed MIDI files](MIDI-Class) using the [`Sy
     * [addOnSongEndedEvent](#addonsongendedevent)
     * [getMIDI](#getmidi)
   * [Properties](#properties)
-    * [paused](#paused)
-    * [playbackRate](#playbackrate)
-    * [loop](#loop)
-    * [currentTime](#currenttime)
-      * [get](#get)
-      * [set](#set)
-    * [skipToFirstNoteOn](#skiptofirstnoteon)
-    * [midiData](#mididata)
-    * [duration](#duration)
-    * [songIndex](#songindex)
-    * [songsAmount](#songsamount)
-    * [onTextEvent](#ontextevent)
-    * [onError](#onerror)
+    * [Time control](#time-control)
+      * [paused](#paused)
+      * [playbackRate](#playbackrate)
+      * [loop](#loop)
+      * [currentTime](#currenttime)
+        * [get](#get)
+        * [set](#set)
+      * [skipToFirstNoteOn](#skiptofirstnoteon)
+      * [preservePlaybackState](#preserveplaybackstate)
+    * [Song Info](#song-info)
+      * [midiData](#mididata)
+      * [duration](#duration)
+      * [songIndex](#songindex)
+      * [songsAmount](#songsamount)
+    * [Events](#events)
+      * [onTextEvent](#ontextevent)
+      * [onError](#onerror)
 <!-- TOC -->
 
 ## Importing
@@ -61,6 +65,9 @@ const sequencer = new Sequencer(midiBuffers, synth, options);
 - `options` - an optional `Object` with options for the sequencer:
   - `skipToFirstNoteOn` - a `boolean` indicating if the sequencer should skip to the first note on. Defaults to `true`.
   - `autoPlay` - a `boolean` indicating if the first supplied sequence should start playing. Defaults to `true`.
+  - `preservePlaybackState` - a `boolean` indicating if seeking or changing the playback rate will be kept
+  paused instead of resuming. 
+  Defaults to `false`.
 
 > [!TIP]
 > For performance reasons, it is recommended passing the binary data rather than the parsed `MIDI` instance.
@@ -171,7 +178,8 @@ const data = await sequencer.getMIDI();
 > The track data can potentially have hundreds of thousands of messages for complex MIDIs. Use sparingly!
 
 ## Properties
-### paused
+### Time control
+#### paused
 Read-only boolean, indicating that if the sequencer's playback is paused.
 ```js
 if(sequencer.paused)
@@ -184,38 +192,46 @@ else
 }
 ```
 
-### playbackRate
+#### playbackRate
 Indicates how fast the song plays (1 is normal, 0.5 is half speed etc.)
 ```js
 sequencer.playbackRate = 0.5; // the playback speed is half the normal speed
 ```
 
-### loop
+#### loop
 Boolean that controls if the sequencer loops.
 ```js
 sequencer.loop = false; // the playback will stop after reaching the end
 ```
 
-### currentTime
+#### currentTime
 Property used for changing and reading the current playback time.
-#### get
+##### get
 Returns the current playback time in seconds.
 ```js
 console.log("The sequence is currently "+sequencer.currentTime+" seconds in.");
 ```
-#### set
+##### set
 Sets the current playback time. Calls `stop` and then `play` internally.
 ```js
 sequencer.currentTime = 0; // go to the start
 ```
 
-### skipToFirstNoteOn
+#### skipToFirstNoteOn
 A `boolean` indicating if the sequencer should skip to the first note on when the time is set to 0.
 ```js
 sequencer.skipToFirstNoteOn = false; // sequencer will no longer skip
 ```
 
-### midiData
+#### preservePlaybackState
+A `boolean` indicating if seeking or changing the playback rate will be kept
+paused instead of resuming.
+```js
+sequencer.preservePlaybackState = true; // now the song will stay paused when seeking
+```
+
+### Song Info
+#### midiData
 The data of the current sequence. Essentially [`MIDI`](MIDI-Class) except for the `tracks` property (the song data).
 ```js
 console.log(`This song is named "${sequencer.midiData.midiName}"`);
@@ -230,25 +246,26 @@ console.log(`This song is named "${sequencer.midiData.midiName}"`);
 > Make sure to use `addOnSongChangeEvent` instead of waiting or assuming that the data is available instantly.
 > Also keep in mind that The sequencer _preloads_ the samples for the MIDI, which might take a bit!
 
-### duration
+#### duration
 Length of the track in seconds. Equivalent of `Audio.duration`;
 ```js
 console.log(`The track lasts for ${sequencer.duration} seconds!`);
 ```
 
-### songIndex
+#### songIndex
 The current index of the song that's playing
 ```js
 console.log(sequencer.songIndex); // 0
 ```
 
-### songsAmount
+#### songsAmount
 The amount of songs in the queue.
 ```js
 console.log(sequencer.songsAmount); // 3
 ```
 
-### onTextEvent
+### Events
+#### onTextEvent
 A callback function if defined. Will be called on a text event, like lyrics.
 ```js
 sequencer.onTextEvent = (messageData, messageType) => {
@@ -261,7 +278,7 @@ Parameters:
 - messageType - the [Status byte of the meta message](https://www.recordingblogs.com/wiki/midi-meta-messages)
 useful for derermining if the message is lyrics, or something else.
 
-### onError
+#### onError
 A callback function if defined. Will be called on MIDI parsing error.
 ```js
 sequencer.onError = e => {
