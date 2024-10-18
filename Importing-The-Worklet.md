@@ -1,4 +1,9 @@
 # Importing the worklet module
+
+> [!WARNING]
+> Make sure you always update `worklet_processor.min.js`
+> along with the npm package!
+
 ## The problem
 the `addModule` method uses URL _relative to the page URL_, so I (the creator) can't simply just do
 ```js
