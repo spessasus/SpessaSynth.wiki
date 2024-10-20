@@ -35,8 +35,8 @@ Note: When you select one file, the loop is set to ON, when you select multiple 
 > [!CAUTION]
 > If you connect a MIDI device, you need to RESTART YOUR BROWSER for it to show up!
 
-Hover over the labels (e.g. `Selected Channel`) and a tooltip should pop up with a description
-Text that glows when hovered over can be clicked, it's a toggle.
+> [!IMPORTANT]
+> Hover over the labels (for example `Waveform amplifier`) and a tooltip should pop up with a description.
 
 ## Synthesizer Controller
 A simple, but powerful integrated controller.
@@ -51,6 +51,17 @@ To unlock it, open the preset selector again and click the "lock" icon.
 - **You can lock controllers too! Just right click on the text. Note: to unlock it, right click again.**
 - The sliders and buttons at the top control the whole synthesizer.
 
+### Global controller
+- **Volume:** Controlls the synthesizer's volume. Note that values above 100 may sound distorted in loud songs.
+- **Pan:** Controlls the synthesizer's left-right output. 0 is midde, -1 is left, 1 is right.
+- **Transpose:** Shifts the pitch up or down in semitones. Note that the steps are in 0.5 semitones.
+- **MIDI Panic:** Stops all sounds.
+- **System reset:** Unlocks and resets all programs and controllers to their default state.
+Does not apply to transpose and global global controllers.
+- **Black MIDI Mode:** Simplifies note drawing and kills voices earlier. Only recommended for Black MIDIs.
+- **Effects config:** Configures synthesizer's effects. Advavnced users only.
+- **Help:** Links to this page.
+- **Intepolation:** Selects the interpolation type.
 
 ## Keybinds cheat-sheet
 Here are all the keybinds
