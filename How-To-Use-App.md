@@ -42,11 +42,13 @@ Text that glows when hovered over can be clicked, it's a toggle.
 A simple, but powerful integrated controller.
 - Press `S` or click `Synthesizer Controller` in the top left corner to open.
 - A single row is a single channel controller. They are color coded for your convenience.
-- All icons and slider can be hovered on for a more verbose descrption
+- **All icons and slider can be hovered on for a more verbose descrption!**
 - Most sliders (i.e. Volume, pan, etc.) can be modified. Try dragging with the left mouse button!
 - Presets (patches) are selected via the selector on the right. Note that the names vary from soundfont to soundfont.
-- Once you change the preset, it becomes *locked*. It is marked with red text and the song cannot change it. To unlock it, hover over it and click the arrow circle on the right.
-- You can lock controllers too! Just right click on the text. Note: to unlock it, right click again.
+- Once you change the preset, it becomes *locked*.
+It is marked with red text and the song cannot change it. 
+To unlock it, open the preset selector again and click the "lock" icon.
+- **You can lock controllers too! Just right click on the text. Note: to unlock it, right click again.**
 - The sliders and buttons at the top control the whole synthesizer.
 
 
