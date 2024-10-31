@@ -20,18 +20,22 @@
     * [See this demo live](#see-this-demo-live-1)
       * [advanced_demo.html](#advanced_demohtml)
       * [advanced_demo.js](#advanced_demojs)
-  * [Adding visualizations](#adding-visualizations)
+  * [Simple piano](#simple-piano)
     * [See this demo live](#see-this-demo-live-2)
+      * [piano.html](#pianohtml)
+      * [piano.js](#pianojs)
+  * [Adding visualizations](#adding-visualizations)
+    * [See this demo live](#see-this-demo-live-3)
       * [visualizer.html](#visualizerhtml)
       * [visualizer.js](#visualizerjs)
   * [Render audio to file](#render-audio-to-file)
-    * [See this demo live](#see-this-demo-live-3)
+    * [See this demo live](#see-this-demo-live-4)
       * [offline_audio.html](#offline_audiohtml)
       * [offline_audio.js](#offline_audiojs)
 <!-- TOC -->
 
 ## Installation
-To use the program as a library, simply copy the `spessasynth_lib` folder to your desired destination.
+To use the program as a library, copy the `spessasynth_lib` folder to your desired destination.
 
 Or use the npm package
 ```shell
@@ -65,9 +69,9 @@ Make sure to replace `/path/to/worklet/` with one of the paths described [here](
 
 ## Simple MIDI player demo
 ### [See this demo live](https://spessasus.github.io/SpessaSynth/examples/simple_demo.html)
-This demo demonstrates how to quickly set up a synthetizer and a sequencer to play a MIDI file.
+This demo demonstrates how to quickly set up a synthesizer and a sequencer to play a MIDI file.
 
-The demo uses 3 classes:
+The demo uses three classes:
 [`Synthetizer` class](Synthetizer-Class), [`MIDI` class](MIDI-Class) and [`Sequencer` class](Sequencer-Class).
 
 #### simple_demo.html
@@ -82,7 +86,7 @@ The demo uses 3 classes:
 
 #### simple_demo.js
 What the script does:
-1. Imports the necessary variables
+1. Import the necessary variables
 2. `fetch`-es the `soundfont.sf2`
 3. Parses the read file using `SoundFont2`
 4. Initializes an `AudioContext` and adds the worklet
@@ -123,7 +127,7 @@ It's that simple!
 
 ## A more advanced demo
 ### [See this demo live](https://spessasus.github.io/SpessaSynth/examples/advanced_demo.html)
-The code above is very basic, it only allows to upload a midi file.
+The code above is very basic, it only allows uploading a midi file.
 We can add more features such as play/pause and time controls to our player without much effort.
 
 Let's add some control buttons:
@@ -239,6 +243,76 @@ fetch("soundfont.sf2").then(async response => {
 });
 ```
 
+## Simple piano
+### [See this demo live](https://spessasus.github.io/SpessaSynth/examples/piano.html)
+
+This example creates a simple piano to be played with the mouse.
+It also allows uploading a soundfont instead of using a built-in one.
+
+#### piano.html
+We need to add an input for uploading the soundfont and the table for our piano.
+```html
+<h1>SpessaSynth demo: piano</h1>
+<label for='soundfont_input'>Upload the soundfont.</label>
+<input accept='.sf2, .sf3, .dls' id='soundfont_input' type='file'>
+<table>
+    <tr id='piano'>
+    </tr>
+</table>
+<!-- note the type="module" -->
+<script src='piano.js' type='module'></script>
+```
+#### piano.js
+We create a 36-key keyboard and add pointer events to it
+which control the note-on and note-off messages.
+```js
+// import the modules
+import { Synthetizer } from "../src/spessasynth_lib/synthetizer/synthetizer.js";
+import { WORKLET_URL_ABSOLUTE } from "../src/spessasynth_lib/synthetizer/worklet_url.js";
+
+document.getElementById("soundfont_input").onchange = async e =>
+{
+    // check if there's a file uploaded
+    if (!e.target.files[0])
+    {
+        return;
+    }
+    const file = e.target.files[0];
+    const soundFontBuffer = await file.arrayBuffer(); // convert to array buffer,
+    // create the context and add audio worklet
+    const context = new AudioContext();
+    await context.audioWorklet.addModule(new URL("../src/spessasynth_lib/" + WORKLET_URL_ABSOLUTE, import.meta.url));
+    const synth = new Synthetizer(context.destination, soundFontBuffer);     // create the synthesizer
+    
+    // create a 36-key piano
+    const piano = document.getElementById("piano");
+    for (let i = 0; i < 36; i++)
+    {
+        // create the key and add some styles
+        const key = document.createElement("td");
+        key.style.background = "white";
+        key.style.height = "10em";
+        key.style.width = "2em";
+        key.style.margin = "0.2em";
+        piano.appendChild(key);
+        // add mouse events
+        key.onpointerdown = () =>
+        {
+            // key press: play a note
+            synth.noteOn(0, 46 + i, 127);
+            key.style.background = "red";
+        };
+        key.onpointerup = () =>
+        {
+            // key release: stop a note
+            synth.noteOff(0, 46 + i);
+            key.style.background = "white";
+        };
+        key.onpointerleave = key.onpointerup;
+    }
+};
+```
+
 ## Adding visualizations
 ### [See this demo live](https://spessasus.github.io/SpessaSynth/examples/visualizer.html)
 Let's spice up our demo a bit!
@@ -264,7 +338,7 @@ We need to add the canvas and our "keyboard"
 ```
 
 #### visualizer.js
-We use 2 functions of the API to achieve this:
+We use two functions of the API to achieve this:
 ```js
 synth.connectIndividualOutputs(audioNodes);
 ```
@@ -275,7 +349,7 @@ allowing visualizations.
 synth.eventHandler.addEvent("noteon", event => {/*...*/})
 ```
 [Event system](Synthetizer-Class#event-handling) allows us to hook up events 
-(in this case, note on and off to visualize keypresses)
+(in this case, note on and off to visualize key presses)
 
 
 ```js
@@ -339,16 +413,16 @@ fetch("soundfont.sf2").then(async response => {
 
         const canvas = document.getElementById("canvas"); // get canvas
         const drawingContext = canvas.getContext("2d");
-        // create analysers for the channels
+        // create analyzers for the channels
         const analysers = [];
         for (let i = 0; i < 16; i++) {
-            analysers.push(context.createAnalyser()); // create analyser
+            analysers.push(context.createAnalyser()); // create analyzer
         }
 
         // connect them to the synthesizer
         synth.connectIndividualOutputs(analysers);
 
-        // render analysers in a 4x4 grid
+        // render analyzers in a 4x4 grid
         function render()
         {
             // clear the rectangle
@@ -361,7 +435,7 @@ fetch("soundfont.sf2").then(async response => {
                 const x = width * (channelIndex % 4); // channelIndex % 4 gives us 0 to 2 range
                 const y = height * Math.floor(channelIndex / 4) + height / 2;
 
-                // get the data from analyser
+                // get the data from analyzer
                 const waveData = new Float32Array(analyser.frequencyBinCount);
                 analyser.getFloatTimeDomainData(waveData);
                 // set the color
@@ -468,7 +542,7 @@ fetch("soundfont.sf2").then(async response => {
         });
         await context.audioWorklet.addModule(new URL("path/to/spessasynth_lib/" + WORKLET_URL_ABSOLUTE, import.meta.url));
 
-        // here we set the event system to disabled as it's not needed. Also, we need to pass the parsed MIDI here for the synthesizer to start rendering it
+        // Here we set the event system to disabled as it's not needed. Also, we need to pass the parsed MIDI here for the synthesizer to start rendering it
         const synth = new Synthetizer(context.destination, soundFontArrayBuffer, false, {
             parsedMIDI: parsedMidi,
             snapshot: undefined // this is used to copy the data of another synthesizer, so no need to use it here
