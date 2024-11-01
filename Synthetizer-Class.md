@@ -116,6 +116,11 @@ Useful
     these!
 - effectsConfig - optional, the configuration for audio effects. [See below.](#main-effects-config)
 
+> [!CAUTION]
+> Avoid using multiple synthesizer instances.
+> The [SoundFontManager](#the-soundfont-manager) and one instance should be sufficient.
+> See [this comment for more info.](https://github.com/spessasus/SpessaSynth/issues/74#issuecomment-2452600985)
+
 ## Effects configuration object
 ### Chorus config
 - `chorusConfig` - `object` - this is the chorus config object:
