@@ -51,17 +51,18 @@ This is the main module that generates the sound.
 * [Properties](#properties)
     * [eventHandler](#eventhandler)
     * [soundfontManager](#soundfontmanager)
+    * [keyModifierManager](#keymodifiermanager)
     * [voicesAmount](#voicesamount)
     * [voiceCap](#voicecap)
     * [currentTime](#currenttime)
     * [system](#system)
     * [highPerformanceMode](#highperformancemode)
     * [channelProperties](#channelproperties)
-  * [Event handling](#event-handling)
+* [Managers And Modes](#managers-and-modes)
+  * [The Event Handler](#the-event-handler)
     * [Adding event listener](#adding-event-listener)
     * [Removing event listener](#removing-event-listener)
-  * [Event types](#event-types)
-  * [One output mode](#one-output-mode)
+    * [Event types](#event-types)
   * [The Soundfont Manager](#the-soundfont-manager)
     * [Accessing it](#accessing-it)
     * [Accessing the list of soundfonts](#accessing-the-list-of-soundfonts)
@@ -69,6 +70,12 @@ This is the main module that generates the sound.
     * [Removing a Soundfont](#removing-a-soundfont)
     * [Changing the order of Soundfonts](#changing-the-order-of-soundfonts)
     * [Clearing the Soundfonts](#clearing-the-soundfonts)
+  * [Key Modifier Manager](#key-modifier-manager)
+    * [Adding a key modifier](#adding-a-key-modifier)
+    * [Removing a key modifier](#removing-a-key-modifier)
+    * [Clearing all modifiers](#clearing-all-modifiers)
+  * [One output mode](#one-output-mode)
+    * [Example usage](#example-usage)
 <!-- TOC -->
 
 # Importing
@@ -482,11 +489,15 @@ synth.debugMessage();
 
 ### eventHandler
 
-The synthesizer's event handler. Refer to [Event handling](#event-handling) for more.
+The synthesizer's event handler. Refer to [Event handling](#the-event-handler) for more.
 
 ### soundfontManager
 
 The synthesizer's soundfont manager. Refer to [The soundfont manager](#the-soundfont-manager) for more.
+
+### keyModifierManager
+
+The synthesizer's key modifer manager. Refer to [Key modifier manager](#key-modifier-manager) for more.
 
 ### voicesAmount
 
@@ -550,16 +561,18 @@ The current channel properties. An `array` of objects formatted like this:
 console.log(synth.channelProperties[0]); // {voicesAmount: 0, pitchBend: 0, pitchBendRangeSemitones: 2, isMuted: false, isDrum: false }
 ```
 
-## Event handling
+# Managers And Modes
+
+## The Event Handler
 
 The synthesizer supports event handling. For example the `MidiKeyboard` uses handling to visualize keypresses.
 
-Use the property `.eventHandler` to access the system.
+Use the property `synth.eventHandler` to access the system.
 
 ### Adding event listener
 
 ```js
-eventHandler.addEvent(name, id, callback);
+synth.eventHandler.addEvent(name, id, callback);
 ```
 
 - name - the type of the event. refer to the table below.
@@ -574,13 +587,13 @@ The properties depend on the
 ### Removing event listener
 
 ```js
-eventHandler.removeEvent(name, id);
+synth.eventHandler.removeEvent(name, id);
 ```
 
 - name - the type of the event.
 - id - the unique id of the event you wish to remove.
 
-## Event types
+### Event types
 
 | Name                 | Description                                     | Callback Properties                                                                                                                                                                                                 |
 |----------------------|-------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -598,68 +611,6 @@ eventHandler.removeEvent(name, id);
 | `presetlistchange`   | The preset list has been changed/initialized    | The soundfont preset list. As follows: an array of objects: `{presetName: the name of the preset, program: the preset's program number, bank: the preset's bank number}`                                            |
 | `allcontrollerreset` | All controllers have been reset (and programs!) | None. Note: if there were any locked controllers, they will be restored via `controllerchange` event after. For example `allcontrollersreset` will be called and then `controllerchange` for the locked controller. |
 | `soundfonterror`     | The loaded soundfont was invalid                | The error message from the `SoundFont2` class                                                                                                                                                                       |
-
-## One output mode
-
-This is a special synth mode, which causes the synth to have one output (instead of 18), but 32 channels.
-
-Every midi channel has 2 audio channels. So it looks like this
-
-- MIDI channel 0:
--
-  - audio output 0
--
-  - audio output 1
-- MIDI channel 1:
--
-  - audio output 2
--
-  - audio output 3
-- MIDI channel 2:
--
-  - audio output 4
--
-  - audio output 5
-
-etc.
-
-This allows for many things, such as exporting files of individual channels.
-Example:
-
-```js
-const midi = YOUR_MIDI_HERE;
-const soundfont = YOUR_SOUNDFONT_HERE;
-const sampleRate = 44100;
-const offline = new OfflineAudioContext({
-    numberOfChannels: 32,
-    length: sampleRate * midi.duration,
-    sampleRate: sampleRate
-});
-const synth = new Synthetizer(
-    offline.destination,
-    soundfont,
-    false, // disable event system for faster rendering
-    {
-        parsedMIDI: midi,
-        oneOutput: true
-    }
-);
-// render
-const renderedData = await offline.startRendering();
-for (let i = 0; i < 16; i++)
-{
-    const audioOut = audioBufferToWav(buf, false, i * 2);
-    // do whatever you want with the channel buffer
-    console.log('Rendered channel', i, 'data:', audioOut);
-}
-```
-
-> [!IMPORTANT]
-> Chorus and reverb are **disabled** when the one output mode is on.
-
-> [!CAUTION]
-> The OfflineAudioContext **must** be initialized with 32 channels! Otherwise there will be an error!
-
 ## The Soundfont Manager
 
 The soundfont manager allows for handling multiple soundfonts.
@@ -745,3 +696,104 @@ await synth.soundfontManager.reloadManager(soundfontBuffer);
 
 > [!IMPORTANT]
 > This function is asynchronous.
+
+## Key Modifier Manager
+
+This powerful tool allows to modify each key on each channel to your needs.
+
+Currently it supports overriding:
+- the velocity of that note
+- the preset used on that note
+
+### Adding a key modifier
+
+This function modifies a single key.
+
+```js
+synth.keyModifierManager.addModifier(channel, midiNote, options);
+```
+
+- channel - the MIDI channel to use. Usually ranges from 0 to 15, but it depends on the channel count.
+- midiNote - the MIDI note to modify. Ranges from 0 to 127.
+- options - the note's modifiers. An `Object`:
+  - velocity - `number` - optional. Forces this key on this channel to be the given velocity. Unchanged if undefined.
+  - patch - `Object` - optional. Forces this key on this channel to play with the given patch.
+    - program - `number` - the program number of the desired patch.
+    - bank - `number` - the bank number of the desired patch.
+    - Note that both `program` and `bank` must be provided if the `patch` option is used.
+
+### Removing a key modifier
+
+Clears the modifier from a note, making it behave normally.
+
+```js
+synth.keyModifierManager.deleteModifier(channel, midiNote)
+```
+
+- channel - the MIDI channel to use. Usually ranges from 0 to 15, but it depends on the channel count.
+- midiNote - the MIDI note to modify. Ranges from 0 to 127.
+
+### Clearing all modifiers
+
+Clears ALL modifiers in this synthesizer instance.
+
+```js
+synth.keyModifierManager.clearModifiers();
+```
+
+## One output mode
+
+This is a special synth mode, which causes the synth to have one output (instead of 18), but 32 channels.
+
+Every midi channel has 2 audio channels. So it looks like this:
+
+- MIDI channel 0:
+  - audio output 0
+  - audio output 1
+- MIDI channel 1:
+  - audio output 2
+  - audio output 3
+- MIDI channel 2:
+  - audio output 4
+  - audio output 5
+
+etc.
+
+This allows for many things, such as exporting files of individual channels.
+
+### Example usage
+
+```js
+const midi = YOUR_MIDI_HERE;
+const soundfont = YOUR_SOUNDFONT_HERE;
+const sampleRate = 44100;
+const offline = new OfflineAudioContext({
+    numberOfChannels: 32,
+    length: sampleRate * midi.duration,
+    sampleRate: sampleRate
+});
+const synth = new Synthetizer(
+    offline.destination,
+    soundfont,
+    false, // disable event system for faster rendering
+    {
+        parsedMIDI: midi,
+        oneOutput: true
+    }
+);
+// render
+const renderedData = await offline.startRendering();
+for (let i = 0; i < 16; i++)
+{
+    const audioOut = audioBufferToWav(buf, false, i * 2);
+    // do whatever you need with the channel buffer
+    console.log('Rendered channel', i, 'data:', audioOut);
+}
+```
+
+> [!IMPORTANT]
+> Chorus and reverb are **disabled** when the one output mode is on.
+
+> [!CAUTION]
+> The OfflineAudioContext **must** be initialized with 32 channels!
+> Otherwise there will be an error!

@@ -348,7 +348,7 @@ allowing visualizations.
 ```js
 synth.eventHandler.addEvent("noteon", event => {/*...*/})
 ```
-[Event system](Synthetizer-Class#event-handling) allows us to hook up events 
+[Event system](Synthetizer-Class#the-event-handler) allows us to hook up events 
 (in this case, note on and off to visualize key presses)
 
 
