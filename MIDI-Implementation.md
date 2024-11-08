@@ -22,7 +22,8 @@ This describes what messages SpessaSynth can receive.
 
 ## Supported MIDI Messages
 
-Note: ⚠️NON-STANDARD!⚠️ means that this is an additional modulator that is not specified in the SF2 specification.
+> [!NOTE]
+> ⚠️NON-STANDARD!⚠️ means that this is an additional modulator that is not specified in the SF2 specification.
 
 | Message           | Supported? | Notes                                                                          |
 |-------------------|------------|--------------------------------------------------------------------------------|
