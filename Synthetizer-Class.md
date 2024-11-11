@@ -20,6 +20,7 @@ This is the main module that generates the sound.
     * [Chorus config](#chorus-config)
     * [Main effects config](#main-effects-config)
   * [isReady](#isready)
+* [Destruction](#destruction)
 * [Methods](#methods)
     * [sendMessage](#sendmessage)
   * [Channel related](#channel-related)
@@ -165,6 +166,17 @@ await synth.isReady;
 
 > [!TIP]
 > It is recommended (but not always required) to wait for this promise.
+
+# Destruction
+Use the `.destroy()` method.
+
+```js
+synth.destroy();
+```
+
+> [!CAUTION]
+> Remember, you **MUST** call this method after you're done with the synthesizer!
+> Otherwise it will keep processing and the performance will greatly suffer.
 
 # Methods
 
@@ -608,7 +620,7 @@ synth.eventHandler.removeEvent(name, id);
 | `noteon`             | Key has been pressed                            | midiNote: number - the note that was pressed,<br/> channel: number - the channel that the note was played on,<br/>  velocty: the velocity of the note                                                               |
 | `pitchwheel`         | Pitch wheel has been altered                    | channel: number - the the channel that was pitch bent,<br/> MSB: number - Most Significant byte of the message,<br/> LSB: number - least significant byte of the message                                            |
 | `controllerchange`   | Controller has been changed                     | channel: number - the channel that CC was changed on, <br/> controllerNumber: number - the number of the MIDI controller list.<br/> controllerValue: number - the new value of the controller                       |
-| `programchange`      | Program has been changed                        | channel: number - the channel that had its program changed<br/> program: number - the new MIDI program number<br/> bank: number - the new bank number of the preset                                                                                          |
+| `programchange`      | Program has been changed                        | channel: number - the channel that had its program changed<br/> program: number - the new MIDI program number<br/> bank: number - the new bank number of the preset                                                 |
 | `channelpressure`    | Channel's pressure has been changed             | channel: number - the channel affected<br/> pressure: number - the new pressure                                                                                                                                     |
 | `polypressure`       | Note's pressure has been changed                | midiNote: number - the note that was affected<br/>channel: number - the channel affected<br/> pressure: number - the new pressure                                                                                   |
 | `drumchange`         | Channel's drum mode was changed                 | channel: number - the channel, <br/> isDrumChannel: boolean - if the channel is now a drum channel or not                                                                                                           |
