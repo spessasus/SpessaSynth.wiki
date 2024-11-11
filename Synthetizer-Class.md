@@ -49,6 +49,7 @@ This is the main module that generates the sound.
       * [setEffectsGain](#seteffectsgain)
     * [getSynthesizerSnapshot](#getsynthesizersnapshot)
     * [disableGSNRPparams](#disablegsnrpparams)
+    * [connectIndividualOutputs](#connectindividualoutputs)
     * [debugMessage](#debugmessage)
 * [Properties](#properties)
     * [eventHandler](#eventhandler)
@@ -495,6 +496,17 @@ Such as vibrato or drum key tuning.
 ```js
 synth.disableGSNRPparams();
 ```
+
+### connectIndividualOutputs
+
+Connects individual channel outputs to given target nodes.
+
+```js
+synth.connectIndividualOutputs(audioNodes);
+```
+
+- audioNodes - `audioNode[]` - an array of exactly 16 `AudioNodes` to connect each channel to.
+First node connects to the first channel and so on.
 
 ### debugMessage
 
