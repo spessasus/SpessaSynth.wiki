@@ -45,6 +45,7 @@ This is the main module that generates the sound.
     * [reloadSoundfont](#reloadsoundfont)
     * [setReverbResponse](#setreverbresponse)
     * [setChorusConfig](#setchorusconfig)
+      * [setEffectsGain](#seteffectsgain)
     * [getSynthesizerSnapshot](#getsynthesizersnapshot)
     * [disableGSNRPparams](#disablegsnrpparams)
     * [debugMessage](#debugmessage)
@@ -178,13 +179,11 @@ await synth.isReady;
 Sends a raw MIDI message to the synthesizer. Calls noteOn, noteOff, etc. internally.
 
 ```js
-synth.sendMessage(message);
+synth.sendMessage(message, channelOffset = 0);
 ```
 
 - message - an array of bytes (numbers from 0 to 255). The MIDI message to process.
-
-> [!NOTE]
-> This only allows sending messages to the first 16 channels.
+- channelOffset, optional - adds to the channel number of the message. Defaults to 0.
 
 ## Channel related
 
@@ -451,6 +450,16 @@ Sets and updates the chorus processor with a given config.
 synth.setChorusConfig(config);
 ```
 - config - `ChorusConfig` - the new configuration. Format is described [here.](#chorus-config)
+
+#### setEffectsGain
+Sets the gain value of the built-in effects or disables them.
+
+```js
+synth.setEffectsGain(reverbGain, chorusGain);
+```
+- reverbGain - `number` - the gain value of the reverb effect. Ranges from 0 to 1. Set to 0 to disable.
+- chorusGain - `number` - the gain value of the chorus effect. Ranges from 0 to 1. Set to 0 to disable.
+
 
 ### getSynthesizerSnapshot
 
