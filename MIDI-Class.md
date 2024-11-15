@@ -194,6 +194,8 @@ MIDIticksToSeconds(ticks, midi);
 - ticks - `number` - the time in MIDI ticks.
 - midi - `MIDI` - the MIDI sequence to calculate the time with.
 
+The returned value is the time in seconds from the start of the MIDI to the given tick. 
+
 ### writeMIDIFile
 Renders the sequence as a .mid file. [More info](Writing-MIDI-Files)
 
