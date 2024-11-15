@@ -32,7 +32,7 @@ This is the module responsible for parsing MIDI files into objects readable by [
       * [RMIDInfo](#rmidinfo)
     * [tracks](#tracks)
   * [Functions](#functions)
-    * [MIDIticksTosecond](#miditickstosecond)
+    * [MIDIticksToSeconds](#miditickstoseconds)
     * [writeMIDIFile](#writemidifile)
   * [How the file is stored](#how-the-file-is-stored)
     * [Extracting info from midi.tracks](#extracting-info-from-miditracks)
@@ -184,7 +184,15 @@ An `Object` representing the INFO chunk of an RMID file. [See this for more info
 The actual MIDI sequence data. Described below.
 
 ## Functions
-### MIDIticksTosecond
+### MIDIticksTosSecondz
+Calculates time in seconds given the MIDI ticks.
+
+```js
+MIDIticksToSeconds(ticks, midi);
+```
+
+- ticks - `number` - the time in MIDI ticks.
+- midi - `MIDI` - the MIDI sequence to calculate the time with.
 
 ### writeMIDIFile
 Renders the sequence as a .mid file. [More info](Writing-MIDI-Files)
