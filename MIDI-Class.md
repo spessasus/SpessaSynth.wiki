@@ -184,7 +184,7 @@ An `Object` representing the INFO chunk of an RMID file. [See this for more info
 The actual MIDI sequence data. Described below.
 
 ## Functions
-### MIDIticksTosSeconds
+### MIDIticksToSeconds
 Calculates time in seconds given the MIDI ticks.
 
 ```js
