@@ -21,6 +21,7 @@ It also contains support for `.dls` files.
     * [getPreset](#getpreset)
     * [getPresetByName](#getpresetbyname)
     * [write](#write)
+    * [writeDLS](#writedls)
     * [mergeSoundfonts](#mergesoundfonts)
   * [Properties](#properties)
     * [presets](#presets)
@@ -86,6 +87,18 @@ const binary = soundFont.write(options);
 
 > [!WARNING]
 > This method is memory and CPU intensive with large SoundFonts, especially if compression is enabled.
+
+### writeDLS
+Writes out a DLS Level 2 sound bank. The return value is an `Uint8Array` - the binary of the file.
+
+> [!CAUTION]
+> This method is experimental and may produce corrupted files.
+> [See this for more info.](DLS-Conversion-Problem)
+
+> [!WARNING]
+> This method is memory and CPU intensive with large SoundFonts, especially if compression is enabled.
+
+
 
 ### mergeSoundfonts
 Merges multiple SoundFonts, adding (not replacing) presets on top of the previous ones, and returns a new SoundFont.
