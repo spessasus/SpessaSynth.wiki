@@ -19,13 +19,8 @@ Also there's simply lack of documentation or software to test with. The only one
 - SonivoxEAS
 - Awave Studio
 
-libinstpatch (fluidsynth & Swami) rejects SpessaSynth's files with `Invalid RIFF chunk id`. why? I have no idea!
-SynthFont Viena crashes.
-SonivoxEAS works fine with small soundfonts.
-Awave Studio works fine.
-
-So effectively the only way I was testing my soundfonts, was just running
+I was testing my soundfonts with my own program, like this:
 sf2 -> DLS -> sf2
-in SpessaSynth to see if it works, and it seems to.
+then opening them in Polyphone.
 
 I hope that this solution is good enough for such an obscure functionality.
