@@ -15,6 +15,7 @@ Downloadable Sounds (DLS), or MIDI-related formats (RMI, MIDI), these examples w
   * [Table of contents](#table-of-contents)
   * [SF2 To SF3](#sf2-to-sf3)
   * [DLS to SF2](#dls-to-sf2)
+  * [SF2 To DLS(#sf2-to-dls)
   * [RMI To MIDI](#rmi-to-midi)
   * [RMI To SF2/SF3](#rmi-to-sf2sf3)
   * [SF2/DLS + MIDI To RMI](#sf2dls--midi-to-rmi)
@@ -40,6 +41,13 @@ const output = sfont.write({
 ```js
 const sfont = loadSoundFont(input);
 const output = sfont.write();
+```
+
+## SF2 To DLS
+Make sure to read about [the DLS conversion problem](DLS-Conversion-Problem)
+```js
+const sfont = loadSoundFont(input);
+const output= sfont.writeDLS();
 ```
 
 ## RMI To MIDI
