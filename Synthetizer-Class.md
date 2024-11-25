@@ -65,6 +65,7 @@ This is the main module that generates the sound.
   * [The Event Handler](#the-event-handler)
     * [Adding event listener](#adding-event-listener)
     * [Removing event listener](#removing-event-listener)
+    * [Delaying the event system](#delaying-the-event-system)
     * [Event types](#event-types)
   * [The Soundfont Manager](#the-soundfont-manager)
     * [Accessing it](#accessing-it)
@@ -624,6 +625,16 @@ synth.eventHandler.removeEvent(name, id);
 
 - name - the type of the event.
 - id - the unique id of the event you wish to remove.
+
+### Delaying the event system
+If you need to delay the events (for example to sync up with something)
+you can use the `timeDelay` property.
+
+```js
+synth.eventHandler.timeDelay = 5;
+```
+
+The delay time is specified in seconds. Set to 0 to disable (instant callback). Defaults to 0.
 
 ### Event types
 
