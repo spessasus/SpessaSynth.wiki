@@ -76,6 +76,7 @@ This is the main module that generates the sound.
   * [Key Modifier Manager](#key-modifier-manager)
     * [Adding a key modifier](#adding-a-key-modifier)
     * [Removing a key modifier](#removing-a-key-modifier)
+    * [Retrieving a key modifier](#retrieving-a-key-modifier)
     * [Clearing all modifiers](#clearing-all-modifiers)
   * [One output mode](#one-output-mode)
     * [Example usage](#example-usage)
@@ -763,6 +764,19 @@ synth.keyModifierManager.deleteModifier(channel, midiNote)
 
 - channel - the MIDI channel to use. Usually ranges from 0 to 15, but it depends on the channel count.
 - midiNote - the MIDI note to modify. Ranges from 0 to 127.
+
+### Retrieving a key modifier
+
+Gets the key modifier for a given key on a given channel. Returns `undefined` if there's none.
+
+```js
+synth.keyModifierManager.getModifier(channel, midiNote)
+```
+
+- channel - the MIDI channel to use. Usually ranges from 0 to 15, but it depends on the channel count.
+- midiNote - the MIDI note to modify. Ranges from 0 to 127.
+
+The returned value is a `KeyModifier` object.
 
 ### Clearing all modifiers
 
