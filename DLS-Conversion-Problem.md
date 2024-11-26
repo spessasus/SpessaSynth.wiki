@@ -19,6 +19,8 @@ Also there's simply lack of documentation or software to test with. The only one
 - SonivoxEAS
 - Awave Studio
 
+As of 3.23.6 I am happy to report that all of these are able to load Spessasynth's DLS files.
+
 I was testing my soundfonts with my own program, like this:
 sf2 -> DLS -> sf2
 then opening them in Polyphone.
