@@ -18,6 +18,7 @@ Also there's simply lack of documentation or software to test with. The only one
 - SynthFont Viena
 - SonivoxEAS
 - Awave Studio
+- Nullsoft MIDI player (Winamp). This seems to use Microsoft's official DLS synth, but it doesn't sound correct sometimes and envelope times aren't correct. I need to investigate.
 
 As of 3.23.6 I am happy to report that all of these are able to load Spessasynth's DLS files.
 
