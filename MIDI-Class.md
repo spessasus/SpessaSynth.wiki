@@ -14,6 +14,8 @@ This is the module responsible for parsing MIDI files into objects readable by [
     * [tracksAmount](#tracksamount)
     * [timeDivision](#timedivision)
     * [midiName](#midiname)
+    * [fileName](#filename)
+    * [midiNameUsesFileName](#midinameusesfilename)
     * [rawMidiName](#rawmidiname)
     * [copyright](#copyright)
     * [tempoChanges](#tempochanges)
@@ -76,6 +78,12 @@ console.log(`This sequence is named "${parsedMIDI.midiName}"`);
 
 > [!TIP]
 > This property uses basic decoding. If the name is encoded in a different encoding, like shift_jis, it might be better to use rawMidiName.
+
+### fileName
+The name of the MIDI file if provided during the initialization.
+
+### midiNameUsesFileName
+A `boolean` indicating if the MIDI name is the same as file name, therefore there's no need to decode it.
 
 ### rawMidiName
 The sequence's name, as a raw `Uint8Array`. Useful for handling unusual encodings.
