@@ -28,6 +28,7 @@ It also contains support for `.dls` files.
     * [soundFontInfo](#soundfontinfo)
   * [Writing a Trimmed SoundFont](#writing-a-trimmed-soundfont)
     * [trimSoundfont](#trimsoundfont)
+    * [getDummySoundfontFile](#getdummysoundfontfile)
   * [SoundFont Internal Structure](#soundfont-internal-structure)
     * [BasicSoundFont structure](#basicsoundfont-structure)
     * [compressionFunction](#compressionfunction)
@@ -143,6 +144,20 @@ trimSoundfont(soundfont, midi);
 ```
 - `soundfont` - `SoundFont2` - The SoundFont to trim.
 - `midi` - `MIDI` - The MIDI file for which to trim the SoundFont.
+
+
+### getDummySoundfontFile
+Creates a dummy soundfont with a single saw wave preset.
+Useful when a synthesizer initialization is needed but the proper soundfont isn't ready yet.
+
+```js
+const sfBinary = BasicSoundFont.getDummySoundfontFile();
+```
+
+- the returned value is an `ArrayBuffer` - the binary represenation of a soundfont file.
+
+> [!NOTE]
+> This method is *static*
 
 ## SoundFont Internal Structure
 
