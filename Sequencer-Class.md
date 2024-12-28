@@ -268,15 +268,17 @@ console.log(sequencer.songsAmount); // 3
 #### onTextEvent
 A callback function if defined. Will be called on a text event, like lyrics.
 ```js
-sequencer.onTextEvent = (messageData, messageType) => {
+sequencer.onTextEvent = (messageData, messageType, lyricsIndex) => {
     const text = new TextDecoder("utf-8").decode(messageData.buffer);
     console.log("Text event:", text)
 }
 ```
 Parameters:
 - messageData - `Uint8Array`, the message's data (excluding the statusByte).
-- messageType - the [Status byte of the meta message](https://www.recordingblogs.com/wiki/midi-meta-messages)
+- messageType - the [Status byte of the meta message](https://www.recordingblogs.com/wiki/midi-meta-messages) 
 useful for derermining if the message is lyrics, or something else.
+- lyricsIndex - `number`, the index of the lyrics in the song (`midiData.lyrics` array).
+If the event is not lyrics, it will be -1.
 
 #### onError
 A callback function if defined. Will be called on MIDI parsing error.
