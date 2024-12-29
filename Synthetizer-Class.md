@@ -638,22 +638,8 @@ The delay time is specified in seconds. Set to 0 to disable (instant callback). 
 
 ### Event types
 
-| Name                 | Description                                     | Callback Properties                                                                                                                                                                                                 |
-|----------------------|-------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `noteoff`            | Key has been released                           | midiNote: number - the note that was released,<br/> channel: number - the channel number which got the note released                                                                                                |
-| `noteon`             | Key has been pressed                            | midiNote: number - the note that was pressed,<br/> channel: number - the channel that the note was played on,<br/>  velocty: the velocity of the note                                                               |
-| `pitchwheel`         | Pitch wheel has been altered                    | channel: number - the the channel that was pitch bent,<br/> MSB: number - Most Significant byte of the message,<br/> LSB: number - least significant byte of the message                                            |
-| `controllerchange`   | Controller has been changed                     | channel: number - the channel that CC was changed on, <br/> controllerNumber: number - the number of the MIDI controller list.<br/> controllerValue: number - the new value of the controller                       |
-| `programchange`      | Program has been changed                        | channel: number - the channel that had its program changed<br/> program: number - the new MIDI program number<br/> bank: number - the new bank number of the preset                                                 |
-| `channelpressure`    | Channel's pressure has been changed             | channel: number - the channel affected<br/> pressure: number - the new pressure                                                                                                                                     |
-| `polypressure`       | Note's pressure has been changed                | midiNote: number - the note that was affected<br/>channel: number - the channel affected<br/> pressure: number - the new pressure                                                                                   |
-| `drumchange`         | Channel's drum mode was changed                 | channel: number - the channel, <br/> isDrumChannel: boolean - if the channel is now a drum channel or not                                                                                                           |
-| `stopall`            | All voices were stopped                         | None                                                                                                                                                                                                                |
-| `newchannel`         | A new channel was added to the synth            | None                                                                                                                                                                                                                |
-| `mutechannel`        | A channel has been muted/unmuted                | channel: number - the channel that was altered <br/> isMuted: boolean - if the channel is muted or unmuted                                                                                                          |
-| `presetlistchange`   | The preset list has been changed/initialized    | The soundfont preset list. As follows: an array of objects: `{presetName: the name of the preset, program: the preset's program number, bank: the preset's bank number}`                                            |
-| `allcontrollerreset` | All controllers have been reset (and programs!) | None. Note: if there were any locked controllers, they will be restored via `controllerchange` event after. For example `allcontrollersreset` will be called and then `controllerchange` for the locked controller. |
-| `soundfonterror`     | The loaded soundfont was invalid                | The error message from the `SoundFont2` class                                                                                                                                                                       |
+See [this table](Synth-Event-Types) for the list of supported events.
+
 ## The Soundfont Manager
 
 The soundfont manager allows for handling multiple soundfonts.

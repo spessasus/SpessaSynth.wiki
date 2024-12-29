@@ -92,7 +92,7 @@ console.log(new TextDecoder("shift-jis").decode(parsedMIDI.rawMidiName)); // ダ
 ```
 
 ### copyright
-The decoded copyright and description of the file. Also includes the Sound Canvas display messages.
+The decoded copyright and description of the file.
 Individual messages are separated with a newline. Note: this not only includes the copyright events, but also others.
 Treat this like "additional information" about the file.
 ```js
