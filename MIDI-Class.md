@@ -169,6 +169,15 @@ console.log(parsedMIDI.keyRange); // {min: 0, max: 127}
 The detected lyrics, stored as binary text data, as MIDIs can use different encodings.
 Stored as an array of `Uint8Array`s, each is a single lyrics event.
 
+> [!NOTE]
+> SpessaSynth also supports `.kar` files which use `text` for lyrics.
+> They will be included here too,
+> Though they will be sanitized the slashes (they are replaced with newlines).
+
+### lyricsTicks
+The ticks of the lyrics events. Used for syncing the lyrics with the MIDI. The same length as `lyrics`.
+An array of `number`s.
+
 ### RMID Related
 
 > [!TIP]
