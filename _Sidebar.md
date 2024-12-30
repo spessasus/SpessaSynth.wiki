@@ -3,6 +3,7 @@
 # spessasynth_lib Documentation
 ### [Basic usage](Usage-As-Library)
 ### [Synthetizer](Synthetizer-Class)
+- [Event types](Synth-Event-Types)
 ### [Importing the worklet](Importing-The-Worklet)
 ### [Sequencer](Sequencer-Class)
 ### [SoundFont parser](SoundFont2-Class)
