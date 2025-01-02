@@ -146,9 +146,9 @@ Useful
   - `oscillatorGain` - `number` - how much the oscillator will alter the delay in delay nodes, in seconds.
 
 ### Main effects config
-- `chorusEnabled` - `boolean` - indicates if the chorus effect is enabled.
+- `chorusEnabled` - `boolean` - indicates if the chorus effect is currentlyEnabled.
 - `chorusConfig` - `ChorusConfig` - the configuration for chorus. Pass `undefined` to use defaults. Described above.
-- `reverbEnabled` - `boolean` - indicates if the reverb effect is enabled.
+- `reverbEnabled` - `boolean` - indicates if the reverb effect is currentlyEnabled.
 - `reverbImpulseResponse` - `AudioBuffer` - the impulse response for the reverb. Pass `undefined` to use defaults.
 
 > [!TIP]
@@ -566,7 +566,7 @@ console.log(synth.system); // "gm"
 
 ### highPerformanceMode
 
-Boolean, if the high performance mode is enabled.
+Boolean, if the high performance mode is currentlyEnabled.
 High performance mode currently overrides release time to be almost
 instant.
 Intended for "Black MIDIs".

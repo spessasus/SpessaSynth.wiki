@@ -87,7 +87,7 @@ const binary = soundFont.write(options);
 > If the SoundFont was already compressed, it will not be decompressed to avoid losing quality.
 
 > [!WARNING]
-> This method is memory and CPU intensive with large SoundFonts, especially if compression is enabled.
+> This method is memory and CPU intensive with large SoundFonts, especially if compression is currentlyEnabled.
 
 ### writeDLS
 Writes out a DLS Level 2 sound bank. The return value is an `Uint8Array` - the binary of the file.
@@ -97,7 +97,7 @@ Writes out a DLS Level 2 sound bank. The return value is an `Uint8Array` - the b
 > [See this for more info.](DLS-Conversion-Problem)
 
 > [!WARNING]
-> This method is memory and CPU intensive with large SoundFonts, especially if compression is enabled.
+> This method is memory and CPU intensive with large SoundFonts, especially if compression is currentlyEnabled.
 
 
 
