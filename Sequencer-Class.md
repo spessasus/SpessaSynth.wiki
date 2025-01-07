@@ -21,6 +21,7 @@ This is the module that plays the [parsed MIDI files](MIDI-Class) using the [`Sy
     * [connectMidiOutput](#connectmidioutput)
     * [addOnSongChangeEvent](#addonsongchangeevent)
     * [addOnTimeChangeEvent](#addontimechangeevent)
+    * [addOnTempoChangeEvent](#addontempochangeevent)
     * [addOnSongEndedEvent](#addonsongendedevent)
     * [getMIDI](#getmidi)
   * [Properties](#properties)
@@ -31,6 +32,7 @@ This is the module that plays the [parsed MIDI files](MIDI-Class) using the [`Sy
       * [currentTime](#currenttime)
         * [get](#get)
         * [set](#set)
+      * [currentTempo](#currenttempo)
       * [skipToFirstNoteOn](#skiptofirstnoteon)
       * [preservePlaybackState](#preserveplaybackstate)
     * [Song Info](#song-info)
@@ -79,7 +81,7 @@ const sequencer = new Sequencer(midiBuffers, synth, options);
 
 ## Methods
 ### loadNewSongList
-Loads a new song list.
+Load a new song list.
 ```js
 sequencer.loadNewSongList(midiBuffers, autoPlay = true);
 ```
@@ -92,38 +94,38 @@ sequencer.loadNewSongList(midiBuffers, autoPlay = true);
 > If only one file is supplied, the `loop` will be set to false.
 
 ### play
-Starts playing the sequence. If the sequence was paused, it won't change any controllers, but if it wasn't (ex. the time was changed) then it will go through all the controller changes from the start before playing. **This function does NOT modify the current playback time!**
+Start playing the sequence. If the sequence was paused, it won't change any controllers, but if it wasn't (ex. the time was changed) then it will go through all the controller changes from the start before playing. **This function does NOT modify the current playback time!**
 ```js
 sequencer.play(resetTime);
 ```
 - resetTime - boolean, if set to `true` then the playback will start from 0. Defaults to `false`;
 
 ### pause
-Pauses the playback of the sequence.
+Pause the playback of the sequence.
 ```js
 sequencer.pause();
 ```
 
 ### stop
-Stops the playback of the sequence. Currently only used internally by the `pause` function.
+Stop the playback of the sequence. Currently only used internally by the `pause` function.
 ```js
 sequencer.stop();
 ```
 
 ### nextSong
-Plays the next song in the list.
+Play the next song in the list.
 ```js
 sequencer.nextSong();
 ```
 
 ### previousSong
-Plays the previous song in the list.
+Play the previous song in the list.
 ```js
 sequencer.previousSong();
 ```
 
 ### connectMidiOutput
-Connects a given MIDI output port and plays the sequence to it.
+Connect a given MIDI output port and plays the sequence to it.
 ```js
 sequencer.connectMidiOutput(output);
 ```
@@ -135,7 +137,7 @@ sequencer.connectMidiOutput(output);
 > You can also use [MIDIDeviceHandler](Web-MIDI-API)
 
 ### addOnSongChangeEvent
-Hooks up a given callback function to the song change event.
+Hook up a given callback function to the song change event.
 ```js
 sequencer.addOnSongChangeEvent(callback, id);
 ```
@@ -147,15 +149,23 @@ sequencer.addOnSongChangeEvent(callback, id);
 > which is the actual song data. 
 
 ### addOnTimeChangeEvent
-Hooks up a given callback function to the time change event.
+Hook up a given callback function to the time change event.
 ```js
 sequencer.addOnTimeChangeEvent(callback, id);
 ```
 - callback - the function that gets called back, takes a `number` (the new time, in seconds).
 - id - `string`, unique identifier for the callback. Can be anything as long as it's unique.
 
+### addOnTempoChangeEvent
+Hook up a given callback function to the tempo change event.
+```js
+sequencer.addOnTempoChangeEvent(callback, id);
+```
+- callback - the function that gets called back, takes a `number` (the new tempo, in beats per minute).
+- id - `string`, unique identifier for the callback. Can be anything as long as it's unique.
+
 ### addOnSongEndedEvent
-Hooks up a given callback function to the song end.
+Hook up a given callback function to the song end.
 ```js
 sequencer.addOnSongEndedEvent(callback, id);
 ```
@@ -212,10 +222,19 @@ Returns the current playback time in seconds.
 console.log("The sequence is currently "+sequencer.currentTime+" seconds in.");
 ```
 ##### set
-Sets the current playback time. Calls `stop` and then `play` internally.
+Set the current playback time. Calls `stop` and then `play` internally.
 ```js
 sequencer.currentTime = 0; // go to the start
 ```
+
+#### currentTempo
+The current tempo of the sequence, in BPM.
+```js
+console.log("Current tempo: "+sequencer.currentTempo+" BPM.");
+```
+
+> [!TIP]
+> Tempo changes can be monitored via [tempo change event](#addontempochangeevent)
 
 #### skipToFirstNoteOn
 A `boolean` indicating if the sequencer should skip to the first note on when the time is set to 0.

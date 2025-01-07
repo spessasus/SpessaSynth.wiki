@@ -11,7 +11,7 @@ This describes what messages SpessaSynth can receive.
     * [Default controller values](#default-controller-values)
   * [Parameter Numbers](#parameter-numbers)
     * [Supported Registered Parameters](#supported-registered-parameters)
-    * [Supported Non Registered Parameters](#supported-non-registered-parameters)
+    * [Supported Non-Registered Parameters](#supported-non-registered-parameters)
   * [System Exlusives](#system-exlusives)
     * [Supported System Exclusives](#supported-system-exclusives)
     * [Supported Bank systems](#supported-bank-systems)
@@ -105,7 +105,7 @@ Below are all the controller values which are not zero when the controllers are 
 ## Parameter Numbers
 ### Supported Registered Parameters
 
-Below is the list of currently implemented Registered-Parameters.
+Below is the list of currently implemented Registered Parameters.
 
 | RPN MSB | RPN LSB | Name                       | Explanation                                                                                                                                                                                                                                                    | Default                      |
 |---------|---------|----------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------|
@@ -115,9 +115,10 @@ Below is the list of currently implemented Registered-Parameters.
 | 0       | 5       | Channel Modulation Depth   | The channel's modulation (vibrato) depth. Note that this doesn't set the cents directly, but rather scales the soundfont modulator value (for example if set to twice the MIDI default value, the modulator controlling vibrato depth will be multiplied by 2) | default sf2 depth (50 cents) |
 | 127     | 127     | Reset parameters           | Resets all parameters                                                                                                                                                                                                                                          | N.A.                         |
 
-### Supported Non Registered Parameters
+### Supported Non-Registered Parameters
 
-Below is the list of currently implemented Non-Registered-Parameters. Note that all these are NON-STandard.
+Below is the list of currently implemented Non-Registered Parameters.
+ Note that all these are non-standard GM.
 **These only apply for GS**
 
 | NRPN MSB | NRPN LSB   | Name              | Explanation                                                                                | Default             |
