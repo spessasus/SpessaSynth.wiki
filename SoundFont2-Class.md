@@ -74,7 +74,7 @@ const preset = soundFont.getPresetByName(presetName);
 - `presetName` - The name of the preset as a string. If not found, the first preset will be returned.
 
 ### write
-Writes out an SF2 or SF3 file. The return value is an `Uint8Array` - the binary of the file.
+Write out an SF2 or SF3 file. The return value is an `Uint8Array` - the binary of the file.
 ```js
 const binary = soundFont.write(options);
 ```
@@ -97,7 +97,7 @@ Writes out a DLS Level 2 sound bank. The return value is an `Uint8Array` - the b
 > [See this for more info.](DLS-Conversion-Problem)
 
 > [!WARNING]
-> This method is memory and CPU intensive with large SoundFonts, especially if compression is enabled.
+> This method is memory and CPU intensive with large SoundFonts.
 
 
 
@@ -132,7 +132,8 @@ const infoData = {
 Check out [this website](https://mrtenz.github.io/soundfont2/getting-started/soundfont2-structure.html#info-chunk) for more information.
 
 > [!IMPORTANT]
-> `ifil` and `iver` are stored as strings like this: `major.minor`. For example major 2 minor 1 will be `2.1`
+> `ifil` and `iver` are stored as strings like this: `major.minor`.
+> For example, major 2 minor 1 will be `2.1`
 
 ## Writing a Trimmed SoundFont
 
@@ -147,7 +148,7 @@ trimSoundfont(soundfont, midi);
 
 
 ### getDummySoundfontFile
-Creates a dummy soundfont with a single saw wave preset.
+Creates a fake soundfont with a single saw wave preset.
 Useful when a synthesizer initialization is needed but the proper soundfont isn't ready yet.
 
 ```js
@@ -174,8 +175,8 @@ The following describes the internal structure of a SoundFont and includes some 
 ### BasicSoundFont structure
 - `soundFontInfo` (described above)
 - `deletePreset` (preset: Preset) -> Deletes a given preset.
-- `deleteInstrument` (instrument: Instrument) -> Deletes a given instrument. Cannot delete if it's used.
-- `deleteSample` (sample: Sample) -> Deletes a given sample. Cannot delete if it's used.
+- `deleteInstrument` (instrument: Instrument) -> Deletes a given instrument. Cannot delete it if it's used.
+- `deleteSample` (sample: Sample) -> Deletes a given sample. Cannot delete it if it's used.
 - `instruments` (Instrument[]) -> All instruments.
 - `samples` ([Sample](Sample-Class)[]) -> All samples.
 - `presets` ([Preset](Preset-Class)[]) -> All presets. Note: Some methods are omitted. Click the link for the full description of the `Preset` class.
@@ -211,21 +212,26 @@ The following describes the internal structure of a SoundFont and includes some 
 spessasynth_lib used to provide this function, but it is rarely used,
 so it now has to be obtained separately.
 
-Either simply copy [this folder](https://github.com/spessasus/SpessaSynth/tree/master/src/website/externals/libvorbis)
+Either copy [this folder](https://github.com/spessasus/SpessaSynth/tree/master/src/website/externals/libvorbis)
 into your project,
-
-Or you can write your own function. It must take the following arguments:
+or you can write your own function.
+It must take the following arguments:
 - audioData: an array of `Float32Array`. Always has length of 1.
 - channelCount: length of audioData (the array, not the `Float32Array`s inside.
 - sampleRate: in Hertz
 - quality: -0.1 is the lowest, 1 is the highest
 
-The function cannot be asynchronous. 
+The function can’t be asynchronous. 
 It should return `Uint8Array` containing the compressed bitstream.
 
 > [!WARNING]
 > Writing your own function is for advanced users only.
 > Using the function linked above is recommended.
+
+> [!NOTE]
+> Note that using a custom function allows for using *any* type of compression for the SF3 soundfont.
+> This is allowed by the [RFC describing SF3 spec](https://github.com/FluidSynth/fluidsynth/wiki/SoundFont3Format)
+>, but SpessaSynth can only read Ogg Vorbis compression.
 
 Import your function:
 ```js
@@ -243,6 +249,6 @@ const file = soundFont.write({
 
 **Why is it not bundled?**
 
-Importing it into the would increase size by the entire **1.1MB** encoder, 
+Importing it into the package would increase the size with the entire **1.1MB** encoder, 
 which would be unnecessary if the functionality is not used. 
 This approach ensures that only software that uses this functionality can rely on this large file.

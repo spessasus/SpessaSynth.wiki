@@ -111,7 +111,7 @@ const synth = new Synthetizer(
 );
 ```
 
-- targetNode - the AudioNode the synth should play to. Usually AudioContext.destination.
+- targetNode - the AudioNode the synth should play to. Usually it is the `AudioContext.destination` property.
 - soundFontBuffer - the `ArrayBuffer` to your soundFont.
 - enableEventSystem - `boolean`, disables the event system.
 Useful
@@ -123,10 +123,10 @@ Useful
     If specified, synth will copy this configuration.
   - oneOutput: a `boolean` - indicates the [One output mode](#one-output-mode)
   - loopCount: the number of loops to play.
-  Defaults to 0.
+  It defaults to 0.
   Make sure your `OfflineAudioContext`'s length accounts for
     these!
-- effectsConfig - optional, the configuration for audio effects. [See below.](#main-effects-config)
+- effectsConfig → optional, the configuration for audio effects. [See below.](#main-effects-config)
 
 > [!CAUTION]
 > Avoid using multiple synthesizer instances.
@@ -136,7 +136,7 @@ Useful
 ## Effects configuration object
 ### Chorus config
 - `chorusConfig` - `object` - this is the chorus config object:
-  - `nodesAmount` - `number` - the amount of delay nodes (for each channel) and the corresponding oscillators.
+  - `nodesAmount` - `number` - the number of delay nodes (for each channel) and the corresponding oscillators.
   - `defaultDelay` - `number` - the initial delay, in seconds.
   - `delayVariation` - `number` - the difference between delays in the delay nodes.
   - `stereoDifference` - `number` - the difference of delays between two channels (added to the left channel and
@@ -191,58 +191,57 @@ synth.destroy();
 
 ### sendMessage
 
-Sends a raw MIDI message to the synthesizer. Calls noteOn, noteOff, etc. internally.
+Send a raw MIDI message to the synthesizer. Calls noteOn, noteOff, etc. internally.
 
 ```js
 synth.sendMessage(message, channelOffset = 0);
 ```
 
 - message - an array of bytes (numbers from 0 to 255). The MIDI message to process.
-- channelOffset, optional - adds to the channel number of the message. Defaults to 0.
+- channelOffset, optional - adds to the channel number of the message. It defaults to 0.
 
 ## Channel related
 
 ### noteOn
 
-Plays the given note.
+Play the given note.
 
 ```js
 synth.noteOn(channel, midiNote, velocity, enableDebugging);
 ```
 
-- channel - the MIDI channel to use. Usually ranges from 0 to 15, but it depends on the channel count.
+- channel - the MIDI channel to use. It usually ranges from 0 to 15, but it depends on the channel count.
 - midiNote - the note to play. Ranges from 0 to 127.
 - velocity - controls how loud the note is.
-127 is normal loudness and 1 is the quietest.
 Note that velocity of 0 has
   the same effect as using `noteOff`.
-  Ranges from 0 to 127.
+  Ranges from 0 to 127, where 127 is the loudest and 1 is the quietest.
 - enableDebugging - boolean, used only for debugging.
 When `true`, the console will print out tables of the soundfont
   generator data used to play the note.
 
 ### noteOff
 
-Stops the given note.
+Stop the given note.
 
 ```js
 synth.noteOff(channel, midiNote);
 ```
 
-- channel - the MIDI channel to use. Usually ranges from 0 to 15, but it depends on the channel count.
+- channel - the MIDI channel to use. It Usually ranges from 0 to 15, but it depends on the channel count.
 - midiNote - the note to play. Ranges from 0 to 127.
 
 **Note that when `highPerformanceMode` is set to true, the note will always have a release time of 50ms.**
 
 ### programChange
 
-Changes the preset for the given channel.
+Change the preset for the given channel.
 
 ```js
 synth.programChange(channel, programNumber);
 ```
 
-- channel - the MIDI channel to change. Usually ranges from 0 to 15, but it depends on the channel count.
+- channel - the MIDI channel to change. It usually ranges from 0 to 15, but it depends on the channel count.
 - programNumber - the MIDI program number to use.
 Ranges from 0 to 127.
 To use other banks, go
@@ -250,13 +249,13 @@ To use other banks, go
 
 ### pitchWheel
 
-Changes the channel's pitch, including the currently playing notes.
+Change the channel's pitch, including the currently playing notes.
 
 ```js
 synth.pitchWheel(channel, MSB, LSB);
 ```
 
-- channel - the MIDI channel to use. Usually ranges from 0 to 15, but it depends on the channel count.
+- channel - the MIDI channel to use. It usually ranges from 0 to 15, but it depends on the channel count.
 - MSB and LSB. 7-bit numbers that form a 14-bit pitch bend value.
 
 > [!TIP]
@@ -264,18 +263,18 @@ synth.pitchWheel(channel, MSB, LSB);
 
 ### setPitchBendRange
 
-Changes the channel's pitch bend range, in semitones. Uses Registered Parameter Number internally.
+Change the channel's pitch bend range in semitones. It uses Registered Parameter Number internally.
 
 ```js
 synth.setPitchBendRange(channel, pitchBendRangeSemitones);
 ```
 
-- channel - the MIDI channel to use. Usually ranges from 0 to 15, but it depends on the channel count.
+- channel - the MIDI channel to use. It usually ranges from 0 to 15, but it depends on the channel count.
 - pitchBendRangeSemitones - the pitch bend range, in full semitones.
 
 ### systemExclusive
 
-Handles a MIDI System Exclusive message.
+Handle a MIDI System Exclusive message.
 
 ```js
 synth.systemExclusive(messageData);
@@ -288,13 +287,13 @@ synth.systemExclusive(messageData);
 
 ### controllerChange
 
-Sets a given MIDI controller to a given value.
+Set a given MIDI controller to a given value.
 
 ```js
 synth.controllerChange(channel, controllerNumber, controllerValue);
 ```
 
-- channel - the MIDI channel to use. Usually ranges from 0 to 15, but it depends on the channel count.
+- channel - the MIDI channel to use. It usually ranges from 0 to 15, but it depends on the channel count.
 - controllerNumber - the MIDI CC number of the controller to change.
 Refer
   to [this table](MIDI-Implementation#default-supported-controllers) for the list of controllers supported by default.
@@ -305,7 +304,7 @@ Refer
 
 ### resetControllers
 
-Resets all controllers to their default values. (for every channel)
+Reset all controllers to their default values. (for every channel)
 
 ```js
 synth.resetControllers();
@@ -313,13 +312,13 @@ synth.resetControllers();
 
 ### lockController
 
-Causes the given midi channel to ignore controller messages for the given controller number.
+Cause the given midi channel to ignore controller messages for the given controller number.
 
 ```js
 synth.lockController(channel, controllerNumber, isLocked);
 ```
 
-- channel - the channel to lock. Usually ranges from 0 to 15, but it depends on the channel count.
+- channel - the channel to lock. It usually ranges from 0 to 15, but it depends on the channel count.
 - controllerNumber - the MIDI CC to lock. Ranges from 0 to 146. See the tip below to see why.
 - isLocked - boolean, if true then locked, if false then unlocked.
 
@@ -329,56 +328,56 @@ synth.lockController(channel, controllerNumber, isLocked);
 
 ### channelPressure
 
-Applies pressure to the given channel. Usually this controls the vibrato amount.
+Apply pressure to the given channel. It usually controls the vibrato amount.
 
 ```js
 synth.channelPressure(channel, pressure);
 ```
 
-- channel - the channel to use. Usually ranges from 0 to 15, but it depends on the channel count.
+- channel - the channel to use. It usually ranges from 0 to 15, but it depends on the channel count.
 - pressure - the pressure to apply. Ranges from 0 to 127.
 
 ### polyPressure
 
-Applies pressure to the given note on a given channel. Usually this controls the vibrato amount.
+Apply pressure to the given note on a given channel. It usually controls the vibrato amount.
 
 ```js
 synth.polyPressure(channel, midiNote, pressure);
 ```
 
-- channel - the channel to use. Usually ranges from 0 to 15, but it depends on the channel count.
+- channel - the channel to use. It usually ranges from 0 to 15, but it depends on the channel count.
 - midiNote - the note to apply pressure to. Ranges from 0 to 127.
 - pressure - the pressure to apply. Ranges from 0 to 127.
 
 ### muteChannel
 
-Mutes or unmutes a given channel.
+Mute or unmute a given channel.
 
 ```js
 synth.muteChannel(channel, isMuted);
 ```
 
 - channel - number - the channel to mute/unmute.
-Usually Usually ranges from 0 to 15, but it depends on the channel
+It usually ranges from 0 to 15, but it depends on the channel
   count.
 - isMuted - boolean - if the channel should be muted. boolean.
 
 ### velocityOverride
 
-Forces all the notes in a given channel to have the specified velocity.
+Force all the notes in a given channel to have the specified velocity.
 
 ```js
 synth.velocityOverride(channel, velocity);
 ```
 
-- channel - number - the channel to use. Usually Usually ranges from 0 to 15, but it depends on the channel count.
+- channel - number - the channel to use. It usually ranges from 0 to 15, but it depends on the channel count.
 - velocity - number - the velocity to use. 0 disables the override.
 
 ## Global
 
 ### stopAll
 
-Stops all notes. Equivalent of MIDI "panic".
+Stop all notes. Equivalent of MIDI "panic."
 
 ```js
 synth.stopAll();
@@ -386,20 +385,20 @@ synth.stopAll();
 
 ### transpose
 
-Transposes the synth up or down in semitones. Floating point values can be used for more precise tuning.
+Transpose the synth up or down in semitones. Floating point values can be used for more precise tuning.
 
 ```js
 synth.transpose(semitones);
 ```
 
-- semitones - number - the amount of semitones to transpose the synth by.
-Can be positive or negative or zero.
+- semitones - number - the number of semitones to transpose the synth by.
+It can be positive or negative or zero.
 Zero
   resets the pitch.
 
 ### setMainVolume
 
-Sets the synth's main volume.
+Set the synth's main volume.
 
 ```js
 synth.setMainVolume(volume);
@@ -412,21 +411,21 @@ synth.setMainVolume(volume);
 
 ### setInterpolationType
 
-Sets the synth's interpolation method.
+Set the synth's interpolation method.
 
 ```js
 synth.setInterpolationType(type);
 ```
 
-- type - number - the interpolation type. Currently defined types:
+- type - number - the interpolation type. Currently, defined types:
 
 - 0 - linear interpolation. This was previously the default
-- 1 - no interpolation (nearest neighbor). Useful for songs like chiptunes.
-- 2 - cubic (4th) order interpolation. Default.
+- 1 - no interpolation (the nearest neighbor). Useful for songs like chiptunes.
+- 2 - cubic (fourth) order interpolation. Default.
 
 ### addNewChannel
 
-Adds a new channel. Invokes a `newchannel` event.
+Add a new channel. Invokes a `newchannel` event.
 
 ```js
 synth.addNewChannel();
@@ -439,7 +438,7 @@ synth.addNewChannel();
 > It may be removed without further notice.
 > Use [soundfontManager](#the-soundfont-manager) instead.
 
-Changes the soundfont of a Synthesizer's instance.
+Change the soundfont of a Synthesizer's instance.
 
 ```js
 await synth.reloadSoundFont(soundFontBuffer);
@@ -451,7 +450,7 @@ await synth.reloadSoundFont(soundFontBuffer);
 - soundFont - the soundfont to change to, an `ArrayBuffer` instance of the file.
 
 ### setReverbResponse
-Sets the new impulse response for the reverb algorhitm.
+Set the new impulse response for the reverb algorhitm.
 
 ```js
 synth.setReverbResponse(buffer);
@@ -459,7 +458,7 @@ synth.setReverbResponse(buffer);
 - buffer - `AudioBuffer` - contains the new impulse response to use.
 
 ### setChorusConfig
-Sets and updates the chorus processor with a given config.
+Set and update the chorus processor with a given config.
 
 ```js
 synth.setChorusConfig(config);
@@ -467,7 +466,7 @@ synth.setChorusConfig(config);
 - config - `ChorusConfig` - the new configuration. Format is described [here.](#chorus-config)
 
 #### setEffectsGain
-Sets the gain value of the built-in effects or disables them.
+Set the gain value of the built-in effects or disable them.
 
 ```js
 synth.setEffectsGain(reverbGain, chorusGain);
@@ -478,7 +477,7 @@ synth.setEffectsGain(reverbGain, chorusGain);
 
 ### getSynthesizerSnapshot
 
-gets a current snapshot of the Worklet synthesizer.
+Get a current snapshot of the Worklet synthesizer.
 > [!IMPORTANT]
 > This function is asynchronous.
 
@@ -486,7 +485,7 @@ gets a current snapshot of the Worklet synthesizer.
 const snapshot = await synth.getSynthesizerSnapshot();
 ```
 
-the returned value is
+The returned value is
 formatted [like this](https://github.com/spessasus/SpessaSynth/blob/master/src/spessasynth_lib/synthetizer/worklet_system/worklet_methods/snapshot.js#L3).
 It is essentially an object of the entire synthesizer instance from the audioWorklet side.
 
@@ -508,11 +507,11 @@ synth.connectIndividualOutputs(audioNodes);
 ```
 
 - audioNodes - `audioNode[]` - an array of exactly 16 `AudioNodes` to connect each channel to.
-First node connects to the first channel and so on.
+The first node connects to the first channel and so on.
 
 ### debugMessage
 
-Prints out the synth class instance, both from the main thread and the AudioWorklet thread.
+Print out the synth class instance, both from the main thread and the AudioWorklet thread.
 
 ```js
 synth.debugMessage();
@@ -542,7 +541,9 @@ console.log(`This synthetizer is currently playing ${synth.voicesAmount} notes!`
 
 ### voiceCap
 
-The maximum allowed voices at once. If new voices are added, the voices considered unimportand are killed. Defaults to 450.
+The maximum allowed voices at once.
+ If new voices are added, the voices considered unimportand are killed.
+ Default is 350.
 
 ```js
 synth.voiceCap = 100; // max 100 voices at once
@@ -558,7 +559,7 @@ console.log(`The current AudioContext's time is ${synth.currentTime}!`); // exam
 
 ### system
 
-Indicates the current system the synth is in. Currently, there are: GM, GM2, GS, XG. Defaults to GS
+Indicates the current system the synth is in. Currently, there are: GM, GM2, GS, XG. Default is GS
 
 ```js
 console.log(synth.system); // "gm"
@@ -569,7 +570,7 @@ console.log(synth.system); // "gm"
 Boolean, if the high performance mode is enabled.
 High performance mode currently overrides release time to be almost
 instant.
-Intended for "Black MIDIs".
+Intended for "Black MIDIs."
 
 ```js
 synth.highPerformanceMode = true; // we can now play black MIDIs! >:)
@@ -598,7 +599,7 @@ console.log(synth.channelProperties[0]); // {voicesAmount: 0, pitchBend: 0, pitc
 
 ## The Event Handler
 
-The synthesizer supports event handling. For example the `MidiKeyboard` uses handling to visualize keypresses.
+The synthesizer supports event handling. For example, the `MidiKeyboard` uses handling to visualize keypresses.
 
 Use the property `synth.eventHandler` to access the system.
 
@@ -611,7 +612,7 @@ synth.eventHandler.addEvent(name, id, callback);
 - name - the type of the event. refer to the table below.
 - id - unique id for the event listener. Can be anything, as long as it's unique.
 - callback.
-a fuction that gets called on the event.
+a function that gets called on the event.
 Callback takes an `object` argument.
 The properties depend on the
   event type.
@@ -627,14 +628,14 @@ synth.eventHandler.removeEvent(name, id);
 - id - the unique id of the event you wish to remove.
 
 ### Delaying the event system
-If you need to delay the events (for example to sync up with something)
+If you need to delay the events (for example, to sync up with something),
 you can use the `timeDelay` property.
 
 ```js
 synth.eventHandler.timeDelay = 5;
 ```
 
-The delay time is specified in seconds. Set to 0 to disable (instant callback). Defaults to 0.
+The delay time is specified in seconds. Set to 0 to disable (instant callback). Default is 0.
 
 ### Event types
 
@@ -666,7 +667,7 @@ Which is a list of objects defined as follows:
 - bankOffset - `number` - the bank offset for the soundfont.
 
 The list is ordered from the most important soundfont to the least
-(e.g. first soundfont is used as a base and other soundfonts get added on top (not override))
+(e.g., first soundfont is used as a base and other soundfonts get added on top (not override))
 
 > [!IMPORTANT]
 > When first creating the synthesizer,
@@ -675,8 +676,8 @@ The list is ordered from the most important soundfont to the least
 The behavior is defined as follows:
 
 - The program looks for the first soundfont that has the requested program:bank combo and uses it.
-- If not found, program looks for the first soundfont that has the requested program number and uses it.
-- If not found, program uses the first preset of the first soundfont.
+- If not found, the program looks for the first soundfont that has the requested program number and uses it.
+- If not found, the program uses the first preset of the first soundfont.
 
 ### Adding a new Soundfont
 
@@ -728,9 +729,9 @@ await synth.soundfontManager.reloadManager(soundfontBuffer);
 
 ## Key Modifier Manager
 
-This powerful tool allows to modify each key on each channel to your needs.
+This powerful tool allows modifying each key on each channel to your needs.
 
-Currently it supports overriding:
+Currently, it supports overriding:
 - the velocity of that note
 - the preset used on that note
 
@@ -742,7 +743,7 @@ This function modifies a single key.
 synth.keyModifierManager.addModifier(channel, midiNote, options);
 ```
 
-- channel - the MIDI channel to use. Usually ranges from 0 to 15, but it depends on the channel count.
+- channel - the MIDI channel to use. It usually ranges from 0 to 15, but it depends on the channel count.
 - midiNote - the MIDI note to modify. Ranges from 0 to 127.
 - options - the note's modifiers. An `Object`:
   - velocity - `number` - optional. Forces this key on this channel to be the given velocity. Unchanged if undefined.
@@ -759,18 +760,18 @@ Clears the modifier from a note, making it behave normally.
 synth.keyModifierManager.deleteModifier(channel, midiNote)
 ```
 
-- channel - the MIDI channel to use. Usually ranges from 0 to 15, but it depends on the channel count.
+- channel - the MIDI channel to use. It usually ranges from 0 to 15, but it depends on the channel count.
 - midiNote - the MIDI note to modify. Ranges from 0 to 127.
 
 ### Retrieving a key modifier
 
-Gets the key modifier for a given key on a given channel. Returns `undefined` if there's none.
+Get the key modifier for a given key on a given channel. Returns `undefined` if there's none.
 
 ```js
 synth.keyModifierManager.getModifier(channel, midiNote)
 ```
 
-- channel - the MIDI channel to use. Usually ranges from 0 to 15, but it depends on the channel count.
+- channel - the MIDI channel to use. It usually ranges from 0 to 15, but it depends on the channel count.
 - midiNote - the MIDI note to modify. Ranges from 0 to 127.
 
 The returned value is a `KeyModifier` object.
@@ -787,7 +788,7 @@ synth.keyModifierManager.clearModifiers();
 
 This is a special synth mode, which causes the synth to have one output (instead of 18), but 32 channels.
 
-Every midi channel has 2 audio channels. So it looks like this:
+Every midi channel has two audio channels. So it looks like this:
 
 - MIDI channel 0:
   - audio output 0
