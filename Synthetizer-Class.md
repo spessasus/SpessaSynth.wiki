@@ -18,7 +18,7 @@ This is the main module that generates the sound.
 * [Initialization](#initialization)
   * [Effects configuration object](#effects-configuration-object)
     * [Chorus config](#chorus-config)
-    * [Main effects config](#main-effects-config)
+    * [Synth config](#synth-config)
   * [isReady](#isready)
 * [Destruction](#destruction)
 * [Methods](#methods)
@@ -107,7 +107,7 @@ const synth = new Synthetizer(
     soundFontBuffer,
     enableEventSystem(optional),
     startRenderingData(optional),
-    effectsConfig(optional)
+    synthConfig(optional)
 );
 ```
 
@@ -126,7 +126,7 @@ Useful
   It defaults to 0.
   Make sure your `OfflineAudioContext`'s length accounts for
     these!
-- effectsConfig → optional, the configuration for audio effects. [See below.](#main-effects-config)
+- synthConfig → optional, the configuration for audio effects. [See below.](#synth-config)
 
 > [!CAUTION]
 > Avoid using multiple synthesizer instances.
@@ -145,11 +145,19 @@ Useful
   - `oscillatorFrequencyVariation` - `number` - the difference between frequencies of oscillators, in Hz.
   - `oscillatorGain` - `number` - how much the oscillator will alter the delay in delay nodes, in seconds.
 
-### Main effects config
+### Synth config
 - `chorusEnabled` - `boolean` - indicates if the chorus effect is enabled.
 - `chorusConfig` - `ChorusConfig` - the configuration for chorus. Pass `undefined` to use defaults. Described above.
 - `reverbEnabled` - `boolean` - indicates if the reverb effect is enabled.
 - `reverbImpulseResponse` - `AudioBuffer` - the impulse response for the reverb. Pass `undefined` to use defaults.
+- `audioNodeCreators` - custom functiosn for creating Web Audio API wrapper nodes, such as `standardized-audio-context`.
+  - `worklet` - a function that takes three arguments, the exact same as regular `AudioWorkletNode` constructor:
+  context, processor's name and worklet processor options.
+  It should return the initialized `AudioWorkletNode` object.
+  - Example with regular Web Audio API constructor:
+```js
+worklet: (ctx, name, options) => new AudioWorkletNode(ctx, name, options);
+```
 
 > [!TIP]
 > Pass `undefined` to `chorusConfig` or `reverbImpulseResponse` to use the defaults.
