@@ -21,6 +21,7 @@ This is the module that plays the [parsed MIDI files](MIDI-Class) using the [`Sy
     * [connectMidiOutput](#connectmidioutput)
     * [addOnSongChangeEvent](#addonsongchangeevent)
     * [addOnTimeChangeEvent](#addontimechangeevent)
+    * [addOnMetaMessageEvent](#addonmetamessageevent)
     * [addOnTempoChangeEvent](#addontempochangeevent)
     * [addOnSongEndedEvent](#addonsongendedevent)
     * [getMIDI](#getmidi)
@@ -29,6 +30,7 @@ This is the module that plays the [parsed MIDI files](MIDI-Class) using the [`Sy
       * [paused](#paused)
       * [playbackRate](#playbackrate)
       * [loop](#loop)
+      * [loopsRemaining](#loopsremaining)
       * [currentTime](#currenttime)
         * [get](#get)
         * [set](#set)
@@ -156,6 +158,18 @@ sequencer.addOnTimeChangeEvent(callback, id);
 - callback - the function that gets called back, takes a `number` (the new time, in seconds).
 - id - `string`, unique identifier for the callback. Can be anything as long as it's unique.
 
+### addOnMetaMessageEvent
+Hook up a given callback function to *any* MIDI meta event that occurs.
+```js
+sequencer.addOnMetaEvent(callback, id);
+```
+
+- callback - the function that gets called back, 
+ takes a `[number, Uint8Array]`
+ ([MIDI Meta Message Status Byte](https://www.recordingblogs.com/wiki/midi-meta-messages) and the message's binary data,
+ respectively.)
+- id - `string`, unique identifier for the callback. Can be anything as long as it's unique.
+
 ### addOnTempoChangeEvent
 Hook up a given callback function to the tempo change event.
 ```js
@@ -212,6 +226,15 @@ sequencer.playbackRate = 0.5; // the playback speed is half the normal speed
 Boolean that controls if the sequencer loops.
 ```js
 sequencer.loop = false; // the playback will stop after reaching the end
+```
+
+#### loopsRemaining
+The number of loops remaining until the loop is disabled.
+ A value of `-1` means infinite looping.
+ It will automatically decrease by one every loop.
+ Defaults to `-1`.
+```js
+sequencer.loopsRemaining = 2; // the sequencer will loop two times and then the loop will turn off
 ```
 
 #### currentTime
