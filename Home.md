@@ -16,7 +16,7 @@ This is the place where I try my best to explain the program.
 - [Converting between formats](Converting-Between-Formats) - How to convert between various file formats.
 
 ## Extras
-### [Official SF2 RMIDI specification](https://github.com/spessasus/sf2-rmidi-specification)
+### [SF2 RMIDI Extension Specification](https://github.com/spessasus/sf2-rmidi-specification)
 ### [SpessaSynth's MIDI Implementation](MIDI-Implementation)
 ### [Multi-Port files explained](About-Multi-Port)
 

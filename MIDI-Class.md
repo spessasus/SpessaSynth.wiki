@@ -176,7 +176,7 @@ Stored as an array of `Uint8Array`s, each is a single lyrics event.
 ### RMID Related
 
 > [!TIP]
-> See [Official SF2 RMIDI Specification](https://github.com/spessasus/sf2-rmidi-specification#readme) for more info.
+> See [SF2 RMIDI Extension Specification](https://github.com/spessasus/sf2-rmidi-specification#readme) for more info.
 
 #### embeddedSoundFont
 An `ArrayBuffer` representation of the embedded soundfont in an RMID file. If no soundfont or not RMID, undefined.
