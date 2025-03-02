@@ -37,7 +37,7 @@ This is the module responsible for parsing MIDI files into objects readable by [
     * [MIDIticksToSeconds](#miditickstoseconds)
     * [writeMIDIFile](#writemidifile)
   * [How the file is stored](#how-the-file-is-stored)
-    * [Extracting info from midi.tracks](#extracting-info-from-miditracks)
+    * [Extracting info from the "tracks" property](#extracting-info-from-the-tracks-property)
 <!-- TOC -->
 
 ## Importing
@@ -59,7 +59,7 @@ const parsedMIDI = new MIDI(arrayBuffer);
 
 ## Properties
 ### tracksAmount
-The amount of tracks in the file.
+The number of tracks in the file.
 ```js
 console.log(`this file has ${parsedMIDI.tracksAmount}`);
 ```
@@ -100,7 +100,8 @@ console.log(`Midi file description: ${parsedMIDI.copyright}`);
 ```
 
 ### tempoChanges
-Ordered from last to first, all the tempo changes in the file. Will always contain at least 1 tempo (the default 120BPM).
+Ordered from last to first, all the tempo changes in the file. 
+It will always contain at least one tempo change (the default 120BPM at zero ticks).
 ```js
 [
    {
@@ -111,6 +112,7 @@ Ordered from last to first, all the tempo changes in the file. Will always conta
    /*...*/
 
    {
+       // the default tempo change
        tempo: 120,
        ticks: 0
    }
@@ -120,7 +122,7 @@ Ordered from last to first, all the tempo changes in the file. Will always conta
 ### loop
 The points of the loop detected in the MIDI file in ticks. 
 If there's nothing detected, the loop will start from the first note on event and end will be the last note off.
-Current looping detection is: CC 2/4, 116/117 and "start", "loopStart" and "loopEnd" markers.
+Current looping detection is: CC 2/4, 116/117 and "start," "loopStart" and "loopEnd" markers.
 ```js
 console.log(parsedMIDI.loop); // {start: 1294, end: 49573}
 ```
@@ -132,7 +134,7 @@ console.log(parsedMIDI.format); // 1
 ```
 
 ### firstNoteOn
-The tick number of the first noteOn event in the sequence. Can be used to skip the initial silence.
+The tick number of the first noteOn event in the sequence. It can be used to skip the initial silence.
 ```js
 console.log(parsedMIDI.firstNoteOn); // 1294
 ```
@@ -207,14 +209,14 @@ MIDIticksToSeconds(ticks, midi);
 The returned value is the time in seconds from the start of the MIDI to the given tick. 
 
 ### writeMIDIFile
-Renders the sequence as a .mid file. [More info](Writing-MIDI-Files)
+Renders the sequence as a .mid-file. [More info](Writing-MIDI-Files)
 
 ```js
 writeMIDIFile(midi);
 ```
 - midi - the `MIDI` instance to export.
 
-The returned value is an `Uint8Array` - a binary representation of the .mid file.
+The returned value is an `Uint8Array` - a binary representation of the .mid-file.
 
 ## How the file is stored
 The file is stored as an array of tracks, accesible via `parsedMIDI.tracks`.
@@ -249,6 +251,6 @@ class MidiMessage
 
 - messageData - a `IndexedByteArray`(Pretty much exactly the same as `Uint8Array`) instance of the event's binary data.
 
-### Extracting info from midi.tracks
+### Extracting info from the "tracks" property
 
 For a real word use-case, see how [renderer calculates note times from the MIDI file.](https://github.com/spessasus/SpessaSynth/blob/master/src/website/js/renderer/calculate_note_times.js)
