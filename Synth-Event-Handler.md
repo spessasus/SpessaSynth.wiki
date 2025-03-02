@@ -1,11 +1,19 @@
-# Synthesizer Event Types
+## The Synthesizer Event Handler
 
-This is a more detailed explanation of the event types for the [synthesizer event handler.](Synthetizer-Class#the-event-handler)
+The synthesizer supports event handling.
+ For example, the MIDI Keyboard in the demo uses handling to visualize key-presses.
+
+It is accessible via the `synth.eventHandler` property.
 
 ## Table of contents
 <!-- TOC -->
-* [Synthesizer Event Types](#synthesizer-event-types)
+  * [The Synthesizer Event Handler](#the-synthesizer-event-handler)
   * [Table of contents](#table-of-contents)
+  * [Managing the events](#managing-the-events)
+    * [Adding event listener](#adding-event-listener)
+    * [Removing event listener](#removing-event-listener)
+    * [Delaying the event system](#delaying-the-event-system)
+* [Event types](#event-types)
   * [Table summary](#table-summary)
   * [Detailed descriptions](#detailed-descriptions)
     * [`noteoff`](#noteoff)
@@ -40,6 +48,56 @@ This is a more detailed explanation of the event types for the [synthesizer even
       * [Parameters](#parameters-14)
 <!-- TOC -->
 
+## Managing the events
+### Adding event listener
+
+```js
+synth.eventHandler.addEvent(name, id, callback);
+```
+
+- name - the type of the event. refer to the table below.
+- id - unique id for the event listener. Can be anything, as long as it's unique.
+- callback.
+a function that gets called on the event.
+Callback takes an `object` argument.
+The properties depend on the
+  event type.
+  Refer to the table below.
+
+**Example:**
+```js
+// log every note played
+synth.eventHandler.addEvent("noteon", "note-on-listener", data => {
+    console.log(`Note ${data.midiNote} played for channel ${data.channel} with velocity ${data.velocity}.`)
+})
+```
+
+### Removing event listener
+
+```js
+synth.eventHandler.removeEvent(name, id);
+```
+
+- name - the type of the event.
+- id - the unique id of the event you wish to remove.
+
+**Example:**
+```js
+// remove the listener we set above
+synth.eventHandler.removeEvent("noteon", "note-on-listener");
+```
+
+### Delaying the event system
+If you need to delay the events (for example, to sync up with something),
+you can use the `timeDelay` property.
+
+```js
+synth.eventHandler.timeDelay = 5;
+```
+
+The delay time is specified in seconds. Set to 0 to disable (instant callback). Default is 0.
+
+# Event types
 ## Table summary
 
 > [!IMPORTANT]
@@ -75,44 +133,45 @@ This event is triggered when a note is released on any channel.
 
 #### Parameters
 - `midiNote`: `number` - the MIDI key number of the note that was released. Ranges from 0 to 127.
-- `channel`: `number` - the channel number which got the note released. Usually ranges from 0 to 16, but it depends on the channel count.
+- `channel`: `number` - the channel number which got the note released. Usually it ranges from 0 to 16, but it depends on the channel count.
 
 ### `noteon`
 This event is triggered when a note is pressed on any channel.
 
 #### Parameters
 - `midiNote`: `number` - the MIDI key number of the note that was pressed. Ranges from 0 to 127.
-- `channel`: `number` - the channel that the note was played on. Usually ranges from 0 to 16, but it depends on the channel count.
+- `channel`: `number` - the channel that the note was played on. Usually it ranges from 0 to 16, but it depends on the channel count.
 - `velocity`: `number` - the velocity of the note (usually more means louder). Ranges from 0 to 127.
 
 ### `pitchwheel`
 This event is triggered when the pitch wheel is altered on any channel.
 
 #### Parameters
-- `channel`: `number` - the channel that was pitch bent. Usually ranges from 0 to 16, but it depends on the channel count.
+- `channel`: `number` - the channel that was pitch bent. Usually it ranges from 0 to 16, but it depends on the channel count.
 - `MSB`: `number` - Most Significant byte of the message. Ranges from 0 to 127.
 - `LSB`: `number` - least significant byte of the message. Ranges from 0 to 127.
 
-Note that the two bytes combined like this `MSB << 7 | LSB` will give you the pitch bend value from 0 to 16383.
+Note that the two bytes combined like this `MSB << 7 | LSB` will give you the pitch bend value from 0 to 16,383.
 Also note that the pitch bend depends on the pitch bend range, usually two semitones up and down.
 
 ### `controllerchange`
 This event is triggered when a controller is changed on any channel.
 
 #### Parameters
-- `channel`: `number` - the channel that CC was changed on. Usually ranges from 0 to 16, but it depends on the channel count.
+- `channel`: `number` - the channel that CC was changed on. Usually it ranges from 0 to 16, but it depends on the channel count.
 - `controllerNumber`: `number` - the number of the MIDI controller list. Ranges from 0 to 127.
 - `controllerValue`: `number` - the new value of the controller. Ranges from 0 to 127.
 
 Note that this event is also called after `allcontrollerreset` if there were any locked controllers.
-For example if CC#1 was locked to 64, after `allcontrollerreset` a `controllerchange` event will be called with `controllerNumber` 1 and `controllerValue` 64.
+For example, if CC#1 was locked to 64,
+ after `allcontrollerreset` a `controllerchange` event will be called with `controllerNumber` 1 and `controllerValue` 64.
 
 ### `programchange`
 This event is triggered when a program is changed on any channel (usually MIDI program change, though [Some SysExes can change it too](MIDI-Implementation#xg-part-setup)).
 It is also called when receiving a system reset message.
 
 #### Parameters
-- `channel`: `number` - the channel that had its program changed. Usually ranges from 0 to 16, but it depends on the channel count.
+- `channel`: `number` - the channel that had its program changed. Usually it ranges from 0 to 16, but it depends on the channel count.
 - `program`: `number` - the new MIDI program number. Ranges from 0 to 127.
 - `bank`: `number` - the new bank number of the preset. Ranges from 0 to 127.
 
@@ -120,7 +179,7 @@ It is also called when receiving a system reset message.
 This event is triggered when a MIDI channel pressure event is received. This usually controls channels' vibrato.
 
 #### Parameters
-- `channel`: `number` - the channel affected. Usually ranges from 0 to 16, but it depends on the channel count.
+- `channel`: `number` - the channel affected. Usually it ranges from 0 to 16, but it depends on the channel count.
 - `pressure`: `number` - the new pressure. Ranges from 0 to 127.
 
 ### `polypressure`
@@ -129,7 +188,7 @@ By default, this controls vibrato in SpessaSynth, though it can be changed with 
 
 #### Parameters
 - `midiNote`: `number` - the MIDI key number of the note that was affected. Ranges from 0 to 127.
-- `channel`: `number` - the channel affected. Usually ranges from 0 to 16, but it depends on the channel count.
+- `channel`: `number` - the channel affected. Usually it ranges from 0 to 16, but it depends on the channel count.
 - `pressure`: `number` - the new pressure. Ranges from 0 to 127.
 
 ### `drumchange`
@@ -137,7 +196,7 @@ This event is triggered when a channel is changed to a drum channel or back to a
 Either with a SysEx message or with a MIDI CC message when the synthesizer is in XG mode.
 
 #### Parameters
-- `channel`: `number` - the channel that was altered. Usually ranges from 0 to 16, but it depends on the channel count.
+- `channel`: `number` - the channel that was altered. Usually it ranges from 0 to 16, but it depends on the channel count.
 - `isDrumChannel`: `boolean` - if the channel is now a drum channel or not.
 
 ### `stopall`
@@ -158,7 +217,7 @@ This event is triggered when a channel is muted or unmuted.
 This only can be done manually, there's no MIDI message to mute a channel.
 
 #### Parameters
-- `channel`: `number` - the channel that was altered. Usually ranges from 0 to 16, but it depends on the channel count.
+- `channel`: `number` - the channel that was altered. Usually it ranges from 0 to 16, but it depends on the channel count.
 - `isMuted`: `boolean` - if the channel is muted or unmuted.
 
 ### `presetlistchange`
@@ -189,8 +248,10 @@ This event is triggered when a SysEx to display some text has been received.
 
 #### Parameters
 - `displayData`: `Uint8Array` - the data to display, as raw bytes extracted from the MIDI SysEx message.
-- `displayType`: `string` - the type of display. Can be one of the following:
-  - 0 -> Sound Canvas Text: The display data is ASCII text for Roland Sound Canvas. 
-  - 1 -> XG Display Letters: Note that the first byte is the 6th byte of the message, also called "Display Letters" is included in the `displayData`.
-  It is not the part of the text itself, but contains some information that you may want to parse. Refer to the XG specification for more information.
-  - 2 -> Sound Canvas Dot Display: The Sound Canvas Dot Display message. Usually used for the SC-55 and SC-88. Read page 193 from SC-88Pro owner's manual for more information.
+- `displayType`: `string` - the type of display. It can be one of the following:
+  - 0 → Sound Canvas Text: The display data is ASCII text for Roland Sound Canvas. 
+  - 1 → XG Display Letters: Note that the first byte is the sixth byte of the message,
+  also called "Display Letters" is included in the `displayData`.
+  It is not the part of the text itself, but contains some information that you may want to parse.
+  Refer to the XG specification for more information.
+  - 2 → Sound Canvas Dot Display: The Sound Canvas Dot Display message. Usually used for the SC-55 and SC-88. Read page 193 from SC-88Pro owner's manual for more information.

@@ -63,16 +63,9 @@ This is the main module that generates the sound.
     * [highPerformanceMode](#highperformancemode)
     * [channelProperties](#channelproperties)
 * [Managers And Modes](#managers-and-modes)
-  * [The Event Handler](#the-event-handler)
-    * [Adding event listener](#adding-event-listener)
-    * [Removing event listener](#removing-event-listener)
-    * [Delaying the event system](#delaying-the-event-system)
-    * [Event types](#event-types)
-  * [Key Modifier Manager](#key-modifier-manager)
-    * [Adding a key modifier](#adding-a-key-modifier)
-    * [Removing a key modifier](#removing-a-key-modifier)
-    * [Retrieving a key modifier](#retrieving-a-key-modifier)
-    * [Clearing all modifiers](#clearing-all-modifiers)
+  * [Synth Event Handler](#synth-event-handler)
+  * [SoundFont Manager](#soundfont-manager)
+  * [Key Modifer Manager](#key-modifer-manager)
   * [One output mode](#one-output-mode)
     * [Example usage](#example-usage)
 <!-- TOC -->
@@ -665,7 +658,7 @@ synth.debugMessage();
 
 ### eventHandler
 
-The synthesizer's event handler. Refer to [Event handling](#the-event-handler) for more.
+The synthesizer's event handler. Refer to [Event handling](Synth-Event-Handler) for more.
 
 ### soundfontManager
 
@@ -673,7 +666,7 @@ The synthesizer's soundfont manager. Refer to [The soundfont manager](SoundFont-
 
 ### keyModifierManager
 
-The synthesizer's key modifier manager. Refer to [Key modifier manager](#key-modifier-manager) for more.
+The synthesizer's key modifier manager. Refer to [Key modifier manager](Key-Modifier-Manager) for more.
 
 ### voicesAmount
 
@@ -740,121 +733,11 @@ console.log(synth.channelProperties[0]); // {voicesAmount: 0, pitchBend: 0, pitc
 ```
 
 # Managers And Modes
+Below are the additional managers for the synthesizer.
 
-## The Event Handler
-
-The synthesizer supports event handling. For example, the `MidiKeyboard` uses handling to visualize key-presses.
-
-Use the property `synth.eventHandler` to access the system.
-
-### Adding event listener
-
-```js
-synth.eventHandler.addEvent(name, id, callback);
-```
-
-- name - the type of the event. refer to the table below.
-- id - unique id for the event listener. Can be anything, as long as it's unique.
-- callback.
-a function that gets called on the event.
-Callback takes an `object` argument.
-The properties depend on the
-  event type.
-  Refer to the table below.
-
-**Example:**
-```js
-// log every note played
-synth.eventHandler.addEvent("noteon", "note-on-listener", data => {
-    console.log(`Note ${data.midiNote} played for channel ${data.channel} with velocity ${data.velocity}.`)
-})
-```
-
-### Removing event listener
-
-```js
-synth.eventHandler.removeEvent(name, id);
-```
-
-- name - the type of the event.
-- id - the unique id of the event you wish to remove.
-
-**Example:**
-```js
-// remove the listener we set above
-synth.eventHandler.removeEvent("noteon", "note-on-listener");
-```
-
-### Delaying the event system
-If you need to delay the events (for example, to sync up with something),
-you can use the `timeDelay` property.
-
-```js
-synth.eventHandler.timeDelay = 5;
-```
-
-The delay time is specified in seconds. Set to 0 to disable (instant callback). Default is 0.
-
-### Event types
-
-[Refer to this table for the list of supported events.](Synth-Event-Types)
-
-## Key Modifier Manager
-
-This powerful tool allows modifying each key on each channel to your needs.
-
-Currently, it supports overriding:
-- the velocity of that note
-- the preset used on that note
-
-### Adding a key modifier
-
-This function modifies a single key.
-
-```js
-synth.keyModifierManager.addModifier(channel, midiNote, options);
-```
-
-- channel - the MIDI channel to use. It usually ranges from 0 to 15, but it depends on the channel count.
-- midiNote - the MIDI note to modify. Ranges from 0 to 127.
-- options - the note's modifiers. An `Object`:
-  - velocity - `number` - optional. Forces this key on this channel to be the given velocity. Unchanged if undefined.
-  - patch - `Object` - optional. Forces this key on this channel to play with the given patch.
-    - program - `number` - the program number of the desired patch.
-    - bank - `number` - the bank number of the desired patch.
-    - Note that both `program` and `bank` must be provided if the `patch` option is used.
-
-### Removing a key modifier
-
-Clears the modifier from a note, making it behave normally.
-
-```js
-synth.keyModifierManager.deleteModifier(channel, midiNote)
-```
-
-- channel - the MIDI channel to use. It usually ranges from 0 to 15, but it depends on the channel count.
-- midiNote - the MIDI note to modify. Ranges from 0 to 127.
-
-### Retrieving a key modifier
-
-Get the key modifier for a given key on a given channel. Returns `undefined` if there's none.
-
-```js
-synth.keyModifierManager.getModifier(channel, midiNote)
-```
-
-- channel - the MIDI channel to use. It usually ranges from 0 to 15, but it depends on the channel count.
-- midiNote - the MIDI note to modify. Ranges from 0 to 127.
-
-The returned value is a `KeyModifier` object.
-
-### Clearing all modifiers
-
-Clears ALL modifiers in this synthesizer instance.
-
-```js
-synth.keyModifierManager.clearModifiers();
-```
+## [Synth Event Handler](Synth-Event-Handler)
+## [SoundFont Manager](SoundFont-Manager)
+## [Key Modifer Manager](Key-Modifier-Manager)
 
 ## One output mode
 

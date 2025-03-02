@@ -3,8 +3,9 @@
 # spessasynth_lib Documentation
 ### [Basic usage](Usage-As-Library)
 ### [Synthetizer](Synthetizer-Class)
-- [Event types](Synth-Event-Types)
+- [Event Handler](Synth-Event-Handler)
 - [SoundFont Manager](SoundFont-Manager)
+- [Key Modifier Manager](Key-Modifier-Manager)
 ### [Importing the worklet](Importing-The-Worklet)
 ### [Sequencer](Sequencer-Class)
 ### [SoundFont parser](SoundFont2-Class)

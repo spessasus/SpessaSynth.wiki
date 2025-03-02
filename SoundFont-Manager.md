@@ -1,16 +1,9 @@
-## The Soundfont Manager
+## The SoundFont Manager
+The soundfont manager allows for handling multiple soundfonts with a single synthesizer instance.
 
-The soundfont manager allows for handling multiple soundfonts.
+It is accessible via the `synth.soundfontManager` property.
 
 Every operation sends a new `presetlist` event.
-
-### Accessing it
-
-Use the `soundfontManager` property.
-
-```js
-synth.soundfontManager;
-```
 
 ### Accessing the list of soundfonts
 
