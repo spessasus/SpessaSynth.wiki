@@ -395,9 +395,9 @@ synth.lockController(channel, controllerNumber, isLocked);
 
 **Example:**
 ```js
-// set controller 7 (Main Volume) on channel 13 to 100 and then lock it to prevent changes
-synth.controllerChange(13, 7, 100);
-synth.lockController(0, 7, true);
+// disable portamento
+synth.controllerChange(13, 65, 0); // portamento on/off set to off
+synth.lockController(0, 65, true); // lock portamento on/off
 ```
 
 ### channelPressure

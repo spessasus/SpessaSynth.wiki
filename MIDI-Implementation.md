@@ -18,6 +18,7 @@ This describes what messages SpessaSynth can receive.
     * [GS Parameters](#gs-parameters)
     * [XG Part Setup](#xg-part-setup)
     * [MIDI Tuning Standard](#midi-tuning-standard)
+    * [Portamento Implementation](#portamento-implementation)
 <!-- TOC -->
 
 ## Supported MIDI Messages
@@ -60,6 +61,7 @@ Below is the list of controllers supported by default.
 |----------------------|-------------------------------------|--------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------|
 | 0                    | Bank Select                         | The bank number (0 - 127)                                                                              | Changes the bank number that is used in programChange. Note that it doesn't change the preset on its own. [See this for more info](#supported-bank-systems)            | 0             |
 | 1                    | Modulation Wheel                    | The modulation depth (0 - 127) mapped to max 50 cents of detune                                        | Controls the vibrato for the given patch.                                                                                                                              | 0             |
+| 5                    | Portamento Time                     | The portamento time (0 - 127)                                                                          | Controls the portamento time. [See portamento implementation](#portamento-implementation)                                                                              | 0             |
 | 6                    | Data Entry MSB                      | Data entry value (0 - 127)                                                                             | This sets the selected RP or NRP to the given value. Note that the RPN and NRPN controllers only select the parameter, while this controller actually sets the values. | none          |
 | 7                    | Main Volume                         | The volume (0 - 127) 0 is silent, 127 is normal volume                                                 | Changes the channel's volume.                                                                                                                                          | 100           |
 | 10                   | Pan                                 | 0 is left, 64 is middle, 127 is right                                                                  | Controls the channel's stereo balance                                                                                                                                  | 64            |
@@ -67,10 +69,12 @@ Below is the list of controllers supported by default.
 | 32                   | Bank Select LSB                     | The bank number (0 - 127)                                                                              | Changes the bank number that is used in programChange. Note that it doesn't change the preset on its own. [See this for more info](#supported-bank-systems)            | 0             |
 | 33 - 64 excluding 38 | Controller LSB values               | The lower nibble of the value (0 - 127)                                                                | Allows precise control of values such as volume, expression, pan. Extends the precision from 0 - 127 to 0 - 16384 (!)                                                  | 0             |
 | 38                   | Data Entry LSB                      | Data entry value (0 - 127)                                                                             | This sets the selected RP or NRP to the given value. Note that the RPN and NRPN controllers only select the parameter, while this controller actually sets the values. | none          |
-| 64                   | Sustain Pedal                       | 0 - 63 is off 64 - 127 is on                                                                           | Holds the noteOff messages until the pedal is off, then stops them all at once.                                                                                        | 0             |
+| 64                   | Sustain Pedal                       | 0 - 63 is off, 64 - 127 is on                                                                          | Holds the noteOff messages until the pedal is off, then stops them all at once.                                                                                        | 0 (off)       |
+| 65                   | Portamento On/Off                   | 0 - 63 is off, 64 - 127 is on                                                                          | Controls if the portamento is enabled or not.                                                                                                                          | off           |
 | 71                   | Filter Reasonance                   | The resonance (0 - 127) 0 is 25 dB less, 64 is unchanged, 127 is 25 dB more          ⚠️NON-STANDARD!⚠️ | Controls the filter resonance of the given patch.                                                                                                                      | 64            |
 | 72                   | Release Time                        | The release time (0- 127) 64 is normal, 0 is the fastest, 127 is the slowest         ⚠️NON-STANDARD!⚠️ | Controls the release time for the given patch.                                                                                                                         | 64            |
 | 74                   | Brightness                          | The brightness (0 - 127) 0 is muffled, 64 is no additional filter, 127 is most clear ⚠️NON-STANDARD!⚠️ | Controls the brightness (lowpass frequency) of the given patch.                                                                                                        | 64            |
+| 84                   | Portamento Control                  | The key number glide should start from (0 - 127)                                                       | Controls the portamento target key. [See portamento implementation](#portamento-implementation)                                                                        | 0             |
 | 91                   | Effects 1 Depth (reverb)            | The reverb depth (0 - 127) [See important info](Modulator-Class#reverb-and-chorus-modulators)          | Controls the reverb effect send for the given channel.                                                                                                                 | 40            |
 | 92                   | Effects 2 Depth (tremolo)           | The tremolo depth (0 - 127) mapped to 25dB of loudness variation                     ⚠️NON-STANDARD!⚠️ | Controls the tremolo (trembling) effect for the given patch.                                                                                                           | 0             |
 | 93                   | Effects 3 Depth (chorus)            | The chorus depth (0 - 127) [See important info](Modulator-Class#reverb-and-chorus-modulators)          | Controls the chorus effect for the given channel.                                                                                                                      | 0             |
@@ -195,3 +199,13 @@ RT means realtime and NRT means non-realtime.
 - Scale Octave Tuning (2 bytes) (RT/NRT)
 - Single Note Tuning change (RT)
 - Single Note Tuning Change (RT/NRT)
+
+### Portamento Implementation
+SpessaSynth attempts to mimick the old SC-55 Portamento behavior.
+
+That is:
+- Portamento Time is only 7-bit.
+- Portamento Control gets overriden with the last portamento key.
+- Portamento Time uses the [following table by John Novak](https://github.com/dosbox-staging/dosbox-staging/pull/2705#issue-1827830020) and linearly interpolates it.
+- Portamento Time depends on the distance of the keys. The final calculation is `portamentoSeconds = linearInterpolateTable(portamentoTime) * keyDistance / 24`
+- Portamento is **experimental.** It can be disabled, and it may not work correctly as I do not own an actual SC-55 to test it with.
