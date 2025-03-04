@@ -395,8 +395,8 @@ synth.lockController(channel, controllerNumber, isLocked);
 
 **Example:**
 ```js
-// disable portamento
-synth.controllerChange(13, 65, 0); // portamento on/off set to off
+// disable portamento on channel 0
+synth.controllerChange(0, 65, 0); // portamento on/off set to off
 synth.lockController(0, 65, true); // lock portamento on/off
 ```
 
