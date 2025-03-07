@@ -31,6 +31,7 @@ This is the main module that generates the sound.
     * [pitchWheel](#pitchwheel)
     * [setPitchBendRange](#setpitchbendrange)
     * [systemExclusive](#systemexclusive)
+    * [tuneKeys](#tunekeys)
     * [controllerChange](#controllerchange)
     * [resetControllers](#resetcontrollers)
     * [lockController](#lockcontroller)
@@ -337,7 +338,7 @@ For example, to send a system exclusive on channel 16,
 send a system exclusive for channel 0 and specify the channel offset to be 16.
 
 > [!TIP]
-> Refer to [this table](MIDI-Implementation#supported-system-exclusives) for the list of supported System Exclusives.
+> Refer to [MIDI Implementation](MIDI-Implementation#supported-system-exclusives) for the list of supported System Exclusives.
 
 **Example:**
 ```js
@@ -347,6 +348,31 @@ synth.systemExclusive([0x41, 0x10, 0x42, 0x12, 0x40, 0x1A, 0x15, 0x01, 0x10, 0xF
 // send a GS DT1 Use Drums On Channel 10 (turn channel 20 into a drum channel)
 synth.systemExclusive([0x41, 0x10, 0x42, 0x12, 0x40, 0x1A, 0x15, 0x01, 0x10, 0xF7], 10);
 ```
+
+### tuneKeys
+
+Tunes individual MIDI key numbers on a given program using the MIDI Tuning Standard.
+Think of it as a pitch wheel but for individual notes.
+
+```js
+synth.tuneKeys(program, tunings);
+```
+
+- program - the MIDI program to tune. Ranges from 0 to 127.
+- tunings - an array of objects, each containing two properties:
+  - sourceKey - the MIDI key number to tune.
+  - targetTuning - the MIDI key number of the target pitch. Note that floating values are allowed and they are specified in cents.
+
+**Example:**
+```js
+// tune the program 81 (Saw Lead)
+// tune the MIDI note 60 (middle C) an octave and 57.78 cents up, and tune note 78 (F) to note 64 (E) and 12 cents up.
+synth.tuneKeys(81, [
+    { sourceKey: 60, targetPitch: 72.5778 },
+    { sourceKey: 78, targetPitch: 64.12   }
+]);
+```
+
 
 ### controllerChange
 
