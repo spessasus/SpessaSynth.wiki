@@ -300,7 +300,7 @@ synth.pitchWheel(channel, MSB, LSB);
 **Example:**
 ```js
 // set pitch bend on channel 3 to middle (no change)
-synth.pichWheel(3, 64, 0);
+synth.pitchWheel(3, 64, 0);
 ```
 
 ### setPitchBendRange
@@ -328,10 +328,13 @@ synth.setPitchBendRange(0, 12);
 Handle a MIDI System Exclusive message.
 
 ```js
-synth.systemExclusive(messageData);
+synth.systemExclusive(messageData, channelOffset = 0);
 ```
 
-- message data - Uint8Array, the message byte data **Excluding the 0xF0 byte!**
+- messageData - Uint8Array, the message byte data **Excluding the 0xF0 byte!**
+- channelOffset - number, the channel offset for the message as they usually can only address the first 16 channels.
+For example, to send a system exclusive on channel 16,
+send a system exclusive for channel 0 and specify the channel offset to be 16.
 
 > [!TIP]
 > Refer to [this table](MIDI-Implementation#supported-system-exclusives) for the list of supported System Exclusives.
@@ -340,6 +343,9 @@ synth.systemExclusive(messageData);
 ```js
 // send a GS DT1 Use Drums On Channel 10 (turn channel 10 into a drum channel)
 synth.systemExclusive([0x41, 0x10, 0x42, 0x12, 0x40, 0x1A, 0x15, 0x01, 0x10, 0xF7]);
+
+// send a GS DT1 Use Drums On Channel 10 (turn channel 20 into a drum channel)
+synth.systemExclusive([0x41, 0x10, 0x42, 0x12, 0x40, 0x1A, 0x15, 0x01, 0x10, 0xF7], 10);
 ```
 
 ### controllerChange

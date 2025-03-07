@@ -169,27 +169,28 @@ Below is the list of currently implemented System Exclusive messages.
 ### GS Parameters
 Below are the supported GS SysEx Parameters.
 
-| Name                         | Description                                       |
-|------------------------------|---------------------------------------------------|
-| Roland GS Use for drums part | Can turn the desired channel into a drum channel. |
-| Roland GS Master Pan         | Controls the overall synth's stereo panning.      |
-| Roland GS Master Volume      | Controls the overall synth's volume.              | 
-| Roland GS Reverb Level       | Same as CC 91 (reverb depth)                      | 
-| Roland GS Chorus Level       | Same as CC 92 (chorus depth)                      | 
-| Roland GS Scale Tuning       | Similar to MTS Scale Octave Tuning.               |
+| Name                         | Description                                                            |
+|------------------------------|------------------------------------------------------------------------|
+| Roland GS Use for drums part | Can turn the desired channel into a drum channel.                      |
+| Roland GS Master Pan         | Controls the overall synth's stereo panning.                           |
+| Roland GS Master Volume      | Controls the overall synth's volume.                                   | 
+| Roland GS Reverb Level       | Same as CC 91 (reverb depth)                                           | 
+| Roland GS Chorus Level       | Same as CC 92 (chorus depth)                                           |
+| Roland GS Pan Position       | Same as CC 10 (pan position) except 0 mean random pan for every voice. | 
+| Roland GS Scale Tuning       | Similar to MTS Scale Octave Tuning.                                    |
 
 ### XG Part Setup
 Below are the supported part setup messages for XG.
 
-| Number (hex) | Name              |
-|--------------|-------------------|
-| 01           | Bank Select MSB   |
-| 02           | Bank Select LSB   |
-| 03           | Program change    |
-| 0B           | Volume            |
-| 0E           | Pan (0 is random) |
-| 13           | Reverb            |
-| 12           | Chorus            |
+| Number (hex) | Name                              |
+|--------------|-----------------------------------|
+| 01           | Bank Select MSB                   |
+| 02           | Bank Select LSB                   |
+| 03           | Program change                    |
+| 0B           | Volume                            |
+| 0E           | Pan (0 is random for every voice) |
+| 13           | Reverb                            |
+| 12           | Chorus                            |
 
 ### MIDI Tuning Standard
 Below are the supported sysExes of the MTS.
@@ -207,5 +208,7 @@ That is:
 - Portamento Time is only 7-bit.
 - Portamento Control gets overriden with the last portamento key.
 - Portamento Time uses the [following table by John Novak](https://github.com/dosbox-staging/dosbox-staging/pull/2705#issue-1827830020) and linearly interpolates it.
-- Portamento Time depends on the distance of the keys. The final calculation is `portamentoSeconds = linearInterpolateTable(portamentoTime) * keyDistance / 24`
+- Portamento Time depends on the distance of the keys.
+The final calculation is `portamentoSeconds = linearInterpolateTable(portamentoTime) * keyDistance / 30` for now.
+If you know a more accurate algortihm, please let me know!
 - Portamento is **experimental.** It can be disabled, and it may not work correctly as I do not own an actual SC-55 to test it with.
