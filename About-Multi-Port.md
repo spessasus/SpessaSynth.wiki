@@ -34,6 +34,9 @@ Here’s how SpessaSynth handles multi-port MIDI files. This approach is designe
 
 5. **Final Channel Calculation:** For voice and system exclusive messages, add the port offset to the channel number to determine the final channel used.
 
+> [!IMPORTANT]
+> If the MIDI track has MIDI port events, the first port applies to starting from the first event, even if the port event is not the first one. This is a behavior that seems to fix most of musescore's MIDI files.
+
 ### Example
 
 - `FF 21 01 00` (Port `0`) - The first track will use channels `0-15`.
