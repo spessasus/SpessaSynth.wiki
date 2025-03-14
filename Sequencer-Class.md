@@ -31,6 +31,7 @@ This is the module that plays the [parsed MIDI files](MIDI-Class) using the [`Sy
       * [playbackRate](#playbackrate)
       * [loop](#loop)
       * [loopsRemaining](#loopsremaining)
+      * [shuffleSongs](#shufflesongs)
       * [currentTime](#currenttime)
         * [get](#get)
         * [set](#set)
@@ -63,12 +64,12 @@ import {Sequencer} from "spessasynth_lib";
 const sequencer = new Sequencer(midiBuffers, synth, options);
 ```
 - `midiBuffers` - an array of the MIDI files to play. Either `MIDI` or objects with two properties: 
-  - `binary`: the `ArrayBuffer` representation of the file. Can be mixed up.
-  - `altName` - alternative name of the sequence if it doesn't have one. Can be undefined.
+  - `binary`: the `ArrayBuffer` representation of the file. It can be mixed up.
+  - `altName` - alternative name of the sequence if it doesn't have one. It cn be undefined.
 - `synth` - the synthetizer to use. An instance of the [`Synthetizer` class](Synthetizer-Class).
 - `options` - an optional `Object` with options for the sequencer:
   - `skipToFirstNoteOn` - a `boolean` indicating if the sequencer should skip to the first note on. Defaults to `true`.
-  - `autoPlay` - a `boolean` indicating if the first supplied sequence should start playing. Defaults to `true`.
+  - `autoPlay` - a `boolean` indicating if the first sequence supplied should start playing. Defaults to `true`.
   - `preservePlaybackState` - a `boolean` indicating if seeking or changing the playback rate will be kept
   paused instead of resuming. 
   Defaults to `false`.
@@ -89,8 +90,8 @@ sequencer.loadNewSongList(midiBuffers, autoPlay = true);
 ```
 - midiBuffers - an array of the parsed MIDI files to play,  Either `MIDI` or objects (can be mixed up) with two properties: 
   - `binary` - the `ArrayBuffer` representation of the file.
-  - `altName` - alternative name of the sequence if it doesn't have one (like file name for example). `string`, can be undefined.
-- `autoPlay` - a `boolean` indicating if the first supplied sequence should start playing. Defaults to `true`.
+  - `altName` - alternative name of the sequence if it doesn't have one (like file name, for example). `string`, can be undefined.
+- `autoPlay` - a `boolean` indicating if the first sequence supplied should start playing. Defaults to `true`.
 
 > [!NOTE]
 > If only one file is supplied, the `loop` will be set to false.
@@ -127,7 +128,7 @@ sequencer.previousSong();
 ```
 
 ### connectMidiOutput
-Connect a given MIDI output port and plays the sequence to it.
+Connect a given MIDI output port and play the sequence to it.
 ```js
 sequencer.connectMidiOutput(output);
 ```
@@ -237,6 +238,14 @@ The number of loops remaining until the loop is disabled.
 sequencer.loopsRemaining = 2; // the sequencer will loop two times and then the loop will turn off
 ```
 
+#### shuffleSongs
+Boolean that controls if the song order is random.
+Note that setting this to on will change the current song.
+The order is randomized once, not every time the song changes.
+```js
+sequencer.shuffleSongs = true;
+```
+
 #### currentTime
 Property used for changing and reading the current playback time.
 ##### get
@@ -301,7 +310,7 @@ console.log(sequencer.songIndex); // 0
 ```
 
 #### songsAmount
-The amount of songs in the queue.
+The number of songs in the queue.
 ```js
 console.log(sequencer.songsAmount); // 3
 ```
