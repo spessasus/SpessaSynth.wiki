@@ -33,7 +33,7 @@ const sfont = loadSoundFont(input);
 const output = sfont.write({
     compress: true,
     compressionQuality: 0.5, // adjust this to your liking
-    compressionFunction: EncodeVorbisFunction // make sure to obtain the function for compression
+    compressionFunction: EncodeVorbisFunction // make sure to get the function for compression
 });
 ```
 

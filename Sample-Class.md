@@ -5,7 +5,7 @@ The class should not be initialized on its own as it's used internally by the [`
 
 ## Methods
 ### getAudioData()
-Gets the PCM `Float32Array` audio data and stores it internally for reuse. Decodes compressed samples if necessary.
+Gets the PCM `Float32Array` audio data and stores it internally for reuse. It decodes compressed samples if necessary.
 ```js
 const data = sample.getAudioData();
 ```
@@ -21,13 +21,13 @@ console.log(sample.sampleName); // "Standard SnareL"
 ```
 
 ### sampleLoopStartIndex
-The sample's loop start index. In sample data points, relative to start of the sample.
+The sample's loop start index. In sample data points, relative to the start of the sample.
 ```js
 console.log(sample.sampleLoopStartIndex); // 5834
 ```
 
 ### sampleLoopEndIndex
-The sample's loop end index. In sample data points, relative to start of the sample.
+The sample's loop end index. In sample data points, relative to the start of the sample.
 ```js
 console.log(sample.sampleLoopEndIndex); // 8968
 ```
@@ -51,13 +51,13 @@ console.log(sample.sampleRate); // 44100
 ```
 
 ### samplePitch
-The MIDI key number of the recorded pitch of the sample.
+The MIDI key number of the recorded pitch for this sample.
 ```js
 console.log(sample.samplePitch); // 60 (Middle C)
 ```
 
 ### samplePitchCorrection
-The pitch correction to apply, in cents. can be negative.
+The pitch correction to apply in cents. It can be negative.
 ```js
 console.log(sample.samplePitchCorrection); // -4 (4 cents down)
 ```

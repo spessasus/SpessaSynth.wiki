@@ -86,19 +86,19 @@ SpessaSynth has custom behavior for these modulators, emulating BASSMIDI:
 - The modulators affected are all modulators
 that use **Reverb depth Negative Unipolar Linear or Chorus depth Negative Unipolar Linear** as a primary source
 and **No Controller* as the secondary source and either **reverbEffectsSend** or **chorusEffectsSend** as the destination
-- The transform amount is multiplied by **5** if initial transform amount is below 1000
+- The transform amount is multiplied by **5** if the initial transform amount is below 1000
 - If the transform is multiplied, it is capped at **1000**
 
 ### Reasoning
-Amount of 200 (SF2 default) is too low for these modulators, according to Ian from Un4seen.
-I agree with him,
+The amount of 200 (SF2 default) is too low for these modulators, according to Ian from Un4seen.
+I agree with him
 and also set the default to 1000 (actually it's 200 multiplied by 5 which is 1000).
 But this poses a few problems without using the solution above:
 - soundfonts that assume default reverb of 200 will have almost inaudible effects.
-For example, a soundfont might want to slightly decrease the reverb, by setting it to 150 for example.
-It is way less than the default 1000
+For example, a soundfont might want to slightly decrease the reverb, by setting it to 150, for example.
+It is way less than the default 1000, 
 and the approach above will make it 150 * 5 = 750 which is still less than default,
 but more audible.
-- This approach still allows to disable these modulators.
+- This approach still allows disabling these modulators.
 - Some soundfonts assume a default reverb of 1000 and set some to 800 or similar. 
-Using the default 200 will cause big imbalance between the custom and default modulators.
+Using default 200 will cause a big imbalance between the custom and default modulators.

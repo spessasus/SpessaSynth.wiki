@@ -38,4 +38,4 @@ await context.audioWorklet.addModule("./worklet_processor.min.js");
 ```
 
 > [!TIP]
-> This method seems work with webpack.
+> This method seems to work with webpack.

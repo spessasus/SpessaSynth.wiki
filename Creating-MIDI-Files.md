@@ -56,7 +56,7 @@ mid.addEvent(ticks, track, event, eventData);
 
 > [!CAUTION]
 > For meta messages, the `event` is the SECOND status byte, not the 0xFF!
-> For system exclusives, the status byte is F0 and it must be excluded from `eventData`!
+> For system exclusives, the status byte is F0, and it must be excluded from `eventData`!
 
 ### addSetTempo
 Adds a new "set tempo" message.

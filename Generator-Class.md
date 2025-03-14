@@ -9,7 +9,7 @@ console.log(generator.generatorType); // 48 - initial attenuation
 ```
 
 ### generatorValue
-The generator's value, can be negative.
+The generator's value can be negative.
 ```js
 console.log(generator.generatorValue); // -10
 ```
@@ -19,7 +19,7 @@ Below are all defined generator types as of soundfont 2.04.
 
 > [!IMPORTANT]
 > Generator 48 (Initial Attenuation) applies a 0.04 multiplier instead of 0.1 multiplier like in the spec. 
-> Every soundfont synth does this to remain compatible unfortunately.
+> Every soundfont synth does this to remain compatible, unfortunately.
 
 | Generator ID | Generator Name                          | Minimum Value | Maximum Value | Default Value | Description                                                                               |
 |--------------|-----------------------------------------|---------------|---------------|---------------|-------------------------------------------------------------------------------------------|

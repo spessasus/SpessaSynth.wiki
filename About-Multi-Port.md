@@ -1,6 +1,8 @@
 # About Multi-Port MIDI Files
 
-The standard MIDI protocol limits the number of channels to 16 per MIDI port, which can restrict the versatility of MIDI files. To overcome this limitation, MIDI supports meta messages to specify the MIDI port for each track.
+The standard MIDI protocol limits the number of channels to 16 per MIDI port,
+which can restrict the versatility of MIDI files.
+To overcome this limitation, MIDI supports meta-messages to specify the MIDI port for each track.
 
 ## The Meta Message
 
@@ -10,9 +12,13 @@ The standard MIDI protocol limits the number of channels to 16 per MIDI port, wh
 > [!NOTE]
 > Description adapted from [Mixage Software](https://www.mixagesoftware.com/en/midikit/help/HTML/meta_events.html)
 
-This optional meta event typically appears at the beginning of a track, before any MIDI events. It specifies which MIDI port (or bus) the track's events will use. The data byte `pp` indicates the port number, where `0` corresponds to the first MIDI port in the system.
+This optional meta-event typically appears at the beginning of a track, before any MIDI events.
+ It specifies which MIDI port (or bus) the track's events will use.
+ The data byte `pp` indicates the port number, where `0` corresponds to the first MIDI port in the system.
 
-While the MIDI spec limits each MIDI port to 16 channels (0-15), multiple ports can be used to extend the number of channels available. This meta event allows for distinguishing events on different ports, effectively enabling more channels at once.
+While the MIDI spec limits each MIDI port to 16 channels (0–15),
+multiple ports can be used to extend the number of channels available.
+This meta-event allows for distinguishing events on different ports, effectively enabling more channels at once.
 
 > [!IMPORTANT]
 > Multiple Port events in a track are acceptable if the track needs to switch ports mid-way.

@@ -5,7 +5,7 @@ Below is a basic guide to writing .mid and .rmi files.
 <!-- TOC -->
 * [Writing MIDI Files](#writing-midi-files)
   * [Table of Contents](#table-of-contents)
-  * [Writing a .mid file](#writing-a-mid-file)
+  * [Writing a MIDI file](#writing-a-midi-file)
     * [writeMIDIFile](#writemidifile)
     * [modifyMIDI](#modifymidi)
     * [applySnapshot](#applysnapshot)
@@ -23,23 +23,23 @@ Below is a basic guide to writing .mid and .rmi files.
     * [Example](#example-1)
 <!-- TOC -->
 
-## Writing a .mid file
+## Writing a MIDI file
 
 > [!IMPORTANT]
 > Also see [Creating MIDI Files From Scratch](Creating-MIDI-Files)
 
 ### writeMIDIFile
-Renders the sequence as a .mid file.
+Renders the sequence as a Standard MIDI File.
 
 ```js
 writeMIDIFile(midi);
 ```
 - midi - the `MIDI` instance to export.
 
-The returned value is an `Uint8Array` - a binary representation of the .mid file.
+The returned value is an `Uint8Array` - a binary representation of the Standard MIDI File.
 
 ### modifyMIDI
-Allows to easily modify the sequence's programs and controllers.
+Allows easily modifying the sequence's programs and controllers.
 ```js
 modifyMIDI(midi, desiredProgramChanges, desiredControllerChanges, desiredChannelsToClear, desiredChannelsToTranspose);
 ```
@@ -86,7 +86,7 @@ applySnapshotToMIDI(midi, snapshot);
 - midi - the `MIDI` instance to modify.
 - snapshot - the `SynthesizerSnapshot` to use.
 
-For example if channel 1 has locked preset on `Drawbar Organ`,
+For example, if channel 1 has locked preset on `Drawbar Organ`,
 this will remove all program changes for channel 1 and add one at the start to change the program to `Drawbar organ`.
 
 ### Example
@@ -116,7 +116,8 @@ a.click();
 
 ## Writing an .rmi file
 ### writeRMIDI
-Writes out an RMIDI file (midi + SF2). [See more info about this format](https://github.com/spessasus/sf2-rmidi-specification#readme)
+This function writes out an RMIDI file (MIDI + SF2).
+[See more info about this format](https://github.com/spessasus/sf2-rmidi-specification#readme)
 ```js
 const rmidiBinary = writeRMIDI(
     soundfontBinary, 
@@ -135,7 +136,7 @@ an `Uint8Array` of the soundfont to embed, created by `soundfont.write()`.
 `MIDI` to embed.
 
 #### soundfont
-`SoundFont2` - the soundfont that `soundfontBinary` contains. Used for correcting bank and program changes.
+`SoundFont2` - The soundfont that `soundfontBinary` contains. Used for correcting bank and program changes.
 
 #### bankOffset
 `number`, optional - The bank offset to apply to the file. A value of 0 is recommended. [See this for more info](https://github.com/spessasus/sf2-rmidi-specification#dbnk-chunk)
@@ -147,7 +148,7 @@ an `Uint8Array` of the soundfont to embed, created by `soundfont.write()`.
 `Object`, optional - The metadata of the file. If left undefined, some basic metadata (like song's title) will be copied from the MIDI. 
 
 > [!IMPORTANT]
-> All of the properties below are *optional*.
+> All the properties below are *optional*.
 
 - name - `string` - the name of the song.
 - engineer - `string` - the engineer of the soundfont.
@@ -162,12 +163,12 @@ an `Uint8Array` of the soundfont to embed, created by `soundfont.write()`.
 
 > [!CAUTION]
 > Providing *any* of the metadata fields overrides the encoding with `utf-8`.
-> This behavior is forced due to lack of support of other encodings by the `TextEncoder` class.
+> This behavior is forced due to lack of support for other encodings by the `TextEncoder` class.
 
 #### correctBankOffset
-`boolean`, optional - if the function should correct all
-program selects and bank selects in the MIDI file to reflect the embedded soundfont
-(I.E. Make it [Self-contained](https://github.com/spessasus/sf2-rmidi-specification#self-contained-file)).
+`boolean`, optional - if the function should correct all the
+program-selects, and the bank-selects in the MIDI file to reflect the embedded soundfont
+(i.e., Make it [Self-contained](https://github.com/spessasus/sf2-rmidi-specification#self-contained-file)).
 Recommended unless a specific use-case is required.
 Defaults to `true`.
 
@@ -205,7 +206,7 @@ document.getElementById("export").onchange = async () => {
     const soundfontBinary = soundfont.write({
         compress: true, 
         compressionQuality: 0.5,
-        compressionFunction: EncodeVorbisFunction // Remember to obtain your compression function
+        compressionFunction: EncodeVorbisFunction // Remember to get your compression function
     });
     // get the rmidi
     const rmidiBinary = writeRMIDI(soundfontBinary, midi, soundfont, 0, 'utf-8', {

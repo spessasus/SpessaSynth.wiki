@@ -41,9 +41,9 @@ A simple, but powerful integrated controller.
 - Press `S` or click `Synthesizer Controller` in the top left corner to open.
 - A single row is a single channel controller. They are color-coded for your convenience.
 - **All icons and sliders can be hovered on for a more verbose description!**
-- Most sliders (i.e. Volume, pan, etc.) can be modified. Try dragging with the left mouse button!
+- Most sliders (i.e., Volume, pan, etc.) can be modified. Try dragging with the left mouse button!
 - Presets (patches) are selected via the selector on the right. Note that the names vary from soundfont to soundfont.
-- Once you change the preset, it becomes *locked*. It is marked with red text and the song cannot change it. To unlock it, open the preset selector again and click the "lock" icon.
+- Once you change the preset, it becomes *locked*. It is marked with red text and the song can’t change it. To unlock it, open the preset selector again and click the "lock" icon.
 - **You can lock controllers too! Just right-click on the text. Note: to unlock it, right-click again.**
 - The sliders and buttons at the top control the whole synthesizer.
 
@@ -65,10 +65,10 @@ Here are all the keybinds:
 - `[`: go to the previous song
 - `]`: go to the next song
 - L: toggle loop for this track
-- T: toggle decoded text & lyrics
+- T: toggle decoded text and lyrics
 - Left arrow: seek back 5 seconds
 - Right arrow: seek forwards 5 seconds
-- 0-9: seek around the song, like on YouTube (i.e. 0 is start, 5 is half, etc.)
+- 0–9: seek around the song, like on YouTube (i.e., 0 is start, 5 is half, etc.)
 - Esc: toggle ASS subtitles if used
 
 ### Misc

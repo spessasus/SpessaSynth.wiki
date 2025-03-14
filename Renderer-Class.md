@@ -1,5 +1,5 @@
 # Renderer Class
-This is the module that is resposible for drawing the waveforms and the notes.
+This is the module that is responsible for drawing the waveforms and the notes.
 
 > [!CAUTION]
 > this class is not bundled with the npm package, you must copy it over by cloning this repo:
@@ -17,7 +17,7 @@ import {Renderer} from "./website/js/renderer.js";
 ```js
 const renderer = new Renderer(channelColors, synth, canvas)
 ```
-- channelColors - an array of 16 strings with css colors for each channel.
+- channelColors - an array of 16 strings with CSS colors for each channel.
 - synth - an instance of [Synthetizer](Synthetizer-Class) class. Used for rendering its waveforms.
 - canvas - an HTMLCanvasElement. The canvas to render to.
 
@@ -49,7 +49,7 @@ renderer.noteTimes = [
                 length: 0.543 // the length of the note in seconds
             },
             
-            /*... a whole lot more events go here*/
+            /*... a lot more events go here*/
         ]
     },
     
@@ -68,13 +68,15 @@ Defaults to `true`.
 
 ### noteFallingTimeMs
 In miliseconds, how long should the note take to fall from the top to the trigger area.
-Sum with `noteAfterTriggerTimeMs` to get the full falling time. Defaults to 1000ms.
+Sum with `noteAfterTriggerTimeMs` to get the full falling time.
+It defaults to 1000 ms.
 ```js
 renderer.noteFallingTimeMs = 1000; // notes will take one second to fall.
 ```
 
 ### noteAfterTriggerTimeMs
-In miliseconds, how long should the note fall after being triggered. For example, if timeMs is 1000ms and afterTriggerTimeMs is 1000ms,
-the total falling time will be 2000ms and the notes will be triggered (IE. lit up) in the middle.
+In miliseconds, how long should the note fall after being triggered.
+For example, if timeMs is 1000 ms and afterTriggerTimeMs is 1000 ms,
+the total falling time will be 2000 ms, and the notes will be triggered (IE. lit up) in the middle.
 Sum with `noteFallingTimeMs` to get the full falling time. 
-Defaults to 0ms.
+It defaults to 0 ms.
