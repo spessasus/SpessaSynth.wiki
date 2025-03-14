@@ -14,7 +14,7 @@ The index of the primary source.
 ### sourceCurveType
 The primary source's curve types.
 
-` `
+
 ### secSrcPolarity
 The secondary source's polarity.
 ### secSrcDirection
