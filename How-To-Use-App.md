@@ -77,3 +77,4 @@ Here are all the keybinds:
 - Shift: hold pedal for the keyboard
 - Backspace: MIDI Panic (stop all notes)
 - B: Toggle High Performance Mode
+- `F11`: Toggle Fullscreen
