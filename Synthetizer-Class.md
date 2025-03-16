@@ -63,7 +63,6 @@ This is the main module that generates the sound.
     * [system](#system)
     * [highPerformanceMode](#highperformancemode)
     * [channelProperties](#channelproperties)
-    * [channelTranspositions](#channeltranspositions)
 * [Managers And Modes](#managers-and-modes)
   * [Synth Event Handler](#synth-event-handler)
   * [SoundFont Manager](#soundfont-manager)
@@ -758,6 +757,7 @@ The current channel properties. An `array` of objects formatted like this:
  * @property {number} pitchBendRangeSemitones - the pitch bend's range, in semitones
  * @property {boolean} isMuted - indicates whether the channel is muted
  * @property {boolean} isDrum - indicates whether the channel is a drum channel
+ * @property {number} transposition - the channel's transposition, in semitones
  */
 ```
 
@@ -765,13 +765,6 @@ The current channel properties. An `array` of objects formatted like this:
 console.log(synth.channelProperties[0]); // {voicesAmount: 0, pitchBend: 0, pitchBendRangeSemitones: 2, isMuted: false, isDrum: false }
 ```
 
-### channelTranspositions
-The current transpositions of all channels. In semitones, but can be decimal.
-An array of numbers
-
-```js
-console.log(synth.channelTranspositions[0]); // 1.5 - channel 0 is transposed by 1 semitone and 50 cents up
-```
 
 # Managers And Modes
 Below are the additional managers for the synthesizer.
