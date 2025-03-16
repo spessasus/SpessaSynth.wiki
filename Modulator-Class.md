@@ -75,6 +75,7 @@ Note: cB - centibels, 1/10 of a decibel
 | Chorus depth Negative Unipolar Linear      | No controller                              | Chorus effects send      | 1000      percent | SF2 Default, amount increased |
 | Poly Pressure Positive Unipolar Linear     | No controller                              | Vibrato LFO to pitch     | 50         cents  | ⚠️ NOT STANDARD ⚠️            |
 | CC 92 depth Positive Unipolar Linear       | No controller                              | Mod LFO to volume        | 24            cB  | ⚠️ NOT STANDARD ⚠️            |
+| CC 72 Positive Bipolar Convex              | No controller                              | Volume envelope attack   | 6000   timecents  | ⚠️ NOT STANDARD ⚠️            |
 | CC 72 Positive Bipolar Linear              | No controller                              | Volume envelope release  | 3600   timecents  | ⚠️ NOT STANDARD ⚠️            |
 | CC 74 Positive Bipolar Linear              | No controller                              | Initial filter Cutoff    | 6000   abs cents  | ⚠️ NOT STANDARD ⚠️            |
 | CC 71 Positive Bipolar Linear              | No controller                              | Initial filter Resonance | 250           cB  | ⚠️ NOT STANDARD ⚠️            |
