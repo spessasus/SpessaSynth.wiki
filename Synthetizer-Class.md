@@ -757,12 +757,14 @@ The current channel properties. An `array` of objects formatted like this:
  * @property {number} pitchBendRangeSemitones - the pitch bend's range, in semitones
  * @property {boolean} isMuted - indicates whether the channel is muted
  * @property {boolean} isDrum - indicates whether the channel is a drum channel
+ * @property {number} transposition - the channel's transposition, in semitones
  */
 ```
 
 ```js
 console.log(synth.channelProperties[0]); // {voicesAmount: 0, pitchBend: 0, pitchBendRangeSemitones: 2, isMuted: false, isDrum: false }
 ```
+
 
 # Managers And Modes
 Below are the additional managers for the synthesizer.
