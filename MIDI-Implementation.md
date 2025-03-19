@@ -131,11 +131,13 @@ Below is the list of currently implemented Non-Registered Parameters.
 
 | NRPN MSB | NRPN LSB   | Name              | Explanation                                                                                | Default             |
 |----------|------------|-------------------|--------------------------------------------------------------------------------------------|---------------------|
-| 1        | 8          | Vibrato rate      | Controls the vibrato rate. The calculation to hertz is as follows: `hz = (value / 64) * 8` | 0 (disabled)        |
-| 1        | 9          | Vibrato depth     | Controls the vibrato depth. Depth ratio is as calculated as follows: `depth = value / 2`   | 0 (disabled)        |
-| 1        | 10         | Vibrato delay     | Controls the vibrato delay. Calculation to seconds is as follows: `(64 / value) / 3`       | 0 (disabled)        |
-| 1        | A          | TVF Filter Cutoff | Controls the filter cutoff using the CC 74 (brightness)                                    | 64 (no change)      |
-| 1D       | N/A        | Drum Reverb       | Adjusts the reverb controller if the channel is drum chanel                                | 40 (default reverb) |
+| 0x1        | 0x8          | Vibrato rate      | Controls the vibrato rate. The calculation to hertz is as follows: `hz = (value / 64) * 8` | 0 (disabled)        |
+| 0x1        | 0x9          | Vibrato depth     | Controls the vibrato depth. Depth ratio is as calculated as follows: `depth = value / 2`   | 0 (disabled)        |
+| 0x1        | 0xA        | Vibrato delay     | Controls the vibrato delay. Calculation to seconds is as follows: `(64 / value) / 3`       | 0 (disabled)        |
+| 0x1        | 0x20          | TVF Filter Cutoff | Controls the filter cutoff using the CC 74 (brightness)                                    | 64 (no change)      |
+| 0x1D       | N/A        | Drum Reverb       | Adjusts the reverb controller if the channel is drum chanel                                | 0 (default reverb)  |
+| 0x01       | 0x66          | EG Release Time         | Controls the volume envelope release time using CC 72        | 64 (no change)      |
+| 0x01       | 0x64          | EG Attack Time                 | Controls the volume envelope attack time using CC 73        | 64 (no change)      |
 
 ## System Exlusives
 ### Supported System Exclusives
