@@ -73,7 +73,7 @@ Below is the list of controllers supported by default.
 | 65                   | Portamento On/Off                   | 0 - 63 is off, 64 - 127 is on                                                                          | Controls if the portamento is enabled or not.                                                                                                                          | off           |
 | 71                   | Filter Reasonance                   | The resonance (0 - 127) 0 is 25 dB less, 64 is unchanged, 127 is 25 dB more          ⚠️NON-STANDARD!⚠️ | Controls the filter resonance of the given patch.                                                                                                                      | 64            |
 | 72                   | Attack Time                         | The attack time (0- 127) 64 is normal, 0 is the fastest, 127 is the slowest          ⚠️NON-STANDARD!⚠️ | Controls the attack time for the given patch.                                                                                                                          | 64            |
-| 72                   | Release Time                        | The release time (0- 127) 64 is normal, 0 is the fastest, 127 is the slowest         ⚠️NON-STANDARD!⚠️ | Controls the release time for the given patch.                                                                                                                         | 64            |
+| 73                   | Release Time                        | The release time (0- 127) 64 is normal, 0 is the fastest, 127 is the slowest         ⚠️NON-STANDARD!⚠️ | Controls the release time for the given patch.                                                                                                                         | 64            |
 | 74                   | Brightness                          | The brightness (0 - 127) 0 is muffled, 64 is no additional filter, 127 is most clear ⚠️NON-STANDARD!⚠️ | Controls the brightness (lowpass frequency) of the given patch.                                                                                                        | 64            |
 | 84                   | Portamento Control                  | The key number glide should start from (0 - 127)                                                       | Controls the portamento target key. [See portamento implementation](#portamento-implementation)                                                                        | 0             |
 | 91                   | Effects 1 Depth (reverb)            | The reverb depth (0 - 127) [See important info](Modulator-Class#reverb-and-chorus-modulators)          | Controls the reverb effect send for the given channel.                                                                                                                 | 40            |
@@ -87,6 +87,9 @@ Below is the list of controllers supported by default.
 | 121                  | Reset All Controllers               | Not Applicable                                                                                         | Resets all controllers to their default values.                                                                                                                        | N.A.          |
 
 ### Default controller values
+
+> [!IMPORTANT]
+> "Reset All Controllers" (CC#121) is implemented according to [RP-15 recommended practice.](https://amei.or.jp/midistandardcommittee/Recommended_Practice/e/rp15.pdf)
 
 Below are all the controller values which are not zero when the controllers are reset.
 
