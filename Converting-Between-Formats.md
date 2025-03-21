@@ -53,7 +53,7 @@ const output= sfont.writeDLS();
 ## RMI To MIDI
 ```js
 const RMID = new MIDI(input);
-const output = writeMIDIFile(RMID);
+const output = RMID.writeMIDI();
 ```
 
 ## RMI To SF2/SF3
@@ -70,9 +70,8 @@ const mid = new MIDI(input1);
 const sfont = loadSoundFont(input2);
 // compress this if you want
 const sfontBinary = sfont.write();
-const output = writeRMIDI(
+const output = mid.writeRMIDI(
     sfontBinary,
-    mid,
     sfont,
     0, // bank offset: adjust this if necessary
     "utf-8", // encoding: utf-8 recommended
@@ -91,9 +90,8 @@ const output = writeRMIDI(
 const dlsRMID = new MIDI(input);
 const sfont = loadSoundFont(dlsRMID.embeddedSoundFont);
 const sfontBinary = sfont.write();
-const output = writeRMIDI(
+const output = dlsRMID.writeRMIDI(
     sfontBinary,
-    dlsRMID,
     sfont,
     dlsRMID.bankOffset, // bank offset gets detected for DLS rmi
     "utf-8", // encoding: utf-8 recommended

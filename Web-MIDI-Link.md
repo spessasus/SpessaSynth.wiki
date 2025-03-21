@@ -4,9 +4,9 @@ This simple module adds [Web MIDI Link](https://www.g200kg.com/en/docs/webmidili
 ## Importing
 ```js
 // normal install
-import { WebMidiLinkHandler } from "./spessasynth_lib/external_midi/web_midi_link.js";
+import { WebMIDILinkHandler } from "./spessasynth_lib/external_midi/web_midi_link.js";
 // npm package
-import { WebMidiLinkHandler } from "spessasynth_lib";
+import { WebMIDILinkHandler } from "spessasynth_lib";
 ```
 
 > [!TIP]
@@ -14,6 +14,6 @@ import { WebMidiLinkHandler } from "spessasynth_lib";
 
 ## Initialization
 ```js
-new WebMidiLinkHandler(synth);
+new WebMIDILinkHandler(synth);
 ```
 - synth - a `Synthetizer` instance to connect the link to.

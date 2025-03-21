@@ -22,7 +22,7 @@ const mid = new MIDIBuilder(name, timeDivision = 480, initialTempo = 120);
 
 The file is initialized with one track.
 
-This class inherits from `MIDI` which means it can simply be passed to [writeMIDIFile](Writing-MIDI-Files#writemidifile)
+This class inherits from `MIDI` which means it can simply be passed to [writeMIDI](Writing-MIDI-Files#writemidi)
 or [Sequencer](Sequencer-Class#initialization).
 
 ## Methods
@@ -140,7 +140,7 @@ mid.addNoteOff(10000, 0, 0, 72);
 mid.flush();
 
 // Write the MIDI file to a blob and save it
-const b = writeMIDIFile(mid);
+const b = mid.writeMIDI();
 const blob = new Blob([b.buffer], { type: "audio/mid" });
 const url = URL.createObjectURL(blob);
 const a = document.createElement("a");

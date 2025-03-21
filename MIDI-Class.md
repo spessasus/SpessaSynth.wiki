@@ -33,9 +33,12 @@ This is the module responsible for parsing MIDI files into objects readable by [
       * [bankOffset](#bankoffset)
       * [RMIDInfo](#rmidinfo)
     * [tracks](#tracks)
-  * [Functions](#functions)
+  * [Methods](#methods)
     * [MIDIticksToSeconds](#miditickstoseconds)
-    * [writeMIDIFile](#writemidifile)
+    * [writeMIDI](#writemidi)
+    * [writeRMIDI](#writermidi)
+    * [modifyMIDI](#modifymidi)
+    * [applySnapshotToMIDI](#applysnapshottomidi)
   * [How the file is stored](#how-the-file-is-stored)
     * [Extracting info from the "tracks" property](#extracting-info-from-the-tracks-property)
 <!-- TOC -->
@@ -195,35 +198,59 @@ An `Object` representing the INFO chunk of an RMID file. [See this for more info
 ### tracks
 The actual MIDI sequence data. Described below.
 
-## Functions
+## Methods
 ### MIDIticksToSeconds
 Calculates time in seconds given the MIDI ticks.
 
 ```js
-MIDIticksToSeconds(ticks, midi);
+midi.MIDIticksToSeconds(ticks);
 ```
 
 - ticks - `number` - the time in MIDI ticks.
-- midi - `MIDI` - the MIDI sequence to calculate the time with.
 
 The returned value is the time in seconds from the start of the MIDI to the given tick. 
 
-### writeMIDIFile
-Renders the sequence as a .mid-file. [More info](Writing-MIDI-Files)
+### writeMIDI
+Renders the sequence as a .mid-file.
+See [Writing MIDI files](Writing-MIDI-Files#writemidi) for more info.
 
 ```js
-writeMIDIFile(midi);
+midi.writeMIDI();
 ```
-- midi - the `MIDI` instance to export.
 
 The returned value is an `Uint8Array` - a binary representation of the .mid-file.
+
+
+### writeRMIDI
+This function writes out an RMIDI file (MIDI + SF2).
+[See more info about this format](https://github.com/spessasus/sf2-rmidi-specification#readme)
+```js
+const rmidiBinary = midi.writeRMIDI(
+    soundfontBinary,
+    soundfont, 
+    bankOffset = 0, 
+    encoding = "Shift_JIS", 
+    metadata = {},
+    correctBankOffset = true
+);
+```
+- See [Writing MIDI files](Writing-MIDI-Files#writermidi) for more info.
+
+### modifyMIDI
+A function for modifying MIDI files.
+See [Writing MIDI files](Writing-MIDI-Files#modifymidi) for more info.
+
+
+### applySnapshotToMIDI
+A function for applying a [Synthesizer snapshot](Synthetizer-Class#getsynthesizersnapshot) to a MIDI file.
+See [Writing MIDI files](Writing-MIDI-Files) for more info.
 
 ## How the file is stored
 The file is stored as an array of tracks, accesible via `parsedMIDI.tracks`.
 Each track is an array of events. 
-Each event is a `MidiMessage` class, which is defined as follows;
+Each event is a `MIDIMessage` class, which is defined as follows;
 ```js
-class MidiMessage
+class MIDIMessage
 {
   /**
    * absolute amount of MIDI Ticks from the start of the track

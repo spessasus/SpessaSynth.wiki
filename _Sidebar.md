@@ -8,7 +8,9 @@
 - [Key Modifier Manager](Key-Modifier-Manager)
 ### [Importing the worklet](Importing-The-Worklet)
 ### [Sequencer](Sequencer-Class)
-### [SoundFont parser](SoundFont2-Class)
+### [Sound bank parser](SoundFont2-Class)
+
+### [All NPM exports](All-NPM-Exports)
 
 - [Preset](Preset-Class)
 - [Sample](Sample-Class)

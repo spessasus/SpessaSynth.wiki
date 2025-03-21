@@ -23,14 +23,13 @@ It also contains support for `.dls` files.
     * [write](#write)
     * [writeDLS](#writedls)
     * [mergeSoundfonts](#mergesoundfonts)
+    * [trimSoundBank](#trimsoundbank)
+    * [getDummySoundfontFile](#getdummysoundfontfile)
   * [Properties](#properties)
     * [presets](#presets)
     * [soundFontInfo](#soundfontinfo)
-  * [Writing a Trimmed SoundFont](#writing-a-trimmed-soundfont)
-    * [trimSoundfont](#trimsoundfont)
-    * [getDummySoundfontFile](#getdummysoundfontfile)
   * [SoundFont Internal Structure](#soundfont-internal-structure)
-    * [BasicSoundFont structure](#basicsoundfont-structure)
+    * [BasicSoundBank structure](#basicsoundbank-structure)
     * [compressionFunction](#compressionfunction)
 <!-- TOC -->
 
@@ -51,7 +50,7 @@ const soundFont = loadSoundFont(arrayBuffer);
 ```
 - `arrayBuffer` - An `ArrayBuffer` representing the binary file data either DLS level 1/2 or SoundFont2.
 
-The returned value is the parsed `BasicSoundFont`, described below.
+The returned value is the parsed `BasicSoundBank`, described below.
 
 ## Methods
 
@@ -104,14 +103,39 @@ Writes out a DLS Level 2 sound bank. The return value is an `Uint8Array` - the b
 ### mergeSoundfonts
 Merges multiple SoundFonts, adding (not replacing) presets on top of the previous ones, and returns a new SoundFont.
 ```js
-BasicSoundFont.mergeSoundfonts(soundfont1, soundfont2, soundfont3, /* more here... */);
+BasicSoundBank.mergeSoundBanks(soundfont1, soundfont2, soundfont3, /* more here... */);
 ```
-- `soundfonts` - `BasicSoundFont` instances, with any number of inputs. The first is used as a base, and the rest are added on top.
+- `soundfonts` - `BasicSoundBank` instances, with any number of inputs. The first is used as a base, and the rest are added on top.
 
-The return value is a new `BasicSoundFont`.
+The return value is a new `BasicSoundBank`.
+
+The INFO data is taken from the first sound bank
 
 > [!NOTE]
 > This method is _static_.
+
+### trimSoundBank
+Trims the SoundFont _in place_ to only include samples used in the MIDI sequence,
+down to the exact key-velocity combinations.
+```js
+soundfont.trimSoundBank(midi);
+```
+- `midi` - `MIDI` - The MIDI file for which to trim the SoundFont.
+
+
+### getDummySoundfontFile
+Creates a fake soundfont with a single saw wave preset.
+Useful when a synthesizer initialization is needed but the proper soundfont isn't ready yet.
+
+```js
+const sfBinary = BasicSoundBank.getDummySoundfontFile();
+```
+
+- the returned value is an `ArrayBuffer` - the binary represenation of a soundfont file.
+
+> [!NOTE]
+> This method is _static_
+
 
 ## Properties
 
@@ -135,31 +159,6 @@ Check out [this website](https://mrtenz.github.io/soundfont2/getting-started/sou
 > `ifil` and `iver` are stored as strings like this: `major.minor`.
 > For example, major 2 minor 1 will be `2.1`
 
-## Writing a Trimmed SoundFont
-
-### trimSoundfont
-Trims the SoundFont _in place_ to only include samples used in the MIDI sequence, down to the exact key-velocity combinations.
-```js
-import { trimSoundfont } from './spessasynth_lib/soundfont/write/soundfont_trimmer.js'
-trimSoundfont(soundfont, midi);
-```
-- `soundfont` - `SoundFont2` - The SoundFont to trim.
-- `midi` - `MIDI` - The MIDI file for which to trim the SoundFont.
-
-
-### getDummySoundfontFile
-Creates a fake soundfont with a single saw wave preset.
-Useful when a synthesizer initialization is needed but the proper soundfont isn't ready yet.
-
-```js
-const sfBinary = BasicSoundFont.getDummySoundfontFile();
-```
-
-- the returned value is an `ArrayBuffer` - the binary represenation of a soundfont file.
-
-> [!NOTE]
-> This method is *static*
-
 ## SoundFont Internal Structure
 
 The following describes the internal structure of a SoundFont and includes some methods not mentioned above. Useful for editing the SoundFont.
@@ -172,7 +171,7 @@ The following describes the internal structure of a SoundFont and includes some 
 > [!WARNING]
 > Internal values not described here, such as `modulatorZoneSize`, should not be tampered with.
 
-### BasicSoundFont structure
+### BasicSoundBank structure
 - `soundFontInfo` (described above)
 - `deletePreset` (preset: Preset) -> Deletes a given preset.
 - `deleteInstrument` (instrument: Instrument) -> Deletes a given instrument. Cannot delete it if it's used.

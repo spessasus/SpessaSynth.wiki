@@ -6,7 +6,7 @@ Below is a basic guide to writing .mid and .rmi files.
 * [Writing MIDI Files](#writing-midi-files)
   * [Table of Contents](#table-of-contents)
   * [Writing a MIDI file](#writing-a-midi-file)
-    * [writeMIDIFile](#writemidifile)
+    * [writeMIDI](#writemidi)
     * [modifyMIDI](#modifymidi)
     * [applySnapshot](#applysnapshot)
     * [Example](#example)
@@ -28,22 +28,20 @@ Below is a basic guide to writing .mid and .rmi files.
 > [!IMPORTANT]
 > Also see [Creating MIDI Files From Scratch](Creating-MIDI-Files)
 
-### writeMIDIFile
+### writeMIDI
 Renders the sequence as a Standard MIDI File.
 
 ```js
-writeMIDIFile(midi);
+midi.writeMIDI();
 ```
-- midi - the `MIDI` instance to export.
 
 The returned value is an `Uint8Array` - a binary representation of the Standard MIDI File.
 
 ### modifyMIDI
 Allows easily modifying the sequence's programs and controllers.
 ```js
-modifyMIDI(midi, desiredProgramChanges, desiredControllerChanges, desiredChannelsToClear, desiredChannelsToTranspose);
+midi.modifyMIDI(desiredProgramChanges, desiredControllerChanges, desiredChannelsToClear, desiredChannelsToTranspose);
 ```
-- midi - the `MIDI` instance to modify.
 - desiredProgramChanges - an array of objects, defined as follows:
 ```js
 /**
@@ -81,9 +79,8 @@ modifyMIDI(midi, desiredProgramChanges, desiredControllerChanges, desiredChannel
 Applies a [SynthesizerSnapshot](Synthetizer-Class#getsynthesizersnapshot) to the sequence *in place*.
 This means changing the programs and controllers if they [are locked](Synthetizer-Class#lockcontroller).
 ```js
-applySnapshotToMIDI(midi, snapshot);
+midi.applySnapshotToMIDI(snapshot);
 ```
-- midi - the `MIDI` instance to modify.
 - snapshot - the `SynthesizerSnapshot` to use.
 
 For example, if channel 1 has locked preset on `Drawbar Organ`,
@@ -100,10 +97,10 @@ const synth = new Synthetizer(yourContext, yourSoundfontBuffer);
 
 // get the snapshot and apply it
 const snapshot = await synth.getSynthesizerSnapshot();
-applySnapshotToMIDI(midi, snapshot);
+mid.applySnapshotToMIDI(snapshot);
 
 // write midi 
-const midiBinary = writeMIDIFile(midi);
+const midiBinary = midi.writeMIDI();
 
 // save the file
 const blob = new Blob([midiBinary.buffer], {type: "audio/midi"});
@@ -119,9 +116,8 @@ a.click();
 This function writes out an RMIDI file (MIDI + SF2).
 [See more info about this format](https://github.com/spessasus/sf2-rmidi-specification#readme)
 ```js
-const rmidiBinary = writeRMIDI(
-    soundfontBinary, 
-    midi, 
+const rmidiBinary = midi.writeRMIDI(
+    soundfontBinary,
     soundfont, 
     bankOffset = 0, 
     encoding = "Shift_JIS", 
@@ -174,7 +170,7 @@ Defaults to `true`.
 
 
 > [!TIP]
-> use [trimSoundfont](SoundFont2-Class#trimsoundfont) to drastically reduce the file size.
+> use [trimSoundBank](SoundFont2-Class#trimsoundbank) to drastically reduce the file size.
 > consider also using compression (like shown in example) to save even more space. 
 > (using these both methods I managed to cram a 1GB soundfont into a 5MB RMIDI!)
 
@@ -201,7 +197,7 @@ document.getElementById("export").onchange = async () => {
     const midi = new MIDI(await midiInput.files[0].arrayBuffer());
 
     // trim the soundfont
-    trimSoundfont(soundfont, midi);
+    soundfont.trimSoundBank(soundfont);
     // write out with compression to save space (0.5 is medium quality)
     const soundfontBinary = soundfont.write({
         compress: true, 
@@ -209,7 +205,7 @@ document.getElementById("export").onchange = async () => {
         compressionFunction: EncodeVorbisFunction // Remember to get your compression function
     });
     // get the rmidi
-    const rmidiBinary = writeRMIDI(soundfontBinary, midi, soundfont, 0, 'utf-8', {
+    const rmidiBinary = midi.writeRMIDI(soundfontBinary, soundfont, 0, 'utf-8', {
         name: "A cool song",
         artist: "John",
         creationDate: new Date().toDateString(),
