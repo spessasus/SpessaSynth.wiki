@@ -14,6 +14,7 @@ This is the place where I try my best to explain the program.
 - [Writing MIDI files](Writing-MIDI-Files) - How to write MIDI and RMID files.
 - [Writing Wave files](Writing-Wave-Files) - How to write WAV files from `AudioBuffer`.
 - [Converting between formats](Converting-Between-Formats) - How to convert between various file formats.
+- [NPM Exports](All-NPM-Exports) - a listing of all the NPN exports in the `spessasynth_lib` NPM package.
 
 ## Extras
 ### [SF2 RMIDI Extension Specification](https://github.com/spessasus/sf2-rmidi-specification)
