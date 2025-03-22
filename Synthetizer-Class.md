@@ -152,7 +152,8 @@ worklet: (ctx, name, options) => new AudioWorkletNode(ctx, name, options);
 
 > [!IMPORTANT]
 > If you're rendering the audio to a file, it is highly recommended to supply the synthesizer with the reverb buffer
-> (even the stock one) through effects config, because it internally `fetch`es the file which will result in reverb
+> (even the stock one) through the effects' config.
+> This is because it internally has to decode the file which will result in reverb
 > enabling after a second or so.
 
 ## isReady
