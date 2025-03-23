@@ -732,7 +732,7 @@ console.log(`The current AudioContext's time is ${synth.currentTime}!`); // exam
 Indicates the current system the synth is in. Currently, there are: GM, GM2, GS, XG. Default is GS
 
 ```js
-console.log(synth.system); // "gm"
+console.log(synth.midiSystem); // "gm"
 ```
 
 ### highPerformanceMode
