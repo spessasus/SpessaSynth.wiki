@@ -166,12 +166,12 @@ Below is the list of currently implemented System Exclusive messages.
 | MIDI Tuning Standard   | See [this for more info](#midi-tuning-standard)                                   |
 
 ### Supported Bank systems
-| Name | Description                                                                                                                      |
-|------|----------------------------------------------------------------------------------------------------------------------------------|
-| GM   | Ignores all bank selects.                                                                                                        |
-| GM2  | Same as GS, except bank 120 means drum channel.                                                                                  |
-| GS   | Default. Bank MSB processed normally.                                                                                            |
-| XG   | If bank MSB is 120, 126 or 127, the channel is set to drums. If MSB is 64, it is used. Otherwise LSB is used as the bank number. |
+| Name | Description                                                                                                                                                                                             |
+|------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| GM   | Ignores all bank selects.                                                                                                                                                                               |
+| GM2  | Same as GS, except bank 120 means drum channel.                                                                                                                                                         |
+| GS   | Default. Bank MSB processed normally.                                                                                                                                                                   |
+| XG   | If bank MSB is 120, 126 or 127, the channel is set to drums. If MSB is 64, it is used. Otherwise LSB is used as the bank number. Note that XG Drums (on bank 127 instead of 128) are used if available. |
 
 
 ### GS Parameters
