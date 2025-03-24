@@ -169,7 +169,7 @@ Below is the list of currently implemented System Exclusive messages.
 | Name | Description                                                                                                                                                                                             |
 |------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | GM   | Ignores all bank selects.                                                                                                                                                                               |
-| GM2  | Same as XG.                                                                                                                                                                                             |
+| GM2  | Same as XG, with the exception of bank select defaulting to 121.                                                                                                                                        |
 | GS   | Default. Bank MSB processed normally.                                                                                                                                                                   |
 | XG   | If bank MSB is 120, 126 or 127, the channel is set to drums. If MSB is 64, it is used. Otherwise LSB is used as the bank number. Note that XG Drums (on bank 127 instead of 128) are used if available. |
 
