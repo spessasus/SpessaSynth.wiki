@@ -18,6 +18,7 @@ This is the module that plays the [parsed MIDI files](MIDI-Class) using the [`Sy
     * [stop](#stop)
     * [nextSong](#nextsong)
     * [previousSong](#previoussong)
+    * [setSongIndex](#setsongindex)
     * [connectMidiOutput](#connectmidioutput)
     * [addOnSongChangeEvent](#addonsongchangeevent)
     * [addOnTimeChangeEvent](#addontimechangeevent)
@@ -41,6 +42,7 @@ This is the module that plays the [parsed MIDI files](MIDI-Class) using the [`Sy
     * [Song Info](#song-info)
       * [midiData](#mididata)
       * [duration](#duration)
+      * [songListData](#songlistdata)
       * [songIndex](#songindex)
       * [songsAmount](#songsamount)
     * [Events](#events)
@@ -126,6 +128,13 @@ Play the previous song in the list.
 ```js
 sequencer.previousSong();
 ```
+
+### setSongIndex
+Set the song index to a specific number.
+```js
+sequencer.setSongIndex(index);
+```
+- index - number, the song index, zero-based.
 
 ### connectMidiOutput
 Connect a given MIDI output port and play the sequence to it.
@@ -300,9 +309,17 @@ console.log(`This song is named "${sequencer.midiData.midiName}"`);
 > Also keep in mind that The sequencer _preloads_ the samples for the MIDI, which might take a bit!
 
 #### duration
-Length of the track in seconds. Equivalent of `Audio.duration`;
+Length of the current track in seconds. Equivalent of `Audio.duration`;
 ```js
 console.log(`The track lasts for ${sequencer.duration} seconds!`);
+```
+
+#### songListData
+The data of all the sequences, stored like the `midiData` property, but for all songs.
+Allows creating playlists with the decoded titles and metadata.
+
+```js
+console.log(`The current playlist:\n${sequencer.songListData.map(s => s.midiName).join("\n")}`);
 ```
 
 #### songIndex
