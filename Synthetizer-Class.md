@@ -52,6 +52,7 @@ This is the main module that generates the sound.
     * [getSynthesizerSnapshot](#getsynthesizersnapshot)
     * [disableGSNRPparams](#disablegsnrpparams)
     * [connectIndividualOutputs](#connectindividualoutputs)
+    * [disconnectIndividualOutputs](#disconnectindividualoutputs)
     * [debugMessage](#debugmessage)
 * [Properties](#properties)
     * [eventHandler](#eventhandler)
@@ -678,6 +679,24 @@ The first node connects to the first channel and so on.
 const analyzers = Array(16).map(() => context.createAnalyser());
 synth.connectIndividualOutputs(analyzers);
 ```
+
+### disconnectIndividualOutputs
+
+Disconnects individual channel outputs from given target nodes.
+
+```js
+synth.disconnectIndividualOutputs(audioNodes);
+```
+
+- audioNodes - `audioNode[]` - an array of exactly 16 `AudioNodes` to disconnect each channel from.
+The first node disconnects the first channel and so on.
+
+**Example:**
+```js
+// disconnect the analyzers from earlier
+synth.disconnectIndividualOutputs(analyzers);
+```
+
 
 ### debugMessage
 

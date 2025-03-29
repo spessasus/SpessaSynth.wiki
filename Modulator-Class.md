@@ -53,7 +53,7 @@ Below is the table of modulator sources if the usesCC flag is set to 0.
 Below are the defined curve types of modulators:
 - 0 Linear - normal linear scale
 - 1 Concave - exponential ramp
-- 2 Convex - logarhitmic ramp
+- 2 Convex - logarithmic ramp
 - 3 Switch - 0.5 and below is 0 (or -1 for bipolar), above is 1
 
 
