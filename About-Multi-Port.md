@@ -25,23 +25,30 @@ This meta-event allows for distinguishing events on different ports, effectively
 
 ## SpessaSynth Implementation
 
-Here’s how SpessaSynth handles multi-port MIDI files. This approach is designed to work with various multi-port files and might be helpful for others implementing similar functionality.
+
+[**The code responsible for assigning the ports.**](https://github.com/spessasus/SpessaSynth/blob/7724bfc6fa67f35741e5778de8c1e4df19dc184d/src/spessasynth_lib/sequencer/worklet_sequencer/song_control.js#L19-L45)
+
+
+Here’s how SpessaSynth handles multi-port MIDI files.
+It seems to work with various multi-port files and might be helpful for others implementing this functionality as well.
 
 > [!NOTE]
-> This is specific to SpessaSynth’s implementation and may vary from other MIDI tools.
+> This is specific to SpessaSynth’s implementation and may differ in other MIDI tools
 
-1. **Port Assignment:** During MIDI file parsing, assign the detected MIDI ports to each track. If no port is found, use the next track's port. If no ports are specified, default to port `0`.
+1. During MIDI file parsing, assign the detected MIDI ports to each track. If no port is found, use the next track's port. If no ports are specified, default to port `0`.
 
-2. **Port Offsets:** When playback starts, assign each port a unique offset, incremented by 16 for each port. For example, if the first detected port is `1`, it gets an offset of `0`. The next port gets an offset of `16`, and so on.
+2. When playback starts, assign each port a unique offset, incremented by 16 for each port. For example, if the first detected port is `1`, it gets an offset of `0`. The next port gets an offset of `16`, and so on.
 
-3. **Channel Mapping:** When assigning offsets to ports, ensure each port has an additional 16 channels. This provides a unique range of channels for each port.
+3. When assigning offsets to ports, ensure each port has an additional 16 channels. This makes sure that each port has a different batch of 16 channels.
 
-4. **Port Prefix Handling:** On encountering a Port Prefix meta message, update the track’s port to the specified value. Assign an offset to this port as described in step 2 if it does not already have one.
+4. On encountering a Port Prefix meta-message, update the track’s port to the specified value. Assign an offset to this port as described in step 2 if it does not already have one.
 
-5. **Final Channel Calculation:** For voice and system exclusive messages, add the port offset to the channel number to determine the final channel used.
+5. For voice and system exclusive messages, add the port offset to the channel number to determine the final channel used.
 
 > [!IMPORTANT]
-> If the MIDI track has MIDI port events, the first port applies to starting from the first event, even if the port event is not the first one. This is a behavior that seems to fix most of musescore's MIDI files.
+> If the MIDI track has MIDI port events, the first port applies to starting from the first event,
+> even if the port event is not the first one. 
+> This is a behavior that seems to fix most of musescore's MIDI files.
 
 ### Example
 
