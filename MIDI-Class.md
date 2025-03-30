@@ -12,6 +12,7 @@ This is the module responsible for parsing MIDI files into objects readable by [
   * [Initialization](#initialization)
   * [Properties](#properties)
     * [tracksAmount](#tracksamount)
+    * [trackNames](#tracknames)
     * [timeDivision](#timedivision)
     * [midiName](#midiname)
     * [fileName](#filename)
@@ -65,6 +66,12 @@ const parsedMIDI = new MIDI(arrayBuffer);
 The number of tracks in the file.
 ```js
 console.log(`this file has ${parsedMIDI.tracksAmount}`);
+```
+
+### trackNames
+The track names of the MIDI file. If a track doesn't have a name, it will have an empty string.
+```js
+console.log(`First track is called ${parsedMIDI.trackNames[0]}`);
 ```
 
 ### timeDivision

@@ -29,7 +29,7 @@ Below is a basic guide to writing .mid and .rmi files.
 > Also see [Creating MIDI Files From Scratch](Creating-MIDI-Files)
 
 ### writeMIDI
-Renders the sequence as a Standard MIDI File.
+Renders the sequence as a Standard MIDI File. Note: makes heavy use of the running status.
 
 ```js
 midi.writeMIDI();
