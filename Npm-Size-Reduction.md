@@ -1,6 +1,12 @@
 # NPM size reduction
 The npm package works slightly differently than the standard installation.
 
+> [!CAUTION]
+> Do *not* use CDNs in your page linking directly to the package!
+> It is not designed to be used this way, as a lot of redundant code will have to be fetched by the user.
+> Downloading the package yourself and using bundlers with minified files instead will save a lot of bandwidth.
+
+
 ## The problem
 The library contains a lot of other functionality than just the synthesizer,
 which probably most people are going to use.
