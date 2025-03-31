@@ -17,6 +17,10 @@ This describes what messages SpessaSynth can receive.
   * [System Exlusives](#system-exlusives)
     * [Supported System Exclusives](#supported-system-exclusives)
     * [Supported Bank systems](#supported-bank-systems)
+      * [GM](#gm)
+      * [GM2](#gm2)
+      * [GS](#gs)
+      * [XG](#xg)
     * [GS Parameters](#gs-parameters)
     * [XG Part Setup](#xg-part-setup)
     * [MIDI Tuning Standard](#midi-tuning-standard)
@@ -166,12 +170,24 @@ Below is the list of currently implemented System Exclusive messages.
 | MIDI Tuning Standard   | See [this for more info](#midi-tuning-standard)                                   |
 
 ### Supported Bank systems
-| Name | Description                                                                                                                                                                                             |
-|------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| GM   | Ignores all bank selects.                                                                                                                                                                               |
-| GM2  | Same as XG, with the exception of bank select defaulting to 121.                                                                                                                                        |
-| GS   | Default. Bank MSB processed normally.                                                                                                                                                                   |
-| XG   | If bank MSB is 120, 126 or 127, the channel is set to drums. If MSB is 64, it is used. Otherwise LSB is used as the bank number. Note that XG Drums (on bank 127 instead of 128) are used if available. |
+
+#### GM
+Ignores all bank-selects.
+                                                                                                                                                                            
+#### GM2
+Same as XG, except bank select defaults to 121.
+
+#### GS
+Default. Bank MSB processed directly, LSB is ignored. For GS drum channels, only bank 128 is allowed.
+
+#### XG
+If bank MSB is 120, 126 or 127, the channel is set to drums.
+If MSB is 64, it is used.
+Otherwise, LSB is used as the bank number.
+
+The bank will be classified as an XG bank if it only contains valid drum programs on banks 120, 126 and 127.
+If not, the bank will be forced to 128.
+Note that XG Drums (on bank 127 instead of 128) are used if available.
 
 
 ### GS Parameters
