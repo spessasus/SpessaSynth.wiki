@@ -58,6 +58,7 @@ This is the main module that generates the sound.
     * [eventHandler](#eventhandler)
     * [soundfontManager](#soundfontmanager)
     * [keyModifierManager](#keymodifiermanager)
+    * [presetList](#presetlist)
     * [voicesAmount](#voicesamount)
     * [voiceCap](#voicecap)
     * [currentTime](#currenttime)
@@ -720,6 +721,19 @@ The synthesizer's soundfont manager. Refer to [The soundfont manager](SoundFont-
 
 The synthesizer's key modifier manager. Refer to [Key modifier manager](Key-Modifier-Manager) for more.
 
+### presetList
+
+The current preset list of the synthesizer,
+including all soundbanks with their offsets set through the soundfontManager.
+
+Stored as a list of objects:
+- `bank` - number - the bank number of the preset.
+- `program` - number - the MIDI program number of the preset.
+- `presetName` - string - the preset's name.
+
+> [!TIP]
+> It is still recommended to use `presetlistchange` event as the data may not be immediately available.
+
 ### voicesAmount
 
 The current amount of voices (notes) playing or during their release phase.
@@ -778,6 +792,8 @@ The current channel properties. An `array` of objects formatted like this:
  * @property {boolean} isMuted - indicates whether the channel is muted
  * @property {boolean} isDrum - indicates whether the channel is a drum channel
  * @property {number} transposition - the channel's transposition, in semitones
+ * @property {number} bank - the bank number of the current preset
+ * @property {number} program - the MIDI program number of the current preset
  */
 ```
 
