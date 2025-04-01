@@ -1,6 +1,23 @@
 # Creating MIDI files
 SpessaSynth allows you to create MIDI files from scratch via `MIDIBuilder`
 
+<!-- TOC -->
+* [Creating MIDI files](#creating-midi-files)
+  * [Importing](#importing)
+  * [Initialization](#initialization)
+  * [Methods](#methods)
+    * [flush](#flush)
+    * [addNewTrack](#addnewtrack)
+    * [addEvent](#addevent)
+    * [addSetTempo](#addsettempo)
+    * [addNoteOn](#addnoteon)
+    * [addNoteOff](#addnoteoff)
+    * [addProgramChange](#addprogramchange)
+    * [addControllerChange](#addcontrollerchange)
+    * [addPitchWheel](#addpitchwheel)
+  * [Example usage](#example-usage)
+<!-- TOC -->
+
 ## Importing
 ```js
 // normal install
@@ -86,6 +103,17 @@ mid.addNoteOff(ticks, track, channel, midiNote);
 - `track` - `number` - the track to use.
 - `channel` - `number` - the MIDI channel to use. Ranges from 0 to 15.
 - `midiNote` - `number` - the MIDI key number to release. Ranges from 0 to 127.
+
+### addProgramChange
+Adds a new "program change" message.
+
+```js
+mid.addProgramChange(ticks, track, channel, programNumber)
+```
+- `ticks` - `number` - the MIDI tick time of the event.
+- `track` - `number` - the track to use.
+- `channel` - `number` - the MIDI channel to use. Ranges from 0 to 15.
+- `programNumber` - `number` - the new MIDI program number to change.
 
 ### addControllerChange
 Adds a new "controller change" message.
