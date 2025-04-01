@@ -160,14 +160,14 @@ worklet: (ctx, name, options) => new AudioWorkletNode(ctx, name, options);
 
 ## isReady
 
-A promise that gets resolved when the worklet synthesizer gets fully initialized (including sf3 support)
+A promise that gets resolved when the worklet synthesizer gets fully initialized with the SF3 decoded.
 
 ```js
 await synth.isReady;
 ```
 
-> [!TIP]
-> It is recommended (but not always required) to wait for this promise.
+> [!IMPORTANT]
+> Remember to wait for this promise before playing anything!
 
 ## Example initialization
 Below is a simple example of creating 
