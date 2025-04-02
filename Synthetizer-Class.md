@@ -116,6 +116,8 @@ Useful
   It defaults to 0.
   Make sure your `OfflineAudioContext`'s length accounts for
     these!
+  - sequencerOptions: The same object as with [the sequencer constructor `options` parameter.](Sequencer-Class#initialization)
+  Note that the `autoPlay` property will be ignored.
 - synthConfig → optional, the configuration for audio effects. [See below.](#synth-config)
 
 > [!CAUTION]
@@ -157,6 +159,9 @@ worklet: (ctx, name, options) => new AudioWorkletNode(ctx, name, options);
 > (even the stock one) through the effects' config.
 > This is because it internally has to decode the file which will result in reverb
 > enabling after a second or so.
+
+> [!IMPORTANT]
+> The `effectsConfig` in the snapshot within `startRenderingData` override `synthConfig` if provided.
 
 ## isReady
 
