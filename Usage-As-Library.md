@@ -77,7 +77,7 @@ The demo uses three classes:
 #### simple_demo.html
 ```html
 <p id="message">Please wait for the soundFont to load.</p>
-<input type="file" id="midi_input" accept=".mid, .rmi">
+<input type="file" id="midi_input" accept=".mid, .rmi, .xmf, .mxmf">
 <script src="simple_demo.js" type="module"></script>
 ```
 
@@ -157,7 +157,7 @@ Let's add some control buttons:
 
 <div class='example_content'>
     <p id='message'>Please wait for the soundFont to load.</p>
-    <input accept='.mid, .rmi' id='midi_input' multiple type='file'>
+    <input accept='.mid, .rmi, .xmf, .mxmf' id='midi_input' multiple type='file'>
     <br><br>
     <input id='progress' max='1000' min='0' type='range' value='0'>
     <br>
@@ -398,7 +398,7 @@ We need to add the canvas and our "keyboard"
 
 <div class='example_content'>
     <p id="message">Please wait for the soundFont to load.</p>
-    <input type="file" id="midi_input" multiple accept=".mid, .rmi">
+    <input type="file" id="midi_input" multiple accept=".mid, .rmi, .xmf, .mxmf">
     <br><br>
     <canvas id="canvas" width="1000" height="500"></canvas>
     <table>
