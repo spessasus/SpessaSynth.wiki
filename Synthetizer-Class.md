@@ -155,12 +155,6 @@ worklet: (ctx, name, options) => new AudioWorkletNode(ctx, name, options);
 > Pass `undefined` to `chorusConfig` or `reverbImpulseResponse` to use the defaults.
 
 > [!IMPORTANT]
-> If you're rendering the audio to a file, it is highly recommended to supply the synthesizer with the reverb buffer
-> (even the stock one) through the effects' config.
-> This is because it internally has to decode the file which will result in reverb
-> enabling after a second or so.
-
-> [!IMPORTANT]
 > The `effectsConfig` in the snapshot within `startRenderingData` override `synthConfig` if provided.
 
 ## isReady
@@ -171,8 +165,9 @@ A promise that gets resolved when the worklet synthesizer gets fully initialized
 await synth.isReady;
 ```
 
-> [!IMPORTANT]
-> Remember to wait for this promise before playing anything!
+> [!CAUTION]
+> Remember to wait for this promise before playing anything or rendering audio!
+> Not waiting may break SF3 and reverb support!
 
 ## Example initialization
 Below is a simple example of creating 
