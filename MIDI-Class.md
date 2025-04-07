@@ -23,6 +23,7 @@ This is the module responsible for parsing MIDI files into objects readable by [
     * [loop](#loop)
     * [format](#format)
     * [firstNoteOn](#firstnoteon)
+    * [lastVoiceEventTick](#lastvoiceeventtick)
     * [duration](#duration)
     * [midiPorts](#midiports)
     * [midiPortChannelOffsets](#midiportchanneloffsets)
@@ -144,9 +145,17 @@ console.log(parsedMIDI.format); // 1
 ```
 
 ### firstNoteOn
-The tick number of the first noteOn event in the sequence. It can be used to skip the initial silence.
+The MIDI tick number of the first noteOn event in the sequence. It can be used to skip the initial silence.
 ```js
 console.log(parsedMIDI.firstNoteOn); // 1294
+```
+
+### lastVoiceEventTick
+The MIDI tick number of the last voice event in the sequence.
+Treated as the last event in the sequence, even if the end of track is later.
+
+```js
+console.log(parsedMIDI.lastVoiceEventTick); // 14518
 ```
 
 ### duration
@@ -154,6 +163,12 @@ The sequence's duration in seconds.
 ```js
 console.log(parsedMIDI.duration); // 125.64;
 ```
+
+> [!IMPORTANT]
+> The MIDI file's duration is the start of the file to `midi.lastVoiceEventTick`.
+> To alter the end time, 
+> add a controller change (preferably an unused CC, like CC#50) at the time you want the file to end,
+> then run `midi.flush()`
 
 ### midiPorts
 The detected midi ports for each track. Each port represents a batch of 16 channels.
