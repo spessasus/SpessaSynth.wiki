@@ -229,7 +229,7 @@ synth.sendMessage([0x92, 0x3D, 0x78]);
 Play the given note.
 
 ```js
-synth.noteOn(channel, midiNote, velocity, enableDebugging);
+synth.noteOn(channel, midiNote, velocity);
 ```
 
 - channel - the MIDI channel to use. It usually ranges from 0 to 15, but it depends on the channel count.
@@ -238,9 +238,6 @@ synth.noteOn(channel, midiNote, velocity, enableDebugging);
 Note that velocity of 0 has
   the same effect as using `noteOff`.
   Ranges from 0 to 127, where 127 is the loudest and 1 is the quietest.
-- enableDebugging - boolean, used only for debugging.
-When `true`, the console will print out tables of the soundfont
-  generator data used to play the note.
 
 **Example:**
 ```js
