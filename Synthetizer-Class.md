@@ -23,6 +23,7 @@ This is the main module that generates the sound.
   * [Example initialization](#example-initialization)
 * [Destruction](#destruction)
 * [Methods](#methods)
+    * [Event options](#event-options)
     * [sendMessage](#sendmessage)
   * [Channel related](#channel-related)
     * [noteOn](#noteon)
@@ -205,16 +206,24 @@ synth.destroy();
 > (E.g. `noteOn` won't instantly increase the voice
 > count in `channelProperties`)
 
+### Event options
+Most real-time events (note on, off, etc.) can be scheduled as they take an object called `eventOptions`.
+
+Here are the currently defined properties:
+- `time` - number - the audio context time in seconds for when the event occurs.
+If the time provided is below the current time, the event gets executed immediately.
+
 ### sendMessage
 
 Send a raw MIDI message to the synthesizer. Calls noteOn, noteOff, etc. internally.
 
 ```js
-synth.sendMessage(message, channelOffset = 0);
+synth.sendMessage(message, channelOffset = 0, eventOptions);
 ```
 
 - message - an array of bytes (numbers from 0 to 255). The MIDI message to process.
 - channelOffset, optional - adds to the channel number of the message. It defaults to 0.
+- eventOptions - refer to [event options](#event-options). It can be undefined.
 
 **Example:**
 ```js
@@ -229,7 +238,7 @@ synth.sendMessage([0x92, 0x3D, 0x78]);
 Play the given note.
 
 ```js
-synth.noteOn(channel, midiNote, velocity);
+synth.noteOn(channel, midiNote, velocity, eventOptions);
 ```
 
 - channel - the MIDI channel to use. It usually ranges from 0 to 15, but it depends on the channel count.
@@ -238,6 +247,7 @@ synth.noteOn(channel, midiNote, velocity);
 Note that velocity of 0 has
   the same effect as using `noteOff`.
   Ranges from 0 to 127, where 127 is the loudest and 1 is the quietest.
+- eventOptions - refer to [event options](#event-options). It can be undefined.
 
 **Example:**
 ```js
@@ -250,11 +260,12 @@ synth.noteOn(0, 64, 120);
 Stop the given note.
 
 ```js
-synth.noteOff(channel, midiNote);
+synth.noteOff(channel, midiNote, eventOptions);
 ```
 
 - channel - the MIDI channel to use. It Usually ranges from 0 to 15, but it depends on the channel count.
 - midiNote - the note to play. Ranges from 0 to 127.
+- eventOptions - refer to [event options](#event-options). It can be undefined.
 
 **Note that when `highPerformanceMode` is set to true, the note will always have a release time of 50ms.**
 
@@ -269,7 +280,7 @@ synt.noteOff(15, 77);
 Change the preset for the given channel.
 
 ```js
-synth.programChange(channel, programNumber);
+synth.programChange(channel, programNumber, eventOptions);
 ```
 
 - channel - the MIDI channel to change. It usually ranges from 0 to 15, but it depends on the channel count.
@@ -277,6 +288,7 @@ synth.programChange(channel, programNumber);
 Ranges from 0 to 127.
 To use other banks, go
   to [controllerChange](#controllerChange).
+- eventOptions - refer to [event options](#event-options). It can be undefined.
 
 **Example:**
 ```js
@@ -289,11 +301,12 @@ synth.programChange(0, 16);
 Change the channel's pitch, including the currently playing notes.
 
 ```js
-synth.pitchWheel(channel, MSB, LSB);
+synth.pitchWheel(channel, MSB, LSB, eventOptions);
 ```
 
 - channel - the MIDI channel to use. It usually ranges from 0 to 15, but it depends on the channel count.
 - MSB and LSB. 7-bit numbers that form a 14-bit pitch bend value calculated as: `(MSB << 7) | LSB`
+- eventOptions - refer to [event options](#event-options). It can be undefined.
 
 > [!TIP]
 > [I highly recommend this article for more info.](https://www.recordingblogs.com/wiki/midi-pitch-wheel-message)
@@ -329,13 +342,14 @@ synth.setPitchBendRange(0, 12);
 Handle a MIDI System Exclusive message.
 
 ```js
-synth.systemExclusive(messageData, channelOffset = 0);
+synth.systemExclusive(messageData, channelOffset = 0, eventOptions);
 ```
 
 - messageData - Uint8Array, the message byte data **Excluding the 0xF0 byte!**
 - channelOffset - number, the channel offset for the message as they usually can only address the first 16 channels.
 For example, to send a system exclusive on channel 16,
 send a system exclusive for channel 0 and specify the channel offset to be 16.
+- eventOptions - refer to [event options](#event-options). It can be undefined.
 
 > [!TIP]
 > Refer to [MIDI Implementation](MIDI-Implementation#supported-system-exclusives) for the list of supported System Exclusives.
@@ -379,7 +393,7 @@ synth.tuneKeys(81, [
 Set a given MIDI controller to a given value.
 
 ```js
-synth.controllerChange(channel, controllerNumber, controllerValue);
+synth.controllerChange(channel, controllerNumber, controllerValue, eventOptions);
 ```
 
 - channel - the MIDI channel to use. It usually ranges from 0 to 15, but it depends on the channel count.
@@ -387,6 +401,7 @@ synth.controllerChange(channel, controllerNumber, controllerValue);
 Refer
   to [this table](MIDI-Implementation#default-supported-controllers) for the list of controllers supported by default.
 - controllerValue - the value to set the given controller to. Ranges from 0 to 127.
+- eventOptions - refer to [event options](#event-options). It can be undefined.
 
 > [!NOTE]
 > Note that theoretically all controllers are supported as it depends on the SoundFont's modulators.
@@ -437,11 +452,12 @@ synth.lockController(0, 65, true); // lock portamento on/off
 Apply pressure to the given channel. It usually controls the vibrato amount.
 
 ```js
-synth.channelPressure(channel, pressure);
+synth.channelPressure(channel, pressure, eventOptions);
 ```
 
 - channel - the channel to use. It usually ranges from 0 to 15, but it depends on the channel count.
 - pressure - the pressure to apply. Ranges from 0 to 127.
+- eventOptions - refer to [event options](#event-options). It can be undefined.
 
 **Example:**
 ```js
@@ -454,12 +470,13 @@ synth.channelPressure(1, 64);
 Apply pressure to the given note on a given channel. It usually controls the vibrato amount.
 
 ```js
-synth.polyPressure(channel, midiNote, pressure);
+synth.polyPressure(channel, midiNote, pressure, eventOptions);
 ```
 
 - channel - the channel to use. It usually ranges from 0 to 15, but it depends on the channel count.
 - midiNote - the note to apply pressure to. Ranges from 0 to 127.
 - pressure - the pressure to apply. Ranges from 0 to 127.
+- eventOptions - refer to [event options](#event-options). It can be undefined.
 
 **Example:**
 ```js
