@@ -36,6 +36,7 @@ This is the module responsible for parsing MIDI files into objects readable by [
       * [RMIDInfo](#rmidinfo)
     * [tracks](#tracks)
   * [Methods](#methods)
+    * [flush](#flush)
     * [MIDIticksToSeconds](#miditickstoseconds)
     * [writeMIDI](#writemidi)
     * [writeRMIDI](#writermidi)
@@ -221,6 +222,16 @@ An `Object` representing the INFO chunk of an RMID file. [See this for more info
 The actual MIDI sequence data. Described below.
 
 ## Methods
+### flush
+Updates internal values. Call this after editing the contents of `midi.tracks`.
+
+```js
+midi.flush();
+```
+
+> [!CAUTION]
+> Not calling `flush` after making significant changes to the track may result in unexpected behavior.
+
 ### MIDIticksToSeconds
 Calculates time in seconds given the MIDI ticks.
 
