@@ -12,7 +12,9 @@ This is a (non-exhaustive) list of exports in the NPM package
 - ChannelSnapshot - a subclass of SynthesizerShanshot, a snapshot of a single MIDI channel in the worklet thread.
 - DEFAULT_PERCUSSION - the default drum channel, i.e. channel 9.
 - VOICE_CAP - the default voice cap of the synthesizer. Currently, 350.
-- DEFAULT_SYNTH_CONFIG the default synthesizer configuration.
+- NON_CC_INDEX_OFFSET - The offset for other modulator sources for controller locking, i.e., 128.
+- ALL_CHANNELS_OR_DIFFERENT_ACTION - The number that does a different action for a synthesizer function when put in the "channel" argument, i.e., -1.
+- DEFAULT_SYNTH_CONFIG - the default synthesizer configuration.
 
 ### SoundFont
 - BasicSoundBank - represents a sound bank file. (be it DLS or SF2)
@@ -41,4 +43,4 @@ This is a (non-exhaustive) list of exports in the NPM package
 - SpessaSynthLogging - a function to control log output of the library.
 - midiControllers - an enum for all MIDI controllers.
 - messageTypes - an enum for all the MIDI event status bytes.
-- WORKLET_URL_ABSOLUTE - the path from the root `spessasynth_lib' folder to the minified processor.
+- WORKLET_URL_ABSOLUTE - the path from the root `spessasynth_lib` folder to the minified processor.
