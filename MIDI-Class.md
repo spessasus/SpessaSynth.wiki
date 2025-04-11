@@ -8,7 +8,6 @@ This is the module responsible for parsing MIDI files into objects readable by [
 <!-- TOC -->
 * [MIDI Class](#midi-class)
   * [Table of Contents](#table-of-contents)
-  * [Importing](#importing)
   * [Initialization](#initialization)
   * [Properties](#properties)
     * [tracksAmount](#tracksamount)
@@ -45,14 +44,6 @@ This is the module responsible for parsing MIDI files into objects readable by [
   * [How the file is stored](#how-the-file-is-stored)
     * [Extracting info from the "tracks" property](#extracting-info-from-the-tracks-property)
 <!-- TOC -->
-
-## Importing
-```js
-// normal install
-import {MIDI} from "./spessasynth_lib/midi_parser/midi_loader.js";
-// npm package
-import {MIDI} from "spessasynth_lib";
-```
 
 > [!TIP]
 > Using the npm package? Make sure you've read [this](Npm-Size-Reduction)

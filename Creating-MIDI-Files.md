@@ -3,7 +3,6 @@ SpessaSynth allows you to create MIDI files from scratch via `MIDIBuilder`
 
 <!-- TOC -->
 * [Creating MIDI files](#creating-midi-files)
-  * [Importing](#importing)
   * [Initialization](#initialization)
   * [Methods](#methods)
     * [flush](#flush)
@@ -18,13 +17,6 @@ SpessaSynth allows you to create MIDI files from scratch via `MIDIBuilder`
   * [Example usage](#example-usage)
 <!-- TOC -->
 
-## Importing
-```js
-// normal install
-import { MIDIBuilder } from "./spessasynth_lib/midi_parser/midi_builder.js";
-// npm package
-import { MIDIBuilder } from "spessasynth_lib";
-```
 
 > [!TIP]
 > Using the npm package? Make sure you've read [this](Npm-Size-Reduction)

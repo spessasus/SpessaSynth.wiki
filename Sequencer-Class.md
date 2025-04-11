@@ -9,7 +9,6 @@ This is the module that plays the [parsed MIDI files](MIDI-Class) using the [`Sy
 <!-- TOC -->
 * [Sequencer Class](#sequencer-class)
   * [Table of Contents](#table-of-contents)
-  * [Importing](#importing)
   * [Initialization](#initialization)
   * [Methods](#methods)
     * [loadNewSongList](#loadnewsonglist)
@@ -50,13 +49,6 @@ This is the module that plays the [parsed MIDI files](MIDI-Class) using the [`Sy
       * [onError](#onerror)
 <!-- TOC -->
 
-## Importing
-```js
-// normal install
-import {Sequencer} from "./spessasynth_lib/sequencer/sequencer.js";
-// npm package
-import {Sequencer} from "spessasynth_lib";
-```
 
 > [!IMPORTANT]
 > Using the npm package? Make sure you've read [this](Npm-Size-Reduction)

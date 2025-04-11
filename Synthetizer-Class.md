@@ -14,7 +14,6 @@ This is the main module that generates the sound.
 <!-- TOC -->
 * [Synthetizer Class](#synthetizer-class)
 * [Table of Contents](#table-of-contents)
-* [Importing](#importing)
 * [Initialization](#initialization)
   * [Effects configuration object](#effects-configuration-object)
     * [Chorus config](#chorus-config)
@@ -74,14 +73,6 @@ This is the main module that generates the sound.
     * [Example usage](#example-usage)
 <!-- TOC -->
 
-# Importing
-
-```js
-// normal install
-import { Synthetizer } from "./spessasynth_lib/synthetizer/synthetizer.js";
-// npm package
-import { Synthetizer } from "spessasynth_lib";
-```
 
 > [!TIP]
 > Using the npm package? Make sure you've read [this](Npm-Size-Reduction)

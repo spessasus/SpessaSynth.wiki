@@ -1,4 +1,4 @@
-# SoundFont Parser
+# Sound Bank Parser
 
 This module handles parsing and writing SoundFont2 (`.sf2` and `.sf3`) files.
 
@@ -13,9 +13,8 @@ It also contains support for `.dls` files.
 
 ## Table of Contents
 <!-- TOC -->
-* [SoundFont Parser](#soundfont-parser)
+* [Sound Bank Parser](#sound-bank-parser)
   * [Table of Contents](#table-of-contents)
-  * [Importing](#importing)
   * [Initialization](#initialization)
   * [Methods](#methods)
     * [getPreset](#getpreset)
@@ -33,13 +32,6 @@ It also contains support for `.dls` files.
     * [compressionFunction](#compressionfunction)
 <!-- TOC -->
 
-## Importing
-```js
-// normal install
-import { loadSoundFont } from "./spessasynth_lib/soundfont/load_soundfont.js";
-// npm package
-import { loadSoundFont } from "spessasynth_lib";
-```
 
 > [!TIP]
 > Using the npm package? Make sure you've read [this](Npm-Size-Reduction)

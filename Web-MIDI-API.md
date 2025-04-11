@@ -5,14 +5,6 @@ to it and back using `MIDIDeviceHandler`.
 > [!TIP]
 > If you encounter any errors in this documentation, please **open an issue!**
 
-## Importing
-```js
-// normal install
-import { MIDIDeviceHandler } from "./spessasynth_lib/external_midi/midi_handler.js";
-// npm package
-import { MIDIDeviceHandler } from "spessasynth_lib";
-```
-
 > [!TIP]
 > Using the npm package? Make sure you've read [this](Npm-Size-Reduction)
 
