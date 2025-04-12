@@ -6,6 +6,7 @@ It is accessible via the `synth.keyModifierManager` property.
 Currently, it supports overriding:
 - the velocity of that note
 - the preset used on that note
+- the key's linear gain
 
 ### Adding a key modifier
 
@@ -23,6 +24,7 @@ synth.keyModifierManager.addModifier(channel, midiNote, options);
     - program - `number` - the program number of the desired patch.
     - bank - `number` - the bank number of the desired patch.
     - Note that both `program` and `bank` must be provided if the `patch` option is used.
+  - gain - `number` - optional. Linear gain of the voice
 
 ### Removing a key modifier
 
