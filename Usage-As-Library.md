@@ -98,9 +98,9 @@ What the script does:
 
 ```js
 // import the modules
-import { Sequencer } from "../src/spessasynth_lib/sequencer/sequencer.js";
-import { Synthetizer } from "../src/spessasynth_lib/synthetizer/synthetizer.js";
-import { WORKLET_URL_ABSOLUTE } from "../src/spessasynth_lib/synthetizer/worklet_url.js";
+import { Sequencer } from "./sequencer.js";
+import { Synthetizer } from "./synthetizer.js";
+import { WORKLET_URL_ABSOLUTE } from "./worklet_url.js";
 
 // load the soundfont (your path may vary)
 fetch("../soundfonts/GeneralUserGS.sf3").then(async response =>
@@ -182,9 +182,9 @@ Now we need to add functionality to those buttons:
 #### advanced_demo.js
 ```js
 // import the modules
-import { WORKLET_URL_ABSOLUTE } from "../src/spessasynth_lib/synthetizer/worklet_url.js";
-import { Sequencer } from "../src/spessasynth_lib/sequencer/sequencer.js";
-import { Synthetizer } from "../src/spessasynth_lib/synthetizer/synthetizer.js";
+import { WORKLET_URL_ABSOLUTE } from "./worklet_url.js";
+import { Sequencer } from "./sequencer.js";
+import { Synthetizer } from "./synthetizer.js";
 
 // load the soundfont
 fetch("../soundfonts/GeneralUserGS.sf3").then(async response =>
@@ -323,8 +323,8 @@ We create a 36-key keyboard and add pointer events to it
 which control the note-on and note-off messages.
 ```js
 // import the modules
-import { Synthetizer } from "../src/spessasynth_lib/synthetizer/synthetizer.js";
-import { WORKLET_URL_ABSOLUTE } from "../src/spessasynth_lib/synthetizer/worklet_url.js";
+import { Synthetizer } from "./synthetizer.js";
+import { WORKLET_URL_ABSOLUTE } from "./worklet_url.js";
 
 document.getElementById("soundfont_input").onchange = async e =>
 {
@@ -425,15 +425,15 @@ allowing visualizations.
 ```js
 synth.eventHandler.addEvent("noteon", event => {/*...*/})
 ```
-[Event system](Synthetizer-Class#the-event-handler) allows us to hook up events 
+[Event system](Synth-Event-Handler) allows us to hook up events 
 (in this case, note on and off to visualize key presses)
 
 
 ```js
 // import the modules
-import { Sequencer } from "../src/spessasynth_lib/sequencer/sequencer.js";
-import { Synthetizer } from "../src/spessasynth_lib/synthetizer/synthetizer.js";
-import { WORKLET_URL_ABSOLUTE } from "../src/spessasynth_lib/synthetizer/worklet_url.js";
+import { Sequencer } from "./sequencer.js";
+import { Synthetizer } from "./synthetizer.js";
+import { WORKLET_URL_ABSOLUTE } from "./worklet_url.js";
 
 // add different colors to channels!
 const channelColors = [
@@ -619,8 +619,8 @@ to render the audio to file and `audioBufferToWav` helper, conveniently bundled 
 Note that we pass the MIDI file directly to the `Synthesizer` class this time.
 ```js
 // import the modules
-import { WORKLET_URL_ABSOLUTE } from "../src/spessasynth_lib/synthetizer/worklet_url.js";
-import { Synthetizer } from "../src/spessasynth_lib/synthetizer/synthetizer.js";
+import { WORKLET_URL_ABSOLUTE } from "./worklet_url.js";
+import { Synthetizer } from "./synthetizer.js";
 import { audioBufferToWav } from "../src/spessasynth_lib/utils/buffer_to_wav.js";
 import { MIDI } from "../src/spessasynth_lib/midi_parser/midi_loader.js";
 

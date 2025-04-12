@@ -44,3 +44,10 @@ This is a (non-exhaustive) list of exports in the NPM package
 - midiControllers - an enum for all MIDI controllers.
 - messageTypes - an enum for all the MIDI event status bytes.
 - WORKLET_URL_ABSOLUTE - the path from the root `spessasynth_lib` folder to the minified processor.
+
+### SpessaSynthProcessor
+Since 3.25.20 there is a new export called `SpessaSynthProcessor`.
+This is the core audio engine for spessasynth,
+giving you full access to the rendering function and the PCM audio data.
+Note that it doesn't have any audio effect processors, but it properly routes the audio out to the buffers if provided.
+It is exposed for the advanced users only, note that it always has a sequencer attached under the `sequencer` property.
