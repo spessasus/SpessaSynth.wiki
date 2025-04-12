@@ -622,7 +622,7 @@ Note that we pass the MIDI file directly to the `Synthesizer` class this time.
 import { WORKLET_URL_ABSOLUTE } from "./worklet_url.js";
 import { Synthetizer } from "./synthetizer.js";
 import { audioBufferToWav } from "../src/spessasynth_lib/utils/buffer_to_wav.js";
-import { MIDI } from "../src/spessasynth_lib/midi_parser/midi_loader.js";
+import { MIDI } from "../src/spessasynth_lib/midi/midi_loader.js";
 
 // load the soundfont
 fetch("../soundfonts/GeneralUserGS.sf3").then(async response =>

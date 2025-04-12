@@ -41,8 +41,9 @@ This is the module responsible for parsing MIDI files into objects readable by [
     * [writeRMIDI](#writermidi)
     * [modifyMIDI](#modifymidi)
     * [applySnapshotToMIDI](#applysnapshottomidi)
+    * [getUsedProgramsAndKeys](#getusedprogramsandkeys)
+    * [getNoteTimes](#getnotetimes)
   * [How the file is stored](#how-the-file-is-stored)
-    * [Extracting info from the "tracks" property](#extracting-info-from-the-tracks-property)
 <!-- TOC -->
 
 > [!TIP]
@@ -269,6 +270,46 @@ See [Writing MIDI files](Writing-MIDI-Files#modifymidi) for more info.
 A function for applying a [Synthesizer snapshot](Synthetizer-Class#getsynthesizersnapshot) to a MIDI file.
 See [Writing MIDI files](Writing-MIDI-Files) for more info.
 
+### getUsedProgramsAndKeys
+Goes through the MIDI file and returns all used program numbers and MIDI key:velocity combinations for them,
+ for a given sound bank (used for capital tone fallback).
+
+```js
+const used = midi.getUsedProgramsAndKeys(soundfont);
+```
+
+- soundfont - `BasicSoundBank` - an instance of the parsed soundbank to "play" the MIDI with.
+
+The returned value is `Object<string, Set<string>>`. That is:
+- The key is a string representing a given preset that was used as `bank:program`, e.g., `8:16` (bank 8, program 16)
+- The value is a `Set` of all unique combinations played on this preset, formatted as `key-velocity`, e.g., `60:120` (key 60, velocity 120)
+
+### getNoteTimes
+Returns nicely formatted note data for easy sequence visualization.
+
+```js
+const data = midi.getNoteTimes(minDrumLength = 0);
+```
+- minDrumLength - number, defaults to 0 - a number, in seconds, representing the minimum allowed time for a drum note, since they sometimes have a length of 0.
+
+The returned value is an array of 16 arrays. Each of these represents one of the 16 MIDI channels.
+
+Each channel is a list of notes, represented as objects with properties:
+- midiNote - number - the MIDI key number
+- velocity - number - the MIDI velocity
+- start - number - the absolute note start time in seconds
+- length - number - the note length in seconds
+
+Example:
+
+```js
+const data = [
+    [{midiNote: 60, velocity: 100, start: 0.5, length: 0.25}], // channel 1
+    // other 14 channels...
+    [{midiNote: 36, velocity: 96, start: 41.54, length: 0.1}]  // channel 16
+];
+```
+
 ## How the file is stored
 The file is stored as an array of tracks, accesible via `parsedMIDI.tracks`.
 Each track is an array of events. 
@@ -302,6 +343,5 @@ class MIDIMessage
 
 - messageData - a `IndexedByteArray`(Pretty much exactly the same as `Uint8Array`) instance of the event's binary data.
 
-### Extracting info from the "tracks" property
-
-For a real word use-case, see how [renderer calculates note times from the MIDI file.](https://github.com/spessasus/SpessaSynth/blob/master/src/website/js/renderer/calculate_note_times.js)
+> [!CAUTION]
+> Not calling `flush` after making significant changes to the track data may result in unexpected behavior.
