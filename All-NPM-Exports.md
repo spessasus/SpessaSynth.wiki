@@ -46,7 +46,7 @@ This is a (non-exhaustive) list of exports in the NPM package
 - WORKLET_URL_ABSOLUTE - the path from the root `spessasynth_lib` folder to the minified processor.
 
 ### SpessaSynthProcessor
-Since 3.25.20 there is a new export called `SpessaSynthProcessor`.
+Since 3.25.21 there is a new export called `SpessaSynthProcessor`.
 This is the core audio engine for spessasynth,
 giving you full access to the rendering function and the PCM audio data.
 Note that it doesn't have any audio effect processors, but it properly routes the audio out to the buffers if provided.
