@@ -220,6 +220,7 @@ Below are the supported part setup messages for XG.
 Below are the supported sysExes of the MTS.
 RT means realtime and NRT means non-realtime.
 
+- Bulk Tuning Dump
 - Scale Octave Tuning (1 byte) (RT/NRT)
 - Scale Octave Tuning (2 bytes) (RT/NRT)
 - Single Note Tuning change (RT)
