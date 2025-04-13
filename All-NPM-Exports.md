@@ -46,14 +46,5 @@ This is a (non-exhaustive) list of exports in the NPM package
 - WORKLET_URL_ABSOLUTE - the path from the root `spessasynth_lib` folder to the minified processor.
 
 ### SpessaSynthProcessor
-Since 3.25.21 there is a new export called `SpessaSynthProcessor`.
-This is the core audio engine for spessasynth,
-giving you full access to the rendering function and the PCM audio data.
-Note that it doesn't have any audio effect processors, but it properly routes the audio out to the buffers if provided.
-It is exposed for **advanced users only.*
-Note that it always has a sequencer attached under the `sequencer` property,
-which is idle by default, but can be enabled if needed.
-
-It will be documented properly in the future, after this repository is split.
-
-For now, refer to [the worklet wrapper for the synthesizer](https://github.com/spessasus/SpessaSynth/blob/ee86c7db95e6495be6d8d723538322eb84bd9c11/src/spessasynth_lib/synthetizer/worklet_wrapper/worklet_processor.js)
+**DO NOT USE**
+*It will be removed after the repository gets split!*
