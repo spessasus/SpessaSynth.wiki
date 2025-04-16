@@ -11,6 +11,7 @@ This is the place where I try my best to explain the program.
 
 - [Web App Usage Guide](How-To-Use-App.md)
 - [Renderer (outdated!)](Renderer-Class.md)
+- [Development guide](Developing)
 
 ### Old app diagram
 ![Diagram](spessasynthdiag.png)

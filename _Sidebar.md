@@ -1,5 +1,6 @@
 ## [Home](Home)
 ## [Web app usage](How-To-Use-App)
 ## [Old renderer documentation](Renderer-Class)
+## [Development guide](Developing)
 ## [spessasynth_core documentation](https://github.com/spessasus/spessasynth_core/wiki)
 ## [spessasynth_lib documentation](https://github.com/spessasus/spessasynth_lib/wiki)
