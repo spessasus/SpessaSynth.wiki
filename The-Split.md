@@ -9,6 +9,9 @@ It has now been split into three parts:
 3. SpessaSynth (this repository) - the Web Application.
 
 ### Breaking changes for the lib
+
+[Migration guide](https://github.com/spessasus/spessasynth_lib/wiki/Migration-Guide)
+
 Most of the things will now have to be imported from `spessasynth_core` (`loadSoundFont`, `MIDI`, etc., except browsers-specific stuff like `Synthetizer` or `Sequencer`.)
 
 Since `spessasynth_lib` now has a dependency (`core`), it can no longer be directly cloned and imported,
