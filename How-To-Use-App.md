@@ -1,29 +1,30 @@
-# How to use the App
-This is a basic guide to using the application
+This is a basic guide to using the web application.
 
 [Jump to keybinds](#keybinds-cheat-sheet)
 
 > [!TIP]
-> It is highly recommended that you use your own soundfont instead of the built-in one, to get the most out of SpessaSynth.
-> [My personal favorite can be downloaded here](https://musical-artifacts.com/artifacts/1176)
+> It is highly recommended that you use your own sound bank instead of the built-in one, to get the most out of SpessaSynth.
+> [My personal recommendation can be downloaded here](https://musical-artifacts.com/artifacts/1176)
 
 Legend:
-- Local edition - the app you use once you download the repository via node.js
-- Demo - the [online demo page](https://spessasus.github.io/SpessaSynth/)
+- Local Edition - the app you use once you download the repository via `Node.js`. This is recommended if you use SpessaSynth on a computer often.
+- Demo - the [online demo page](https://spessasus.github.io/SpessaSynth/). Doesn't require installation and is a bit more limited than Local Edition.
 
 ## Selecting a soundfont
 ### Local edition
-1. Put your soundfonts into the `soundfonts` folder.
-2. The last soundfont you used will load automatically.
-3. Use the select at the top, the soundfont will automatically load (the playback will pause while the soundfont loads to prevent lagging).
+1. Put your sound banks into the `soundfonts` folder.
+2. The last sound banks you used will load automatically.
+3. Use the select at the top, the sound bank will automatically load (the playback will pause while the sound banks loads to prevent lagging).
 
 ### Demo
-1. If you don't have a soundfont, the bundled soundfont gets loaded automatically.
-2. If you do have a soundfont, click `Upload the soundfont` and select your `sf2` or `sf3` file.
+
+1. If you don't have a sound bank, the bundled sound bank (General User GS) gets loaded automatically.
+2. If you do have a soundfont, click `Upload the soundfont` and select your file. Supported formats are: `.sf2`, `.sf3`, `.sfogg`, `.dls`.
 
 ## Playing
+
 1. Click `Upload your MIDI files`.
-2. Select the `.mid` or `.rmi` files you want to play. You can select multiple files.
+2. Select the `.mid`, `.rmi` or `.xmf` files you want to play. You can select multiple files.
 3. Use buttons at the bottom or [keybinds](#keybinds-cheat-sheet) to control the playback.
 
 Note: When you select one file, the loop is set to ON. When you select multiple files, LOOP is set to OFF (it will go through all songs and then loop back).
@@ -41,21 +42,21 @@ A simple, but powerful integrated controller.
 - Press `S` or click `Synthesizer Controller` in the top left corner to open.
 - A single row is a single channel controller. They are color-coded for your convenience.
 - **All icons and sliders can be hovered on for a more verbose description!**
-- Most sliders (i.e., Volume, pan, etc.) can be modified. Try dragging with the left mouse button!
-- Presets (patches) are selected via the selector on the right. Note that the names vary from soundfont to soundfont.
-- Once you change the preset, it becomes *locked*. It is marked with red text and the song can’t change it. To unlock it, open the preset selector again and click the "lock" icon.
-- **You can lock controllers too! Just right-click on the text. Note: to unlock it, right-click again.**
+- Most sliders (i.e., Volume, pan, etc.) can be modified. Try dragging with the left mouse button or clicking on mobile!
+- Presets (patches) are selected via the selector on the right. Note that the names vary from soundfont to sound bank.
+- Once you change the preset, it becomes *locked*. It is marked with red text and MIDI sequences cannot change it. To unlock it, open the preset selector again and click the "lock" icon.
+- **You can lock controllers too!** Once you change one, it becomes locked. To unlock it, right click it.
 - The sliders and buttons at the top control the whole synthesizer.
 
 ### Global controller
 - **Volume:** Controls the synthesizer's volume. Note that values above 100 may sound distorted in loud songs.
 - **Pan:** Controls the synthesizer's left-right output. 0 is middle, -1 is left, 1 is right.
-- **Transpose:** Shifts the pitch up or down in semitones. Note that the steps are in 0.5 semitones.
+- **Transpose:** Shifts the pitch up or down in semitones. Note that the steps are in 0.5 semitones, allowing for microtonal songs!
 - **MIDI Panic:** Stops all sounds.
-- **System reset:** Unlocks and resets all programs and controllers to their default state. Does not apply to transpose and global controllers.
-- **Black MIDI Mode:** Simplifies note drawing and kills voices earlier. Only recommended for Black MIDIs.
-- **Effects config:** Configures synthesizer's effects. Advanced users only.
-- **Help:** Links to this page.
+- **Reset controllers:** Unlocks and resets all programs and controllers to their default state. Does not apply to transpose and global controllers.
+- **Show only used:** Shows only channels that are used in the current MIDI sequence.
+- **Config:** Extra configuration for the synthesizer.
+- **Controller categories:** Shows a different group of channel controllers.
 - **Interpolation:** Selects the interpolation type.
 
 ## Keybinds cheat-sheet
@@ -69,7 +70,7 @@ Here are all the keybinds:
 - Left arrow: seek back 5 seconds
 - Right arrow: seek forwards 5 seconds
 - 0–9: seek around the song, like on YouTube (i.e., 0 is start, 5 is half, etc.)
-- Esc: toggle ASS subtitles if used
+- Esc: toggle subtitles if used
 
 ### Misc
 - S: toggle synth controller
