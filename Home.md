@@ -9,8 +9,8 @@ This is the place where I try my best to explain the program.
 - [spessasynth_lib documentation](https://github.com/spessasus/spessasynth_lib/wiki)
 - [spessasynth_core documentation](https://github.com/spessasus/spessasynth_core/wiki)
 
-- [Web App Usage Guide](How-To-Use-App.md)
-- [Renderer (outdated!)](Renderer-Class.md)
+- [Web App Usage Guide](How-To-Use-App)
+- [Renderer (outdated!)](Renderer-Class)
 - [Development guide](Developing)
 
 ### Old app diagram
