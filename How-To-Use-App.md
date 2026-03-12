@@ -10,8 +10,10 @@ Legend:
 - Local Edition - the app you use once you download the repository via `Node.js`. This is recommended if you use SpessaSynth on a computer often.
 - Demo - the [online demo page](https://spessasus.github.io/SpessaSynth/). Doesn't require installation and is a bit more limited than Local Edition.
 
-## Selecting a soundfont
+## Selecting a sound bank
+
 ### Local edition
+
 1. Put your sound banks into the `soundfonts` folder.
 2. The last sound banks you used will load automatically.
 3. Use the select at the top, the sound bank will automatically load (the playback will pause while the sound banks loads to prevent lagging).
@@ -43,7 +45,7 @@ A simple, but powerful integrated controller.
 - A single row is a single channel controller. They are color-coded for your convenience.
 - **All icons and sliders can be hovered on for a more verbose description!**
 - Most sliders (i.e., Volume, pan, etc.) can be modified. Try dragging with the left mouse button or clicking on mobile!
-- Presets (patches) are selected via the selector on the right. Note that the names vary from soundfont to sound bank.
+- Presets (patches) are selected via the selector on the right. Note that the names come from the sound bank.
 - Once you change the preset, it becomes *locked*. It is marked with red text and MIDI sequences cannot change it. To unlock it, open the preset selector again and click the "lock" icon.
 - **You can lock controllers too!** Once you change one, it becomes locked. To unlock it, right click it.
 - The sliders and buttons at the top control the whole synthesizer.
@@ -55,9 +57,14 @@ A simple, but powerful integrated controller.
 - **MIDI Panic:** Stops all sounds.
 - **Reset controllers:** Unlocks and resets all programs and controllers to their default state. Does not apply to transpose and global controllers.
 - **Show only used:** Shows only channels that are used in the current MIDI sequence.
-- **Config:** Extra configuration for the synthesizer.
 - **Controller categories:** Shows a different group of channel controllers.
-- **Interpolation:** Selects the interpolation type.
+- **Tabs:** Selects the shown tab in the controller. Available tabss are:
+ - MIDI channels (Default)
+ - Extra configuration
+ - Reverb configuration
+ - Chorus configuration
+ - Delay configuration
+ - Insertion effect configuration
 
 ## Keybinds cheat-sheet
 Here are all the keybinds:
