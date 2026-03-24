@@ -3,8 +3,7 @@ This is a basic guide to using the web application.
 [Jump to keybinds](#keybinds-cheat-sheet)
 
 > [!TIP]
-> It is highly recommended that you use your own sound bank instead of the built-in one, to get the most out of SpessaSynth.
-> [My personal recommendation can be downloaded here](https://musical-artifacts.com/artifacts/1176)
+> If you have any questions, feel free to ask them on the [Discord server](https://discord.gg/TAVVxMFnsn)! Or you can open a GitHub issue with the "Question" label.
 
 Legend:
 - Local Edition - the app you use once you download the repository via `Node.js`. This is recommended if you use SpessaSynth on a computer often.
@@ -86,3 +85,8 @@ Here are all the keybinds:
 - Backspace: MIDI Panic (stop all notes)
 - B: Toggle High Performance Mode
 - `F11`: Toggle Fullscreen
+
+
+> [!TIP]
+> It is highly recommended that you use your own sound bank instead of the built-in one, to get the most out of SpessaSynth.
+> [My personal recommendation can be downloaded here](https://musical-artifacts.com/artifacts/1176)
