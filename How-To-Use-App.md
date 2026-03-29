@@ -83,6 +83,7 @@ Here are all the keybinds:
 - Spacebar: play/pause
 - `[`: go to the previous song
 - `]`: go to the next song
+- `` ` ``: toggle playing with computer keyboard
 - L: toggle loop for this track
 - T: toggle decoded text and lyrics
 - Left arrow: seek back 5 seconds
