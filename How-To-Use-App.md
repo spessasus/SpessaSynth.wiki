@@ -3,7 +3,7 @@ This is a basic guide to using the web application.
 [Jump to keybinds](#keybinds-cheat-sheet)
 
 > [!TIP]
-> If you have any questions, feel free to ask them on the [Discord server](https://discord.gg/TAVVxMFnsn)! Or you can open a GitHub issue with the "Question" label.
+> If you have any questions, feel free to ask them on the [Discord server](https://discord.gg/TAVVxMFnsn)! Or you can open a GitHub Discussion and ask there.
 
 Legend:
 
